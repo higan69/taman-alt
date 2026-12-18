@@ -497,5 +497,19 @@ if (CONFIG.headerDocUrl) {
 if (CONFIG.fishImageUrl) document.getElementById('fishImg').src = CONFIG.fishImageUrl;
 loadBlocks();
 </script>
+<script>
+(function(){
+  var live=document.getElementById('live');
+  var nav=document.querySelector('a[href="#live"]');
+  function setLive(on){ if(live) live.style.display=on?'':'none'; if(nav) nav.style.display=on?'':'none'; }
+  setLive(false);
+  function check(){
+    fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/channel/UCxsijZ-IubrgLiaY4le_KaA/live&format=json')
+      .then(function(r){ setLive(r.ok); })
+      .catch(function(){ setLive(false); });
+  }
+  check(); setInterval(check,300000);
+})();
+</script>
 </body>
 </html>
