@@ -131,7 +131,7 @@ const CONFIG = {
   // デモ表示: お知らせ等のドキュメントURLが未設定の間、サンプル文で見た目を確認できる。
   // 正式運用でURLを設定したら demo は false にする。
   demo: true,
-  headerImageUrl: '', // ヘッダー画像を差し替える場合は画像URLをここに（空なら埋め込みイラスト）
+  headerDocUrl: '', // ヘッダー画像用ドキュメント（公開URL）。スタッフがドキュメント内の画像を差し替えるとヘッダーが変わる。空なら埋め込みイラスト
   fishImageUrl: '',   // たまんイラストを差し替える場合は画像URLをここに
   blocks: [
     { type: 'alert', title: '緊急のお知らせ', url: '',
@@ -458,7 +458,13 @@ async function loadBlocks() {
   }
 }
 
-if (CONFIG.headerImageUrl) document.getElementById('heroImg').src = CONFIG.headerImageUrl;
+if (CONFIG.headerDocUrl) {
+  // スタッフ編集用ドキュメントの先頭画像をヘッダーに使う
+  fetch(CONFIG.headerDocUrl).then(r => r.text()).then(html => {
+    const m = html.match(/<img[^>]+src="([^"]+)"/);
+    if (m) document.getElementById('heroImg').src = m[1].replace(/&amp;/g, '&');
+  }).catch(() => {});
+}
 if (CONFIG.fishImageUrl) document.getElementById('fishImg').src = CONFIG.fishImageUrl;
 loadBlocks();
 </script>
