@@ -462,7 +462,13 @@ if (CONFIG.headerDocUrl) {
   // スタッフ編集用ドキュメントの先頭画像をヘッダーに使う
   fetch(CONFIG.headerDocUrl).then(r => r.text()).then(html => {
     const m = html.match(/<img[^>]+src="([^"]+)"/);
-    if (m) document.getElementById('heroImg').src = m[1].replace(/&amp;/g, '&');
+    if (m) {
+      const src = m[1].replace(/&amp;/g, '&');
+      // Google側画像はCORPで直接表示できないため、fetchしてBlob経由で表示する
+      fetch(src).then(r => r.blob()).then(b => {
+        document.getElementById('heroImg').src = URL.createObjectURL(b);
+      }).catch(() => { document.getElementById('heroImg').src = src; });
+    }
   }).catch(() => {});
 }
 if (CONFIG.fishImageUrl) document.getElementById('fishImg').src = CONFIG.fishImageUrl;
