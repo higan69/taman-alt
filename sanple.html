@@ -1168,5 +1168,17 @@ loadBlocks();
   check(); setInterval(check,60000);
 })();
 </script>
+<script>
+(function(){
+  function place(){
+    var banner=document.querySelector('.request-banner');
+    var target=document.getElementById('block-1');
+    if(banner&&target&&banner.previousElementSibling!==target){target.after(banner);banner.style.width='100%';banner.style.margin='0';}
+  }
+  place();
+  new MutationObserver(place).observe(document.getElementById('blocks'),{childList:true});
+  setInterval(place,2000);
+})();
+</script>
 </body>
 </html>
