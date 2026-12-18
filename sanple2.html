@@ -1126,7 +1126,7 @@ loadBlocks();
   var nav=document.querySelector('a[href="#live"]');
   var frame=live?live.querySelector('iframe'):null;
   if(frame){frame.id='live-player';frame.src='https://www.youtube.com/embed/live_stream?channel=UCxsijZ-IubrgLiaY4le_KaA&enablejsapi=1';}
-  function setLive(on){ if(live) live.style.display=on?'':'none'; if(nav) nav.style.display=on?'':'none'; }
+  function setLive(on){ if(live){live.style.display='';live.style.visibility=on?'visible':'hidden';live.style.height=on?'':'0';live.style.overflow=on?'':'hidden';live.style.marginTop=on?'':'0';live.style.marginBottom=on?'':'0';live.style.paddingTop=on?'':'0';live.style.paddingBottom=on?'':'0';} if(nav) nav.style.display=on?'':'none'; }
   setLive(false);
   window.onYouTubeIframeAPIReady=function(){
     if(!frame||!window.YT) return;
