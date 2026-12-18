@@ -664,6 +664,20 @@ footer a:hover {
 .sns-links{margin-left:auto!important}
 @media(max-width:640px){.brand-inner{justify-content:center!important;text-align:center}.sns-links{margin-left:0!important}}
 </style>
+<style>
+/* 上部まわり最終整理 */
+.brand-inner{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;padding:26px 34px!important}
+.brand-logo{width:min(260px,60vw)!important;max-width:260px!important;margin:0!important}
+.brand-area{margin:0!important;white-space:nowrap}
+.dial{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;max-width:960px!important;margin:18px auto 0!important;padding:0 14px!important}
+.dial-inner{display:block!important;height:30px!important;padding:0!important;color:inherit!important;border-bottom:2px solid #0e5a6d;background:repeating-linear-gradient(90deg,#0e5a6d 0 1px,transparent 1px 28px);background-size:100% 10px;background-repeat:no-repeat;background-position:bottom}
+.dial .needle{position:absolute!important;left:23%!important;top:auto!important;bottom:0;transform:none!important;width:3px;height:24px;padding:0!important;background:#d93a1c!important;border-radius:2px;font-size:0!important;box-shadow:none!important}
+.dial .needle::after{content:"76.3";position:absolute;top:-6px;left:7px;font-size:13px;font-weight:900;color:#d93a1c}
+.dial .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#5d7a84;margin-top:4px}
+.sub-row{display:flex!important;align-items:center!important;gap:14px;flex-wrap:wrap;max-width:960px;margin:22px auto 0;padding:0 14px}
+.sns-links{margin-left:auto!important}
+@media(max-width:640px){.brand-inner{flex-direction:column!important;justify-content:center!important;text-align:center!important}.sns-links{margin-left:0!important}}
+</style>
 </head>
 <body>
 <header>
