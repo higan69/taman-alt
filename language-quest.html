@@ -386,7 +386,31 @@
   @media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}}
   .talk-note{margin-top:14px;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.7}
   .talk-note .link-btn{background:none;border:none;padding:4px 2px;font:inherit;font-weight:800;color:var(--accent);text-decoration:underline;min-height:36px}
-  .heard-live{margin-top:14px;font-weight:800;font-size:20px;line-height:1.55;min-height:31px;overflow-wrap:anywhere}
+  .listen-status{
+    margin-top:18px;border:3px solid var(--line);border-radius:16px;padding:14px 16px;
+    font-weight:800;font-size:18px;line-height:1.55;background:var(--surface2);color:var(--muted);
+    display:flex;align-items:center;gap:12px;
+  }
+  .listen-status .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--surface2)}
+  .listen-status.preparing{background:var(--mustard);color:#1c2b25}
+  .listen-status.preparing .dot{background:#fff;animation:micpulse 1s ease-in-out infinite}
+  .listen-status.live{background:var(--good);color:#fff}
+  .listen-status.live .dot{background:#fff;animation:micpulse 1.1s ease-in-out infinite}
+  .listen-status small{display:block;font-size:13px;font-weight:700;opacity:.9}
+  .mic-meter{margin-top:14px}
+  .mic-meter-label{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px}
+  .mic-meter-track{height:18px;border:2px solid var(--line);border-radius:999px;background:var(--surface2);overflow:hidden}
+  .mic-meter-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--good) 0 62%,var(--mustard) 62% 85%,var(--bad) 85% 100%);transition:width .07s linear}
+  .mic-hint{margin-top:8px;font-size:13.5px;font-weight:800;line-height:1.6;color:var(--muted);min-height:22px}
+  .mic-hint.warn{color:var(--bad)}
+  .mic-hint.ok{color:var(--good)}
+  .heard-live{
+    margin-top:14px;font-weight:800;font-size:clamp(24px,6vw,34px);line-height:1.5;min-height:51px;
+    overflow-wrap:anywhere;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);
+    border-radius:16px;padding:12px 16px;background:var(--surface2);
+  }
+  .heard-live:empty::after{content:"聞き取れた言葉がここに大きく出ます";font-size:15px;color:var(--muted)}
+  .heard-live .interim{opacity:.65}
   .score-box{margin-top:18px;border-radius:18px;padding:18px;display:none}
   .score-box.show{display:block}
   .score-box.ok{background:var(--good-bg);border:2px solid var(--good)}
@@ -1129,6 +1153,9 @@ function starsHTML(n, cls){
 var currentStage = 0;
 
 function showView(name){
+  /* 会話画面を離れるときは、認識インスタンスとマイクストリームを必ず後始末する
+     （残すと次のセリフ・次の画面でマイクが反応しなくなる原因になる） */
+  if (name !== "talk" && typeof stopListening === "function") stopListening();
   ["home","stage","quiz","talk","result"].forEach(function(v){
     $("view-"+v).hidden = (v !== name);
   });
@@ -1608,7 +1635,7 @@ function startTalk(){
     lang: state.lang, idx: currentStage,
     turns: DIALOGUES[state.lang][currentStage],
     pos: 0, history: [], scores: {}, completed: 0,
-    listening: false, rec: null, gotFinal: false,
+    listening: false, phase: "idle", session: null, rec: null, gotFinal: false,
     /* 自己申告（採点なしで進む）は、音声認識が使えない場合だけ出す。
        不合格のたびに出すと、別の言語で答えても合格できてしまうため出さない */
     selfAllowed: !SpeechRec,
@@ -1620,6 +1647,7 @@ function startTalk(){
   advancePartner(true);
 }
 function advancePartner(speakIt){
+  stopListening();
   var lastPartner = null;
   while (talk.pos < talk.turns.length && talk.turns[talk.pos][0] === "p"){
     var t = talk.turns[talk.pos];
@@ -1686,17 +1714,42 @@ function renderTalkPanel(){
     + '<div class="talk-controls">'
     + '<button type="button" class="btn" id="talk-model">'+ICONS.speaker+'お手本を聞く</button>';
   if (SpeechRec){
-    html += '<button type="button" class="mic-btn'+(talk.listening?" listening":"")+'" id="talk-mic">'
-      + ICONS.mic + (talk.listening ? "聞き取り中…タップで停止" : "マイクで話す") + '</button>';
+    html += '<button type="button" class="mic-btn'+(talk.listening?" listening":"")+'" id="talk-mic"'
+      + (talk.listening ? ' disabled aria-disabled="true"' : '') + '>'
+      + ICONS.mic + (talk.phase === "preparing" ? "準備中…まだ話さないでください"
+        : talk.listening ? "聞き取り中…" : "マイクで話す") + '</button>';
   }
-  html += '</div>'
-    + '<div class="heard-live" id="heard-live" aria-live="polite"></div>';
+  html += '</div>';
+  if (SpeechRec){
+    var statusCls = talk.phase === "preparing" || talk.phase === "finishing" ? "preparing"
+      : talk.listening ? "live" : "";
+    var statusText = talk.phase === "preparing"
+        ? '準備中…緑色になったら話してください<small>押してすぐ話すと文の頭が切れることがあります</small>'
+      : talk.phase === "finishing" ? '採点しています…'
+      : talk.listening ? '聞き取り中 — 話してください'
+      : '「マイクで話す」を押して、緑色の合図が出てから話してください';
+    html += '<div class="listen-status '+statusCls+'" id="listen-status" role="status" aria-live="polite">'
+      + '<span class="dot" aria-hidden="true"></span><span id="listen-status-text">'+statusText+'</span></div>'
+      + '<div class="mic-meter" aria-hidden="true">'
+      + '<div class="mic-meter-label"><span>マイク入力レベル</span><span id="mic-level-val"></span></div>'
+      + '<div class="mic-meter-track"><div class="mic-meter-fill" id="mic-level-fill"></div></div>'
+      + '<div class="mic-hint" id="mic-hint">'
+      + (talk.listening ? '声を出すとバーが動きます' : '聞き取り中、声が届いているかバーで確認できます')
+      + '</div></div>'
+      + '<div class="heard-live" id="heard-live" aria-live="polite"></div>';
+    if (talk.listening){
+      html += '<div class="talk-controls">'
+        + '<button type="button" class="btn primary" id="talk-done" style="flex:1;min-width:200px">言い終わった（採点する）</button>'
+        + '<button type="button" class="btn" id="talk-cancel">やめる</button>'
+        + '</div>';
+    }
+  }
   if (!SpeechRec){
     html += '<p class="talk-note">このブラウザでは音声認識が使えないため、発音の採点ができません（Chrome系ブラウザで開くと発音スコアが出ます）。お手本を聞いて声に出す練習はできますが、下のボタンで進んでも合格にはなりません。</p>';
   } else if (talk.errorMsg){
     html += '<p class="talk-note">'+esc(talk.errorMsg)+'</p>';
   } else {
-    html += '<p class="talk-note">マイクボタンを押して、お手本の文をそのまま話してください。お手本の単語がそのまま聞き取れた分だけ点になります。言い終わると自動で採点します。何度でも言い直せます。</p>';
+    html += '<p class="talk-note">合図が緑色になってから、お手本の文をゆっくり・はっきり話してください。マイクから30cmほど離れた位置が目安です。無音でも10秒ほど待つので、落ち着いてどうぞ。言い終わったら「言い終わった」ボタンでも採点できます。何度でも言い直せます。</p>';
   }
   if (talk.showSelf){
     html += '<div class="talk-controls"><button type="button" class="btn mustard" id="talk-self" style="flex:1;min-width:210px">採点なしで次へ進む（練習用・合格にはなりません）</button></div>';
@@ -1704,11 +1757,21 @@ function renderTalkPanel(){
   html += '<div class="score-box" id="score-box" aria-live="polite"></div></div>';
   panel.innerHTML = html;
 
-  $("talk-model").addEventListener("click", function(){ speak(target, talk.lang); });
+  $("talk-model").addEventListener("click", function(){
+    if (talk.listening) return;
+    speak(target, talk.lang);
+  });
   var mic = $("talk-mic");
   if (mic) mic.addEventListener("click", function(){
-    if (talk.listening) stopListening(true);
-    else startListening();
+    if (!talk.listening) startListening();
+  });
+  var doneBtn = $("talk-done");
+  if (doneBtn) doneBtn.addEventListener("click", finishListeningByUser);
+  var cancelBtn = $("talk-cancel");
+  if (cancelBtn) cancelBtn.addEventListener("click", function(){
+    stopListening();
+    talk.errorMsg = "";
+    renderTalkPanel();
   });
   var selfBtn = $("talk-self");
   if (selfBtn) selfBtn.addEventListener("click", function(){
@@ -1725,9 +1788,9 @@ function showTalkScore(r){
   var msg = r.self ? "採点なしで進みます。合格には、音声認識が使えるブラウザ（Chromeなど）で発音スコアを取る必要があります。"
     : r.score >= 90 ? "すばらしい発音です！"
     : r.score >= TALK_PASS ? "よく伝わっています。この調子！"
-    : r.score >= 50 ? "惜しい！赤い部分がお手本と違って聞こえています。お手本を聞いて真似してみましょう。"
-    : r.score >= 30 ? "お手本とかなり違って聞こえています。赤い部分を確認して、ゆっくり区切って言ってみましょう。"
-    : "ほとんど聞き取れていません。お手本を聞いて、一語ずつ真似してみましょう。";
+    : r.score >= 50 ? "惜しい！赤い部分がお手本と違って聞こえています。お手本を聞いて、赤い単語だけゆっくり真似してみましょう。"
+    : r.score >= 30 ? "お手本とかなり違って聞こえています。マイクから30cmほどで、単語ごとに区切って、はっきり・ゆっくり言ってみましょう。緑色の合図が出てから話し始めるのも大切です。"
+    : "ほとんど聞き取れていません。①緑色の合図が出てから話す ②マイクに近づく（30cmほど）③一語ずつゆっくり・はっきり、の3つを試してください。入力レベルのバーが大きく動く声量が目安です。";
   var analysis = r.self ? null : analyzeTranscript(turn[1], r.transcript, talk.lang, r.confidence);
   var chipStats = analysis ? analysis.chips.map(function(){ return { total:0, hit:0 }; }) : [];
   if (analysis){
@@ -1796,89 +1859,437 @@ function handleTalkScore(score, transcript, selfDeclared, confidence){
   var box = $("score-box");
   if (box) box.scrollIntoView({ behavior:"smooth", block:"center" });
 }
-function startListening(){
-  if (!SpeechRec || talk.listening) return;
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+/* ---- 聞き取りセッション管理 ----
+   セリフごとに「認識インスタンス＋マイクストリーム＋タイマー」を1セッションとして扱い、
+   終了・エラー・画面遷移のたびに必ず破棄してから次を作る。
+   前のセッションが残っていると、2問目以降 start() できずマイクが無反応になるため。 */
+var listenSeq = 0;
+var LISTEN_WAIT_MS = 12000;   /* 無音でも待つ時間（合図から） */
+var LISTEN_MAX_MS = 35000;    /* 話し続けてもここで打ち切る */
+
+function setListenStatus(kind, html){
+  var box = $("listen-status"), txt = $("listen-status-text");
+  if (!box || !txt) return;
+  box.className = "listen-status" + (kind ? " " + kind : "");
+  txt.innerHTML = html;
+}
+function setMicHint(text, cls){
+  var hint = $("mic-hint");
+  if (!hint) return;
+  hint.textContent = text;
+  hint.className = "mic-hint" + (cls ? " " + cls : "");
+}
+function sessionTranscript(s){
+  return s.finals.map(function(f){ return f.text; }).join(" ").trim();
+}
+function sessionConfidence(s){
+  var vals = s.finals.map(function(f){ return f.confidence; })
+    .filter(function(c){ return isFinite(c) && c > 0; });
+  if (!vals.length) return 0;
+  return vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+}
+function updateHeardLive(s){
+  var live = $("heard-live");
+  if (!live) return;
+  var fin = sessionTranscript(s);
+  if (!fin && !s.interim){ live.innerHTML = ""; return; }
+  live.innerHTML = esc(fin)
+    + (s.interim ? (fin ? " " : "") + '<span class="interim">' + esc(s.interim) + "</span>" : "");
+}
+/* セッションの全リソースを破棄する。何度呼んでも安全（冪等）。
+   古いコールバックが後から来ても、dead フラグと talk.session 照合で無視される。 */
+function destroySession(s){
+  if (!s || s.dead) return;
+  s.dead = true;
+  s.timers.forEach(function(id){ clearTimeout(id); clearInterval(id); });
+  s.timers = [];
+  if (s.raf) cancelAnimationFrame(s.raf);
+  s.raf = null;
+  if (s.rec){
+    var rec = s.rec;
+    s.rec = null;
+    rec.onstart = rec.onaudiostart = rec.onspeechstart = null;
+    rec.onresult = rec.onerror = rec.onend = null;
+    try { rec.abort(); } catch(e) { try { rec.stop(); } catch(e2) {} }
+  }
+  stopMeterStream(s);
+  if (talk && talk.session === s){
+    talk.session = null;
+    talk.rec = null;
+    talk.listening = false;
+    talk.phase = "idle";
+  }
+}
+function stopMeterStream(s){
+  if (s.stream){
+    s.stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e) {} });
+    s.stream = null;
+  }
+  if (s.audioCtx){
+    var ctx = s.audioCtx;
+    s.audioCtx = null;
+    try { ctx.close(); } catch(e) {}
+  }
+  s.analyser = null;
+  var fill = $("mic-level-fill"), val = $("mic-level-val");
+  if (fill) fill.style.width = "0%";
+  if (val) val.textContent = "";
+}
+function stopListening(){
+  if (!talk) return;
+  if (talk.session) destroySession(talk.session);
+  talk.rec = null;
+  talk.listening = false;
+  talk.phase = "idle";
+}
+/* 入力レベルメーター。取得できなくても聞き取り自体は続ける
+   （権限拒否のときだけ、聞き取りも失敗するので呼び出し側で案内する） */
+function startMicMeter(s){
+  if (s.meterDisabled || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setMicHint("この環境では入力レベルを表示できません。マイクから30cmほどで話してください。", "warn");
+    return Promise.resolve("unavailable");
+  }
+  return navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+  }).then(function(stream){
+    if (s.dead){
+      /* 取得待ちの間にセッションが終わっていたら、即トラックを止める（残すと次が詰まる） */
+      stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e) {} });
+      return "dead";
+    }
+    s.stream = stream;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC){ setMicHint("入力レベルを表示できませんが、聞き取りは試せます。", "warn"); return "ok"; }
+    s.audioCtx = new AC();
+    if (s.audioCtx.resume) s.audioCtx.resume();
+    var src = s.audioCtx.createMediaStreamSource(stream);
+    s.analyser = s.audioCtx.createAnalyser();
+    s.analyser.fftSize = 512;
+    src.connect(s.analyser);
+    var buf = new Uint8Array(s.analyser.fftSize);
+    var tick = function(){
+      if (s.dead || !s.analyser) return;
+      s.analyser.getByteTimeDomainData(buf);
+      var sum = 0;
+      for (var i = 0; i < buf.length; i++){
+        var v = (buf[i] - 128) / 128;
+        sum += v * v;
+      }
+      var rms = Math.sqrt(sum / buf.length);
+      var level = Math.min(100, Math.round(Math.sqrt(rms) * 160));
+      s.level = level;
+      if (level > s.levelPeak) s.levelPeak = level;
+      var fill = $("mic-level-fill"), val = $("mic-level-val");
+      if (fill) fill.style.width = level + "%";
+      if (val) val.textContent = level > 0 ? level + "%" : "";
+      if (talk && talk.phase === "listening"){
+        if (s.levelPeak >= 18) setMicHint("声が届いています。その調子でどうぞ。", "ok");
+        else if (Date.now() - s.liveSince > 2500)
+          setMicHint("声が小さいようです。マイクに近づいて（30cmほど）、もう少し大きな声で話してください。", "warn");
+      }
+      s.raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return "ok";
+  }).catch(function(err){
+    if (s.dead) return "dead";
+    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) return "denied";
+    setMicHint("入力レベルを表示できませんが、聞き取りは試せます。", "warn");
+    return "unavailable";
+  });
+}
+function failListening(s, msg, allowSelf){
+  var pos = s.pos;
+  destroySession(s);
+  if (!talk || talk.pos !== pos) return;
+  talk.errorMsg = msg;
+  if (allowSelf) talk.selfAllowed = true;
+  talk.showSelf = talk.selfAllowed;
+  renderTalk();
+}
+function finalizeListening(s){
+  if (s.dead) return;
+  var transcript = sessionTranscript(s) || (s.interim || "").trim();
+  var confidence = sessionConfidence(s);
+  var pos = s.pos;
+  /* 採点・画面更新の前に必ず後始末する（次のセリフで新規に作れるように） */
+  destroySession(s);
+  if (!talk || talk.pos !== pos) return;
+  if (!transcript){
+    talk.errorMsg = "声が聞き取れませんでした。①緑色の合図が出てから話す ②マイクに近づく（30cmほど）"
+      + "③ゆっくり・はっきり、一語ずつ区切る、を試して「マイクで話す」をもう一度押してください。"
+      + "入力レベルのバーが動くかどうかも確認してみてください。";
+    talk.showSelf = talk.selfAllowed;
+    renderTalk();
+    return;
+  }
+  var target = talk.turns[talk.pos][1];
+  var sc = scoreTranscript(target, transcript, talk.lang, confidence);
+  handleTalkScore(sc, transcript, false, confidence);
+}
+/* 認識を1回分だけ開始する。終了（onend）したら呼び出し側の判断で再開する。
+   毎回インスタンスを新規作成し、古いものはハンドラを外して破棄する。 */
+function startRecognitionAttempt(s){
+  if (s.dead) return;
+  if (s.rec){
+    var old = s.rec;
+    s.rec = null;
+    old.onstart = old.onaudiostart = old.onspeechstart = null;
+    old.onresult = old.onerror = old.onend = null;
+    try { old.abort(); } catch(e) {}
+  }
   var rec;
-  try { rec = new SpeechRec(); } catch(e) { talk.errorMsg = "音声認識を開始できませんでした。採点なしで進むことはできますが、合格にはなりません。"; talk.selfAllowed = true; talk.showSelf = true; renderTalk(); return; }
-  talk.rec = rec;
-  talk.gotFinal = false;
-  talk.errorMsg = "";
+  try { rec = new SpeechRec(); }
+  catch(e){
+    failListening(s, "音声認識を開始できませんでした。ブラウザを再読み込みして試してください。採点なしで進むこともできますが、合格にはなりません。", true);
+    return;
+  }
+  s.rec = rec;
+  if (talk) talk.rec = rec;
+  s.attemptEnded = false;
+  s.pendingError = "";
   rec.lang = LANGS[talk.lang].speech;
   rec.interimResults = true;
-  /* 候補は複数取得するが、判定は第1候補のみ。認識が無理に寄せた下位候補で
-     高得点にならないようにする */
+  /* 候補は複数取得するが、判定は第1候補のみ（寄せられた下位候補で高得点にしない） */
   rec.maxAlternatives = 3;
   rec.continuous = false;
+
+  function alive(){ return !s.dead && talk && talk.session === s && s.rec === rec; }
+
+  rec.onstart = function(){
+    if (!alive()) return;
+    s.started = true;
+    if (!s.liveSince) s.liveSince = Date.now();
+    talk.phase = "listening";
+    talk.listening = true;
+    setListenStatus("live", "聞き取り中 — 話してください"
+      + "<small>聞き取れた言葉が下に大きく出ます。言い終わったら「言い終わった」ボタンでも採点できます</small>");
+    var mic = $("talk-mic");
+    if (mic) mic.innerHTML = ICONS.mic + "聞き取り中…";
+  };
+  rec.onaudiostart = function(){
+    if (!alive()) return;
+    if (!s.liveSince) s.liveSince = Date.now();
+  };
+  rec.onspeechstart = function(){
+    if (!alive()) return;
+    s.sawSpeech = true;
+    /* 話し始めたら、途中で切れないよう待ち時間を延ばす（上限あり） */
+    s.deadline = Math.min(s.startedAt + LISTEN_MAX_MS, Math.max(s.deadline, Date.now() + 8000));
+  };
   rec.onresult = function(ev){
-    var interim = "", finalResult = null;
+    if (!alive()) return;
+    s.sawSpeech = true;
+    s.deadline = Math.min(s.startedAt + LISTEN_MAX_MS, Math.max(s.deadline, Date.now() + 6000));
+    var interim = "";
     for (var i = ev.resultIndex; i < ev.results.length; i++){
       var res = ev.results[i];
       if (res.isFinal){
-        if (!finalResult) finalResult = res;
+        if (res.length && res[0].transcript.trim()){
+          s.finals.push({ text: res[0].transcript.trim(), confidence: res[0].confidence });
+        }
       } else {
         interim += res[0].transcript;
       }
     }
-    var live = $("heard-live");
-    if (interim && live) live.textContent = "聞き取り中：" + interim;
-    if (finalResult && finalResult.length){
-      talk.gotFinal = true;
-      var target = talk.turns[talk.pos][1];
-      var alt = finalResult[0];
-      var sc = scoreTranscript(target, alt.transcript, talk.lang, alt.confidence);
-      talk.listening = false;
-      handleTalkScore(sc, alt.transcript, false, alt.confidence);
+    s.interim = interim;
+    updateHeardLive(s);
+    if (s.finals.length){
+      /* 文がほぼ言い切れていれば即採点。短い断片だけなら、続きを待ってから採点する */
+      var target = talk.turns[s.pos][1];
+      var heard = sessionTranscript(s);
+      var targetUnits = normalizeSeq(target, talk.lang).length;
+      var heardUnits = normalizeSeq(heard, talk.lang).length;
+      var sc = scoreTranscript(target, heard, talk.lang, sessionConfidence(s));
+      if (s.userStopped || sc >= TALK_PASS || heardUnits >= Math.max(1, targetUnits * 0.8)){
+        finalizeListening(s);
+      } else {
+        s.finalGraceUntil = Date.now() + 4000;
+        setListenStatus("live", "聞き取りました。続きがあれば話してください"
+          + "<small>言い終わっていたら「言い終わった」を押してください（数秒待つと自動で採点します）</small>");
+      }
     }
   };
   rec.onerror = function(ev){
-    talk.listening = false;
-    var msgs = {
-      "not-allowed": "マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。採点なしで進むこともできますが、合格にはなりません。",
-      "service-not-allowed": "この環境では音声認識サービスが使えません。採点なしで進むことはできますが、合格にはなりません。",
-      "audio-capture": "マイクが見つかりませんでした。採点なしで進むことはできますが、合格にはなりません。",
-      "network": "音声認識の通信に失敗しました。もう一度試してください。",
-      "no-speech": "声が聞き取れませんでした。マイクに近づいて、もう一度どうぞ。",
-      "aborted": ""
-    };
-    talk.errorMsg = msgs[ev.error] !== undefined ? msgs[ev.error] : "音声認識でエラーが起きました。もう一度試してください。";
-    /* 採点なしで進むボタンは、認識そのものが使えない場合だけ出す。
-       聞き取り失敗（no-speech等）では出さず、言い直しを促す */
-    if (ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "audio-capture"){
-      talk.selfAllowed = true;
+    if (!alive()) return;
+    var err = ev.error || "";
+    if (err === "not-allowed" || err === "service-not-allowed"){
+      failListening(s, err === "not-allowed"
+        ? "マイクの使用が許可されていません。アドレスバー左のアイコンからサイト設定を開き、マイクを「許可」にして再読み込みしてください。採点なしで進むこともできますが、合格にはなりません。"
+        : "この環境では音声認識サービスが使えません。Chromeで開くと使えることが多いです。採点なしで進むこともできますが、合格にはなりません。", true);
+      return;
     }
-    talk.showSelf = talk.selfAllowed;
-    renderTalk();
+    if (err === "aborted" && (s.userStopped || s.dead)) return;
+    /* no-speech / network / audio-capture などは、onend 側で自動再試行・再開を判断する */
+    s.pendingError = err;
+    if ((err === "network" || err === "audio-capture") && (s.errorRetries[err] || 0) < 1){
+      setListenStatus("preparing", (err === "network"
+        ? "音声認識の通信に失敗しました。自動で再試行します…"
+        : "マイクの取得に失敗しました。自動で再試行します…")
+        + "<small>少し待って、緑色の合図が出てから話してください</small>");
+    }
+    /* onend が来ないブラウザ向けの保険：1.6秒待って来なければ強制的に次へ進める */
+    s.timers.push(setTimeout(function(){
+      if (alive() && !s.attemptEnded) handleAttemptEnd(s);
+    }, 1600));
   };
   rec.onend = function(){
-    if (talk.listening){
-      talk.listening = false;
-      if (!talk.gotFinal && !talk.errorMsg){
-        talk.errorMsg = "声が聞き取れませんでした。マイクに近づいて、もう一度話してください。";
-        talk.showSelf = talk.selfAllowed;
-      }
-      renderTalk();
-    }
+    if (!alive()) return;
+    handleAttemptEnd(s);
   };
+
   try {
     rec.start();
-    talk.listening = true;
-    renderTalkPanel();
-    var live = $("heard-live");
-    if (live) live.textContent = "聞き取り中…話してください";
   } catch(e) {
-    talk.listening = false;
-    talk.errorMsg = "音声認識を開始できませんでした。採点なしで進むことはできますが、合格にはなりません。";
-    talk.selfAllowed = true;
-    talk.showSelf = true;
-    renderTalk();
+    /* InvalidStateError 等：前の認識が残っている場合に起きる。
+       インスタンスを破棄して少し待ってから、新規作成で1回だけ再試行する */
+    s.rec = null;
+    rec.onstart = rec.onaudiostart = rec.onspeechstart = null;
+    rec.onresult = rec.onerror = rec.onend = null;
+    try { rec.abort(); } catch(e2) {}
+    if ((s.errorRetries.start || 0) < 1 && !s.dead){
+      s.errorRetries.start = (s.errorRetries.start || 0) + 1;
+      setListenStatus("preparing", "マイクを準備し直しています…<small>緑色の合図が出てから話してください</small>");
+      s.timers.push(setTimeout(function(){ startRecognitionAttempt(s); }, 500));
+    } else {
+      failListening(s, "音声認識を開始できませんでした（" + (e && e.name ? e.name : "エラー") + "）。"
+        + "少し待ってから「マイクで話す」をもう一度押してください。直らない場合はページを再読み込みしてください。", false);
+    }
   }
 }
-function stopListening(manual){
-  if (talk && talk.rec && talk.listening){
-    try { talk.rec.stop(); } catch(e) {}
-    talk.listening = false;
-    if (manual) renderTalkPanel();
+/* 1回分の認識が終わったときの判断：再開して待つ／自動再試行／採点／案内 */
+function handleAttemptEnd(s){
+  if (s.dead || s.attemptEnded) return;
+  s.attemptEnded = true;
+  var err = s.pendingError;
+  s.pendingError = "";
+  var now = Date.now();
+
+  if (s.userStopped){ finalizeListening(s); return; }
+
+  if (err === "network" || err === "audio-capture"){
+    if ((s.errorRetries[err] || 0) < 1){
+      s.errorRetries[err] = (s.errorRetries[err] || 0) + 1;
+      if (err === "audio-capture"){
+        /* レベルメーター用ストリームと競合している可能性があるため、
+           ストリームを止めて再取得し直してから認識だけ再試行する */
+        stopMeterStream(s);
+        s.meterDisabled = true;
+        setMicHint("マイク競合を避けるため、入力レベル表示を止めて聞き取りを再試行します。", "warn");
+      }
+      s.deadline = Math.max(s.deadline, now + 8000);
+      s.timers.push(setTimeout(function(){ startRecognitionAttempt(s); }, 700));
+      return;
+    }
+    failListening(s, err === "network"
+      ? "音声認識の通信に失敗しました（自動再試行でも直りませんでした）。インターネット接続を確認して、「マイクで話す」をもう一度押してください。Wi-Fiを切り替えると直ることもあります。"
+      : "マイクが見つかりませんでした（自動再試行でも直りませんでした）。マイクが接続・有効になっているか、他のアプリがマイクを使っていないか確認して、もう一度押してください。採点なしで進むこともできますが、合格にはなりません。",
+      err === "audio-capture");
+    return;
+  }
+
+  if (s.finals.length){
+    if (now < s.finalGraceUntil && now < s.deadline){
+      /* 続きの発話を待つため再開する */
+      s.timers.push(setTimeout(function(){ startRecognitionAttempt(s); }, 250));
+    } else {
+      finalizeListening(s);
+    }
+    return;
+  }
+
+  if (now < s.deadline){
+    /* 無音・途中で切れた場合：合計の待ち時間まで自動で再開して待つ */
+    var remain = Math.ceil((s.deadline - now) / 1000);
+    setListenStatus("live", "聞き取り中 — 話してください"
+      + "<small>まだ声が聞き取れていません。あと約" + remain + "秒待ちます。マイクに近づいて、ゆっくり・はっきりどうぞ</small>");
+    s.timers.push(setTimeout(function(){ startRecognitionAttempt(s); }, 250));
+    return;
+  }
+
+  /* 待ち時間を過ぎても何も聞き取れなかった */
+  if ((s.interim || "").trim()){ finalizeListening(s); return; }
+  failListening(s, (err === "no-speech" || !s.sawSpeech)
+    ? "声が聞き取れませんでした。静かな部屋でも、マイクが遠い・声が小さい・別のマイクが選ばれていると起きます。"
+      + "①入力レベルのバーが動くか確認 ②マイクから30cmほどで、もう少し大きな声で ③緑色の合図が出てから話す、を試してください。"
+    : "聞き取りが途中で終わってしまいました。もう一度「マイクで話す」を押し、緑色の合図のあと、ゆっくり・はっきり話してみてください。",
+    false);
+}
+function startListening(){
+  if (!SpeechRec || !talk || talk.done) return;
+  /* 前のセッションが残っていたら必ず破棄してから始める（2問目無反応の防止） */
+  var hadPrev = !!talk.session;
+  stopListening();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  talk.errorMsg = "";
+  talk.lastScore = null;
+  var s = {
+    id: ++listenSeq, pos: talk.pos, dead: false,
+    rec: null, stream: null, audioCtx: null, analyser: null, raf: null,
+    timers: [], finals: [], interim: "",
+    startedAt: Date.now(), liveSince: 0, deadline: Date.now() + LISTEN_WAIT_MS,
+    finalGraceUntil: 0, sawSpeech: false, userStopped: false,
+    attemptEnded: false, pendingError: "", errorRetries: {},
+    level: 0, levelPeak: 0, meterDisabled: false, started: false, meterPending: true
+  };
+  talk.session = s;
+  talk.listening = true;
+  talk.phase = "preparing";
+  talk.gotFinal = false;
+  renderTalkPanel();
+  setListenStatus("preparing", "準備中…緑色になったら話してください"
+    + "<small>マイクの許可ダイアログが出たら「許可」を選んでください</small>");
+  /* 相手役の読み上げ停止直後や前セッション破棄直後は、少し置いてから開始する */
+  var delay = hadPrev ? 350 : 150;
+  s.timers.push(setTimeout(function(){
+    if (s.dead) return;
+    startMicMeter(s).then(function(meterResult){
+      s.meterPending = false;
+      if (s.dead) return;
+      if (meterResult === "denied"){
+        failListening(s, "マイクの使用が許可されていません。アドレスバー左のアイコンからサイト設定を開き、マイクを「許可」にして再読み込みしてください。"
+          + "Museアプリ内や共有リンクの埋め込み表示では許可が届かないことがあります。その場合は通常のブラウザで開いてください。"
+          + "採点なしで進むこともできますが、合格にはなりません。", true);
+        return;
+      }
+      /* メーター取得（＝マイク許可）のあとに認識を開始し、合図を明確にする */
+      s.deadline = Math.max(s.deadline, Date.now() + LISTEN_WAIT_MS);
+      startRecognitionAttempt(s);
+    });
+  }, delay));
+  /* 待ち時間切れの見張り：認識が固まっても必ず終わらせる */
+  s.timers.push(setInterval(function(){
+    if (s.dead || s.meterPending) return;
+    if (Date.now() > s.deadline && !s.userStopped){
+      if (s.finals.length || (s.interim || "").trim()){ finalizeListening(s); return; }
+      if (s.rec && !s.attemptEnded){
+        try { s.rec.stop(); } catch(e) {}
+        /* onend が来なければ強制終了して案内を出す */
+        s.timers.push(setTimeout(function(){
+          if (!s.dead) handleAttemptEnd(s);
+        }, 1500));
+      } else if (!s.rec){
+        handleAttemptEnd(s);
+      }
+    }
+  }, 600));
+}
+function finishListeningByUser(){
+  var s = talk && talk.session;
+  if (!s || s.dead) return;
+  s.userStopped = true;
+  talk.phase = "finishing";
+  setListenStatus("preparing", "採点しています…");
+  var doneBtn = $("talk-done");
+  if (doneBtn) doneBtn.disabled = true;
+  if (s.rec && !s.attemptEnded){
+    try { s.rec.stop(); } catch(e) { finalizeListening(s); return; }
+    /* 最終結果が返ってこなければ、手元の聞き取りで採点する */
+    s.timers.push(setTimeout(function(){
+      if (!s.dead) finalizeListening(s);
+    }, 1600));
+  } else {
+    finalizeListening(s);
   }
 }
 function finishTalk(){
