@@ -1181,5 +1181,21 @@ loadBlocks();
   setInterval(place,2000);
 })();
 </script>
+<script>
+(function(){
+  function placeAlert(){
+    var alert=document.querySelector('.alert-block');
+    var live=document.getElementById('live');
+    if(alert&&live&&alert.nextElementSibling!==live){
+      live.before(alert);
+      alert.style.width='min(960px,calc(100% - 28px))';
+      alert.style.marginLeft='auto';alert.style.marginRight='auto';alert.style.boxSizing='border-box';
+    }
+  }
+  placeAlert();
+  new MutationObserver(placeAlert).observe(document.body,{childList:true,subtree:true});
+  setInterval(placeAlert,2000);
+})();
+</script>
 </body>
 </html>
