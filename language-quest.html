@@ -74,7 +74,7 @@
   .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:.01em}
   .hero h1 .hl{color:var(--accent);white-space:nowrap}
   .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-weight:700;font-size:15.5px;line-height:1.7}
-  .lang-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 8px}
+  .lang-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:26px 0 8px}
   .lang-btn{
     border:2px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);
     padding:16px 8px 13px;text-align:center;transition:transform .12s, background .12s;min-height:104px;
@@ -91,6 +91,48 @@
   .lang-btn[aria-pressed="true"] .lnative{color:color-mix(in srgb,var(--pine-ink) 75%,transparent)}
   .lang-btn[aria-pressed="true"] .lprog{color:var(--mustard)}
 
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .other-panel{
+    margin:14px 0 4px;border:2px solid var(--line);border-radius:20px;background:var(--surface);
+    box-shadow:var(--shadow);padding:18px;text-align:left;
+  }
+  .other-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .other-head h3{margin:0;font-size:19px}
+  .other-head span{color:var(--muted);font-weight:700;font-size:13px}
+  .other-search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .other-search{
+    flex:1;min-width:min(320px,100%);font:inherit;font-weight:700;font-size:16px;color:var(--ink);
+    background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;
+  }
+  .other-count{font-weight:800;color:var(--muted);white-space:nowrap}
+  .other-list{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+    max-height:392px;overflow:auto;padding:2px;
+  }
+  .other-item{
+    display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);
+    border-radius:16px;background:var(--surface2);padding:10px 12px;min-height:64px;
+  }
+  .other-item:active{transform:translateY(2px)}
+  .other-item .medal{
+    flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;
+    font-family:"Baloo 2","M PLUS Rounded 1c",sans-serif;
+  }
+  .other-item .o-main{flex:1;min-width:0}
+  .other-item .o-name{display:block;font-weight:800;font-size:16px;line-height:1.3}
+  .other-item .o-native{display:block;color:var(--muted);font-size:12.5px;font-weight:700;overflow-wrap:anywhere}
+  .other-item .o-prog{font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap;text-align:right}
+  .other-item[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink)}
+  .other-item[aria-pressed="true"] .o-native{color:color-mix(in srgb,var(--pine-ink) 78%,transparent)}
+  .other-item[aria-pressed="true"] .o-prog{color:var(--mustard)}
+  .other-empty{grid-column:1/-1;color:var(--muted);font-weight:700;line-height:1.7;padding:10px 4px}
+  .other-note{margin:12px 0 0;color:var(--muted);font-weight:700;font-size:13px;line-height:1.7}
+  .sec-head{scroll-margin-top:104px}
+  .word-card .phrase,.bubble .b-text,.your-turn .yt-text,.q-main,.choice,.token,
+  .compare-model,.score-heard-text,.heard-live,.voice-sample,.other-item .o-native,.lang-btn .lnative{
+    unicode-bidi:plaintext;
+  }
   .today{
     margin:20px 0 4px;border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:18px;
     padding:13px 18px;display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--surface) 65%,transparent);
@@ -445,8 +487,10 @@
 
   [hidden]{display:none !important}
   @media (max-width:640px){
-    .lang-grid{grid-template-columns:repeat(2,1fr)}
-    .lang-grid .lang-btn:last-child{grid-column:span 2}
+    .lang-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+    .lang-btn{padding:13px 4px 11px;min-height:96px}
+    .lang-btn .lname{font-size:15.5px}
+    .other-list{grid-template-columns:1fr;max-height:364px}
     .how{grid-template-columns:1fr}
     .choices{grid-template-columns:1fr}
     .stage-card{width:94%;padding:15px 16px;gap:13px}
@@ -485,10 +529,21 @@
   <section id="view-home">
     <div class="hero">
       <h1>言葉の島を、<span class="hl">ひとつずつ</span>制覇しよう</h1>
-      <p>言語を選んでステージを進むと、単語カード→クイズ→マイクで話す会話練習（発音スコア付き）まで一続きで学べます。クイズと会話練習の両方をクリアすると次のステージが開きます。</p>
+      <p>言語を選んでステージを進むと、単語カード→クイズ→マイクで話す会話練習（発音スコア付き）まで一続きで学べます。前面の5言語に加え、「その他」から30言語を選べます。クイズと会話練習の両方をクリアすると次のステージが開きます。</p>
     </div>
 
     <div class="lang-grid" id="lang-grid" role="group" aria-label="言語を選ぶ"></div>
+
+    <div class="other-panel" id="other-panel" hidden>
+      <div class="other-head"><h3>その他の言語</h3><span>日本語名で検索して選べます</span></div>
+      <div class="other-search-row">
+        <label class="sr-only" for="other-search">言語名で検索</label>
+        <input class="other-search" id="other-search" type="search" placeholder="言語名で検索（例：フランス、ドイツ、タイ）" autocomplete="off">
+        <span class="other-count" id="other-count" aria-live="polite"></span>
+      </div>
+      <div class="other-list" id="other-list" role="group" aria-label="その他の言語一覧"></div>
+      <p class="other-note">選んだ言語も前面の5言語と同じ5ステージ構成で、進捗は言語ごとに保存されます。読み上げの声や音声認識の対応はブラウザ・端末で変わります（Chromeが最も多くの言語に対応しています）。</p>
+    </div>
 
     <div class="today" id="today-box"></div>
 
@@ -662,7 +717,8 @@ var LANGS = {
       sentence:{ja:"今夜、映画を見よう",tokens:["Laten","we","vanavond","een","film","kijken"]} }
   ]}
 };
-var LANG_KEYS = ["en","zh","ko","es","nl"];
+var MAIN_LANG_KEYS = ["en","zh","ko","es","nl"];
+var LANG_KEYS = MAIN_LANG_KEYS.slice();
 /* 会話台本: [相手/自分, セリフ, 読みガイド, 日本語訳] */
 var DIALOGUES = {
 en:[
@@ -851,6 +907,395 @@ nl:[
   ["p","Welterusten!","ヴェルテリュステン","おやすみなさい！"]]
 ]
 };
+var EXTRA_DEFS = [
+["fr","フランス語","Français","FR","fr-FR","#2f5aa8","Hana",[
+["Salut","サリュ"],["Bonjour","ボンジュール"],["Merci","メルシー"],["Excusez-moi","エクスキュゼ モワ"],["À plus tard","ア プリュ タール"],["Comment allez-vous ?","コマン タレ ヴ"],
+["Je m'appelle …","ジュ マペル"],["Je viens du Japon","ジュ ヴィアン デュ ジャポン"],["J'habite à Okinawa","ジャビット ア オキナワ"],["J'aime la musique","ジェーム ラ ミュジーク"],["Je suis designer","ジュ スュイ デザイネール"],["C'est un plaisir de vous rencontrer","セ タン プレジール ドゥ ヴ ランコントレ"],
+["Combien ça coûte ?","コンビアン サ クート"],["Je voudrais ceci, s'il vous plaît","ジュ ヴードレ ススィ スィル ヴ プレ"],["Un café, s'il vous plaît","アン カフェ スィル ヴ プレ"],["L'addition, s'il vous plaît","ラディスィオン スィル ヴ プレ"],["C'est délicieux","セ デリスィユー"],["Vous avez une taille plus petite ?","ヴ ザヴェ ユヌ タイユ プリュ プティット"],
+["Où est la gare ?","ウ エ ラ ガール"],["Tournez à gauche ici","トゥルネ ア ゴーシュ イスィ"],["Allez tout droit","アレ トゥ ドロワ"],["C'est loin d'ici ?","セ ロワン ディスィ"],["Je veux aller à la plage","ジュ ヴ アレ ア ラ プラージュ"],["Pouvez-vous me montrer sur la carte ?","プヴェ ヴ ム モントレ スュル ラ カルト"],
+["Que faites-vous ?","ク フェット ヴ"],["C'était très amusant","セテ トレ ザミュザン"],["Allons-y ensemble","アロン ズィ アンサンブル"],["Je dois me reposer un peu","ジュ ドワ ム ルポゼ アン プ"],["Ça a l'air génial","サ ア レール ジェニアル"],["À demain","ア ドゥマン"],
+["Je vais bien, merci","ジュ ヴェ ビアン メルシー"],["Vous avez du temps aujourd'hui ?","ヴ ザヴェ デュ タン オジュルデュイ"],["Oui, j'ai du temps","ウイ ジェ デュ タン"],["Super !","スュペール"],["Au revoir","オ ルヴォワール"],["Comment vous appelez-vous ?","コマン ヴ ザプレ ヴ"],
+["D'où venez-vous ?","ドゥ ヴネ ヴ"],["Qu'est-ce que vous aimez ?","ケス ク ヴ ゼメ"],["Bonjour, je peux vous aider ?","ボンジュール ジュ プ ヴ ゼデ"],["Vous voulez boire quelque chose ?","ヴ ヴレ ボワール ケルク ショーズ"],["Voici","ヴォワスィ"],["De rien","ドゥ リアン"],
+["Où allez-vous ?","ウ アレ ヴ"],["Non, c'est près de l'hôtel","ノン セ プレ ドゥ ロテル"],["Que faites-vous ce soir ?","ク フェット ヴ ス ソワール"],["Je dois me reposer un peu, mais je vais bien","ジュ ドワ ム ルポゼ アン プ メ ジュ ヴェ ビアン"],["Bonne nuit","ボンヌ ニュイ"]
+],[["Je","suis","très","content","aujourd'hui"],["J'aime","beaucoup","le","café"],["Cette","soupe","est","très","délicieuse"],["La","gare","est","près","de","l'hôtel"],["Ce","soir","regardons","un","film"]],"French furansugo"],
+["de","ドイツ語","Deutsch","DE","de-DE","#b8860b","Hana",[
+["Hallo","ハロー"],["Guten Morgen","グーテン モルゲン"],["Danke","ダンケ"],["Entschuldigung","エントシュルディグング"],["Bis später","ビス シュペーター"],["Wie geht es Ihnen?","ヴィー ゲート エス イーネン"],
+["Ich heiße …","イッヒ ハイセ"],["Ich komme aus Japan","イッヒ コメ アウス ヤーパン"],["Ich wohne in Okinawa","イッヒ ヴォーネ イン オキナワ"],["Ich mag Musik","イッヒ マーク ムジーク"],["Mein Beruf ist Design","マイン ベルーフ イスト デザイン"],["Freut mich, Sie kennenzulernen","フロイト ミッヒ ズィー ケネンツーレルネン"],
+["Wie viel kostet das?","ヴィー フィール コステット ダス"],["Ich möchte das, bitte","イッヒ メヒテ ダス ビッテ"],["Einen Kaffee, bitte","アイネン カフェ ビッテ"],["Die Rechnung, bitte","ディー レヒヌング ビッテ"],["Es ist lecker","エス イスト レッカー"],["Haben Sie eine kleinere Größe?","ハーベン ズィー アイネ クライネレ グレーセ"],
+["Wo ist der Bahnhof?","ヴォー イスト デア バーンホーフ"],["Biegen Sie hier links ab","ビーゲン ズィー ヒア リンクス アプ"],["Gehen Sie geradeaus","ゲーエン ズィー ゲラーデアウス"],["Ist es weit von hier?","イスト エス ヴァイト フォン ヒア"],["Ich möchte zum Strand","イッヒ メヒテ ツム シュトラント"],["Können Sie es mir auf der Karte zeigen?","ケネン ズィー エス ミア アウフ デア カルテ ツァイゲン"],
+["Was machen Sie?","ヴァス マッヘン ズィー"],["Ich hatte eine schöne Zeit","イッヒ ハッテ アイネ シェーネ ツァイト"],["Gehen wir zusammen","ゲーエン ヴィア ツザメン"],["Ich muss mich ein bisschen ausruhen","イッヒ ムス ミッヒ アイン ビスヒェン アウスルーエン"],["Das klingt toll","ダス クリンクト トル"],["Bis morgen","ビス モルゲン"],
+["Mir geht es gut, danke","ミア ゲート エス グート ダンケ"],["Haben Sie heute Zeit?","ハーベン ズィー ホイテ ツァイト"],["Ja, ich habe Zeit","ヤー イッヒ ハーベ ツァイト"],["Toll!","トル"],["Auf Wiedersehen","アウフ ヴィーダーザーエン"],["Wie heißen Sie?","ヴィー ハイセン ズィー"],
+["Woher kommen Sie?","ヴォーヘア コメン ズィー"],["Was mögen Sie?","ヴァス メーゲン ズィー"],["Hallo, kann ich Ihnen helfen?","ハロー カン イッヒ イーネン ヘルフェン"],["Möchten Sie etwas trinken?","メヒテン ズィー エトヴァス トリンケン"],["Hier, bitte","ヒア ビッテ"],["Gern geschehen","ゲルン ゲシェーエン"],
+["Wohin gehen Sie?","ヴォーヒン ゲーエン ズィー"],["Nein, es ist in der Nähe des Hotels","ナイン エス イスト イン デア ネーエ デス ホテルス"],["Was machen Sie heute Abend?","ヴァス マッヘン ズィー ホイテ アーベント"],["Ich muss mich ein bisschen ausruhen, aber mir geht es gut","イッヒ ムス ミッヒ アイン ビスヒェン アウスルーエン アーバー ミア ゲート エス グート"],["Gute Nacht","グーテ ナハト"]
+],[["Ich","bin","heute","sehr","glücklich"],["Ich","mag","Kaffee","sehr"],["Diese","Suppe","ist","sehr","lecker"],["Der","Bahnhof","ist","in","der","Nähe","des","Hotels"],["Schauen","wir","heute","Abend","einen","Film"]],"German doitsugo"],
+["it","イタリア語","Italiano","IT","it-IT","#2e8b57","Hana",[
+["Ciao","チャオ"],["Buongiorno","ボンジョルノ"],["Grazie","グラツィエ"],["Mi scusi","ミ スクーズィ"],["A più tardi","ア ピュ タルディ"],["Come sta?","コメ スタ"],
+["Mi chiamo …","ミ キアーモ"],["Vengo dal Giappone","ヴェンゴ ダル ジャッポーネ"],["Vivo a Okinawa","ヴィーヴォ ア オキナワ"],["Mi piace la musica","ミ ピアーチェ ラ ムーズィカ"],["Il mio lavoro è il design","イル ミオ ラヴォーロ エ イル デザイン"],["Piacere di conoscerla","ピアチェーレ ディ コノッシェルラ"],
+["Quanto costa questo?","クアント コスタ クエスト"],["Vorrei questo, per favore","ヴォレイ クエスト ペル ファヴォーレ"],["Un caffè, per favore","ウン カッフェ ペル ファヴォーレ"],["Il conto, per favore","イル コント ペル ファヴォーレ"],["È delizioso","エ デリツィオーゾ"],["Ha una taglia più piccola?","ア ウーナ タッリア ピュ ピッコラ"],
+["Dov'è la stazione?","ドヴェ ラ スタツィオーネ"],["Giri a sinistra qui","ジーリ ア スィニストラ クイ"],["Vada dritto","ヴァーダ ドリット"],["È lontano da qui?","エ ロンターノ ダ クイ"],["Voglio andare in spiaggia","ヴォッリオ アンダーレ イン スピアッジャ"],["Può mostrarmelo sulla mappa?","プオ モストラルメロ スッラ マッパ"],
+["Cosa sta facendo?","コーザ スタ ファチェンド"],["È stato molto divertente","エ スタート モルト ディヴェルテンテ"],["Andiamo insieme","アンディアーモ インスィエーメ"],["Devo riposare un po'","デーヴォ リポザーレ ウン ポ"],["Sembra fantastico","センブラ ファンタスティコ"],["A domani","ア ドマーニ"],
+["Sto bene, grazie","スト ベーネ グラツィエ"],["Ha tempo oggi?","ア テンポ オッジ"],["Sì, ho tempo","スィ オ テンポ"],["Fantastico!","ファンタスティコ"],["Arrivederci","アッリヴェデルチ"],["Come si chiama?","コメ スィ キアーマ"],
+["Da dove viene?","ダ ドーヴェ ヴィエーネ"],["Cosa le piace?","コーザ レ ピアーチェ"],["Buongiorno, posso aiutarla?","ボンジョルノ ポッソ アイウタルラ"],["Vuole qualcosa da bere?","ヴオーレ クアルコーザ ダ ベーレ"],["Ecco a lei","エッコ ア レイ"],["Prego","プレゴ"],
+["Dove va?","ドーヴェ ヴァ"],["No, è vicino all'hotel","ノ エ ヴィチーノ アッロテル"],["Cosa fa stasera?","コーザ ファ スタセーラ"],["Devo riposare un po', ma sto bene","デーヴォ リポザーレ ウン ポ マ スト ベーネ"],["Buonanotte","ボナノッテ"]
+],[["Oggi","sono","molto","felice"],["Mi","piace","molto","il","caffè"],["Questa","zuppa","è","molto","deliziosa"],["La","stazione","è","vicino","all'hotel"],["Stasera","guardiamo","un","film"]],"Italian itariago"],
+["pt","ポルトガル語","Português","PT","pt-PT","#1f7a5c","Hana",[
+["Olá","オラー"],["Bom dia","ボン ディーア"],["Obrigado","オブリガード"],["Com licença","コン リセンサ"],["Até logo","アテ ローゴ"],["Como está?","コモ エシュター"],
+["Chamo-me …","シャーモ メ"],["Sou do Japão","ソウ ド ジャパォン"],["Vivo em Okinawa","ヴィーヴォ エン オキナワ"],["Gosto de música","ゴシュト デ ムーズィカ"],["O meu trabalho é design","オ メウ トラバーリョ エ デザイン"],["Muito prazer","ムイト プラゼール"],
+["Quanto custa isto?","クアント クシュタ イシュト"],["Quero isto, por favor","ケーロ イシュト ポル ファヴォール"],["Um café, por favor","ウン カフェ ポル ファヴォール"],["A conta, por favor","ア コンタ ポル ファヴォール"],["Está delicioso","エシュター デリスィオーゾ"],["Tem um tamanho mais pequeno?","テン ウン タマーニョ マイシュ ペケーノ"],
+["Onde fica a estação?","オンデ フィーカ ア エシュタサォン"],["Vire à esquerda aqui","ヴィーレ ア エシュケルダ アキー"],["Vá em frente","ヴァー エン フレンテ"],["É longe daqui?","エ ロンジェ ダキー"],["Quero ir à praia","ケーロ イール ア プライア"],["Pode mostrar-me no mapa?","ポーデ モシュトラール メ ノ マーパ"],
+["O que está a fazer?","オ ケ エシュター ア ファゼール"],["Diverti-me muito","ディヴェルティ メ ムイト"],["Vamos juntos","ヴァーモシュ ジュントシュ"],["Preciso de descansar um pouco","プレシーズ デ デシュカンサール ウン ポウコ"],["Parece ótimo","パレーセ オーティモ"],["Até amanhã","アテ アマニャン"],
+["Estou bem, obrigado","エシュトウ ベン オブリガード"],["Tem tempo hoje?","テン テンポ オージェ"],["Sim, tenho tempo","スィン テーニョ テンポ"],["Ótimo!","オーティモ"],["Adeus","アデウシュ"],["Como se chama?","コモ セ シャーマ"],
+["De onde é?","デ オンデ エ"],["Do que gosta?","ド ケ ゴシュタ"],["Olá, posso ajudar?","オラー ポッソ アジュダール"],["Quer algo para beber?","ケール アウゴ パラ ベベール"],["Aqui tem","アキー テン"],["De nada","デ ナーダ"],
+["Para onde vai?","パラ オンデ ヴァイ"],["Não, fica perto do hotel","ナォン フィーカ ペルト ド オテル"],["O que faz esta noite?","オ ケ ファシュ エシュタ ノイテ"],["Preciso de descansar um pouco, mas estou bem","プレシーズ デ デシュカンサール ウン ポウコ マシュ エシュトウ ベン"],["Boa noite","ボーア ノイテ"]
+],[["Hoje","estou","muito","feliz"],["Gosto","muito","de","café"],["Esta","sopa","está","muito","deliciosa"],["A","estação","fica","perto","do","hotel"],["Esta","noite","vemos","um","filme"]],"Portuguese porutogarugo"],
+["ru","ロシア語","Русский","RU","ru-RU","#7a3b8f","Хана",[
+["Здравствуйте","ズドラーストヴイチェ"],["Доброе утро","ドーブラエ ウートラ"],["Спасибо","スパシーバ"],["Извините","イズヴィニーチェ"],["До встречи","ダ フストレーチ"],["Как дела?","カーク ヂラー"],
+["Меня зовут …","ミニャー ザヴート"],["Я из Японии","ヤー イス ヤポーニイ"],["Я живу на Окинаве","ヤー ジヴー ナ オキナーヴェ"],["Я люблю музыку","ヤー リュブリュー ムーズィク"],["Моя работа — дизайн","マヤー ラボータ デザイン"],["Приятно познакомиться","プリヤートナ パズナコーミッツァ"],
+["Сколько это стоит?","スコーリカ エータ ストーイト"],["Я хочу это, пожалуйста","ヤー ハチュー エータ パジャールスタ"],["Кофе, пожалуйста","コーフェ パジャールスタ"],["Счёт, пожалуйста","スチョート パジャールスタ"],["Это очень вкусно","エータ オーチェン フクースナ"],["У вас есть размер поменьше?","ウ ヴァース イェースチ ラズメール パメーニシェ"],
+["Где вокзал?","グヂェ ヴァグザール"],["Поверните здесь налево","パヴィルニーチェ ヅヂェース ナリェーヴァ"],["Идите прямо","イディーチェ プリャーマ"],["Это далеко отсюда?","エータ ダリコー アツスューダ"],["Я хочу пойти на пляж","ヤー ハチュー パイチー ナ プリャーシュ"],["Можете показать на карте?","モージェチェ パカザーチ ナ カールチェ"],
+["Что вы делаете?","シトー ヴィ ヂェーラエチェ"],["Мне было очень весело","ムニェー ブィーラ オーチェン ヴェースィラ"],["Пойдём вместе","パイヂョーム フメースチェ"],["Мне нужно немного отдохнуть","ムニェー ヌージナ ニムノーガ アッドフヌーチ"],["Звучит отлично","ズヴチート アトリーチナ"],["До завтра","ダ ザーフトラ"],
+["У меня всё хорошо, спасибо","ウ ミニャー フショー ハラショー スパシーバ"],["У вас есть время сегодня?","ウ ヴァース イェースチ フレーミャ シヴォードニャ"],["Да, у меня есть время","ダー ウ ミニャー イェースチ フレーミャ"],["Отлично!","アトリーチナ"],["До свидания","ダ スヴィダーニヤ"],["Как вас зовут?","カーク ヴァース ザヴート"],
+["Откуда вы?","アットクーダ ヴィ"],["Что вы любите?","シトー ヴィ リュービチェ"],["Здравствуйте, могу я помочь?","ズドラーストヴイチェ マグー ヤー パモーチ"],["Хотите что-нибудь выпить?","ハチーチェ シトー ニブーチ ヴィーピチ"],["Вот, пожалуйста","ヴォート パジャールスタ"],["Пожалуйста","パジャールスタ"],
+["Куда вы идёте?","クダー ヴィ イディョーチェ"],["Нет, это рядом с отелем","ニェート エータ リャーダム ス アチェーレム"],["Что вы делаете сегодня вечером?","シトー ヴィ ヂェーラエチェ シヴォードニャ ヴェーチェラム"],["Мне нужно немного отдохнуть, но у меня всё хорошо","ムニェー ヌージナ ニムノーガ アッドフヌーチ ノ ウ ミニャー フショー ハラショー"],["Спокойной ночи","スパコーイナイ ノーチ"]
+],[["Сегодня","у","меня","очень","хорошее","настроение"],["Я","очень","люблю","кофе"],["Этот","суп","очень","вкусный"],["Вокзал","рядом","с","отелем"],["Сегодня","вечером","посмотрим","фильм"]],"Russian roshiago"],
+["ar","アラビア語","العربية","AR","ar-SA","#1a7a4a","هانا",[
+["مرحبا","マルハバン"],["صباح الخير","サバーフ アルハイル"],["شكرا","シュクラン"],["لو سمحت","ラウ サマフタ"],["إلى اللقاء","イラッリカー"],["كيف حالك؟","カイファ ハールク"],
+["اسمي …","イスミー"],["أنا من اليابان","アナー ミナルヤーバーン"],["أعيش في أوكيناوا","アイーシュ フィー オキナーワ"],["أحب الموسيقى","ウヒッブ アルムースィーカ"],["عملي هو التصميم","アマリー フワッタスミーム"],["تشرفت بلقائك","タシャッラフトゥ ビリカーイカ"],
+["كم سعر هذا؟","カム スィアル ハーザ"],["أريد هذا من فضلك","ウリード ハーザ ミン ファドリカ"],["قهوة من فضلك","カフワ ミン ファドリカ"],["الحساب من فضلك","アルヒサーブ ミン ファドリカ"],["هذا لذيذ","ハーザ ラズィーズ"],["هل لديك مقاس أصغر؟","ハル ラダイカ マカース アスガル"],
+["أين المحطة؟","アイナルマハッタ"],["انعطف يسارا هنا","インタティフ ヤサーラン フナー"],["اذهب مباشرة","イズハブ ムバーシャラタン"],["هل هو بعيد من هنا؟","ハル フワ バイード ミン フナー"],["أريد الذهاب إلى الشاطئ","ウリード アッザハーブ イラッシャーティ"],["هل يمكنك أن تريني على الخريطة؟","ハル ユムキヌカ アン トゥリーヤニー アラルハリータ"],
+["ماذا تفعل؟","マーザー タフアル"],["قضيت وقتا ممتعا","カダイトゥ ワクタン ムムティアン"],["لنذهب معا","リナズハブ マアン"],["أحتاج إلى الراحة قليلا","アフタージュ イラッラーハ カリーラン"],["يبدو رائعا","ヤブドゥー ラーイアン"],["إلى الغد","イラルガド"],
+["أنا بخير، شكرا","アナー ビハイル シュクラン"],["هل لديك وقت اليوم؟","ハル ラダイカ ワクト アルヤウム"],["نعم، لدي وقت","ナアム ラダイヤ ワクト"],["رائع!","ラーイ"],["وداعا","ワダーアン"],["ما اسمك؟","マスムカ"],
+["من أين أنت؟","ミン アイナ アンタ"],["ماذا تحب؟","マーザー トゥヒッブ"],["مرحبا، هل يمكنني مساعدتك؟","マルハバン ハル ユムキヌニー ムサーアダトゥカ"],["هل تريد شيئا للشرب؟","ハル トゥリード シャイ アン リッシャルブ"],["تفضل","タファッダル"],["على الرحب والسعة","アラッラフブ ワッサア"],
+["إلى أين تذهب؟","イラー アイナ タズハブ"],["لا، إنه قريب من الفندق","ラー インナフ カリーブ ミナルファンドゥク"],["ماذا تفعل الليلة؟","マーザー タフアル アルライラ"],["أحتاج إلى الراحة قليلا، لكنني بخير","アフタージュ イラッラーハ カリーラン ラーキンナニー ビハイル"],["تصبح على خير","トゥスビフ アラー ハイル"]
+],[["أنا","سعيد","جدا","اليوم"],["أحب","القهوة","كثيرا"],["هذا","الحساء","لذيذ","جدا"],["المحطة","قريبة","من","الفندق"],["لنشاهد","فيلما","الليلة"]],"Arabic arabiago"],
+["hi","ヒンディー語","हिन्दी","HI","hi-IN","#e07b2a","हाना",[
+["नमस्ते","ナマステ"],["सुप्रभात","スプラバート"],["धन्यवाद","ダニャヴァード"],["माफ़ कीजिए","マーフ キージエ"],["फिर मिलेंगे","フィル ミレンゲ"],["आप कैसे हैं?","アープ カイセ ハイン"],
+["मेरा नाम … है","メーラー ナーム ハイ"],["मैं जापान से हूँ","マイ ジャーパーン セ フーン"],["मेरा घर ओकिनावा में है","メーラー ガル オキナーワ メン ハイ"],["मुझे संगीत पसंद है","ムジェ サンギート パサンド ハイ"],["मेरा काम डिज़ाइन है","メーラー カーム デザーイン ハイ"],["आपसे मिलकर खुशी हुई","アープセ ミルカル クシー フイー"],
+["यह कितने का है?","ヤハ キトネ カー ハイ"],["मुझे यह चाहिए","ムジェ ヤハ チャーヒエ"],["एक कॉफ़ी, कृपया","エーク コーフィー クリパヤー"],["बिल, कृपया","ビル クリパヤー"],["यह स्वादिष्ट है","ヤハ スヴァーディシュト ハイ"],["क्या आपके पास छोटा आकार है?","キャー アープケ パース チョーター アーカール ハイ"],
+["स्टेशन कहाँ है?","ステーション カハーン ハイ"],["यहाँ बाएँ मुड़िए","ヤハーン バーエン ムリエ"],["सीधे जाइए","スィーデ ジャーイエ"],["क्या यह यहाँ से दूर है?","キャー ヤハ ヤハーン セ ドゥール ハイ"],["मुझे समुद्र तट पर जाना है","ムジェ サムドラ タト パル ジャーナー ハイ"],["क्या आप मुझे नक्शे पर दिखा सकते हैं?","キャー アープ ムジェ ナクシェ パル ディカー サクテ ハイン"],
+["आप क्या कर रहे हैं?","アープ キャー カル ラヘ ハイン"],["मुझे बहुत मज़ा आया","ムジェ バフト マザー アーヤー"],["साथ चलते हैं","サート チャルテ ハイン"],["मुझे थोड़ा आराम चाहिए","ムジェ トーラー アーラーム チャーヒエ"],["यह बहुत अच्छा लगता है","ヤハ バフト アッチャー ラグター ハイ"],["कल मिलते हैं","カル ミルテ ハイン"],
+["मैं ठीक हूँ, धन्यवाद","マイ ティーク フーン ダニャヴァード"],["क्या आज आपके पास समय है?","キャー アージ アープケ パース サマイ ハイ"],["हाँ, मेरे पास समय है","ハーン メーレ パース サマイ ハイ"],["बहुत बढ़िया!","バフト バリヤー"],["अलविदा","アルヴィダー"],["आपका नाम क्या है?","アープカー ナーム キャー ハイ"],
+["आप कहाँ से हैं?","アープ カハーン セ ハイン"],["आपको क्या पसंद है?","アープコ キャー パサンド ハイ"],["नमस्ते, मैं आपकी मदद करूँ?","ナマステ マイ アープキー マダド カルーン"],["क्या आप कुछ पीना चाहेंगे?","キャー アープ クチ ピーナー チャーヘンゲ"],["यह लीजिए","ヤハ リージエ"],["कोई बात नहीं","コーイー バート ナヒーン"],
+["आप कहाँ जा रहे हैं?","アープ カハーン ジャー ラヘ ハイン"],["नहीं, यह होटल के पास है","ナヒーン ヤハ ホテル ケ パース ハイ"],["आज रात आप क्या कर रहे हैं?","アージ ラート アープ キャー カル ラヘ ハイン"],["मुझे थोड़ा आराम चाहिए, लेकिन मैं ठीक हूँ","ムジェ トーラー アーラーム チャーヒエ レーキン マイ ティーク フーン"],["शुभ रात्रि","シュブ ラートリ"]
+],[["मैं","आज","बहुत","खुश","हूँ"],["मुझे","कॉफ़ी","बहुत","पसंद","है"],["यह","सूप","बहुत","स्वादिष्ट","है"],["स्टेशन","होटल","के","पास","है"],["आज","रात","फ़िल्म","देखते","हैं"]],"Hindi hindiigo"],
+["th","タイ語","ภาษาไทย","TH","th-TH","#c0392b","ฮานะ",[
+["สวัสดี","サワッディー"],["สวัสดีตอนเช้า","サワッディー トーンチャーオ"],["ขอบคุณ","コープクン"],["ขอโทษ","コートート"],["แล้วเจอกัน","レーオ ジュー ガン"],["สบายดีไหม","サバーイ ディー マイ"],
+["ฉันชื่อ …","チャン チュー"],["ฉันมาจากญี่ปุ่น","チャン マー ジャーク イープン"],["ฉันอาศัยอยู่ในโอกินาวา","チャン アーサイ ユー ナイ オキナーワ"],["ฉันชอบดนตรี","チャン チョープ ドントリー"],["งานของฉันคือการออกแบบ","ンガーン コーン チャン クー ガーン オークベープ"],["ยินดีที่ได้รู้จัก","インディー ティー ダイ ルーチャック"],
+["อันนี้ราคาเท่าไหร่","アンニー ラーカー タオライ"],["ฉันเอาอันนี้","チャン アオ アンニー"],["กาแฟหนึ่งแก้ว","ガーフェー ヌン ゲーオ"],["เก็บเงินด้วย","ゲップ ングン ドゥアイ"],["อร่อยมาก","アローイ マーク"],["มีขนาดเล็กกว่านี้ไหม","ミー カナート レック グワー ニー マイ"],
+["สถานีอยู่ที่ไหน","サターニー ユー ティー ナイ"],["เลี้ยวซ้ายตรงนี้","リアオ サーイ トロン ニー"],["เดินตรงไป","ドゥーン トロン パイ"],["ไกลจากที่นี่ไหม","グライ ジャーク ティー ニー マイ"],["ฉันอยากไปชายหาด","チャン ヤーク パイ チャーイハート"],["ช่วยแสดงบนแผนที่ให้ดูหน่อยได้ไหม","チュアイ サデーン ボン ペーンティー ハイ ドゥー ノーイ ダイ マイ"],
+["คุณกำลังทำอะไร","クン ガムラン タム アライ"],["สนุกมาก","サヌック マーク"],["ไปด้วยกัน","パイ ドゥアイ ガン"],["ฉันต้องการพักผ่อนนิดหน่อย","チャン トーンガーン パックポーン ニットノーイ"],["ฟังดูดีมาก","ファン ドゥー ディー マーク"],["เจอกันพรุ่งนี้","ジュー ガン プルンニー"],
+["ฉันสบายดี ขอบคุณ","チャン サバーイ ディー コープクン"],["วันนี้คุณมีเวลาไหม","ワンニー クン ミー ウェーラー マイ"],["ใช่ ฉันมีเวลา","チャイ チャン ミー ウェーラー"],["เยี่ยมมาก!","イエーム マーク"],["ลาก่อน","ラーゴーン"],["คุณชื่ออะไร","クン チュー アライ"],
+["คุณมาจากไหน","クン マー ジャーク ナイ"],["คุณชอบอะไร","クン チョープ アライ"],["สวัสดี ให้ฉันช่วยไหม","サワッディー ハイ チャン チュアイ マイ"],["คุณอยากดื่มอะไรไหม","クン ヤーク ドゥーム アライ マイ"],["นี่ของคุณ","ニー コーン クン"],["ไม่เป็นไร","マイ ペンライ"],
+["คุณจะไปไหน","クン ジャ パイ ナイ"],["ไม่ อยู่ใกล้โรงแรม","マイ ユー グライ ローンゲレーム"],["คืนนี้คุณทำอะไร","クーンニー クン タム アライ"],["ฉันต้องการพักผ่อนนิดหน่อย แต่ฉันสบายดี","チャン トーンガーン パックポーン ニットノーイ テー チャン サバーイ ディー"],["ราตรีสวัสดิ์","ラートリー サワット"]
+],[["วันนี้","ฉัน","มีความสุข","มาก"],["ฉัน","ชอบ","กาแฟ","มาก"],["ซุป","นี้","อร่อย","มาก"],["สถานี","อยู่","ใกล้","โรงแรม"],["คืนนี้","ดู","หนัง","กัน"]],"Thai taigo"],
+["vi","ベトナム語","Tiếng Việt","VI","vi-VN","#d35400","Hana",[
+["Xin chào","シン チャオ"],["Chào buổi sáng","チャオ ブオイ サーン"],["Cảm ơn","カム オン"],["Xin lỗi","シン ロイ"],["Hẹn gặp lại","ヘン ガップ ライ"],["Bạn khỏe không?","バン クエー コン"],
+["Tên tôi là …","テン トイ ラー"],["Tôi đến từ Nhật Bản","トイ デン トゥ ニャット バーン"],["Tôi sống ở Okinawa","トイ ソーン オー オキナーワ"],["Tôi thích âm nhạc","トイ ティック アム ニャック"],["Công việc của tôi là thiết kế","コン ヴィエック クア トイ ラー ティエット ケー"],["Rất vui được gặp bạn","ラット ヴイ ドゥオック ガップ バン"],
+["Cái này giá bao nhiêu?","カイ ナイ ザー バオ ニエウ"],["Tôi muốn cái này","トイ ムオン カイ ナイ"],["Cho tôi một cà phê","チョ トイ モット カーフェー"],["Cho tôi tính tiền","チョ トイ ティン ティエン"],["Ngon lắm","ゴン ラム"],["Bạn có cỡ nhỏ hơn không?","バン コー コー ニョー ホン コン"],
+["Ga ở đâu?","ガー オー ダウ"],["Rẽ trái ở đây","レー チャイ オー ダイ"],["Đi thẳng","ディー タン"],["Có xa từ đây không?","コー サー トゥ ダイ コン"],["Tôi muốn đi biển","トイ ムオン ディー ビエン"],["Bạn có thể chỉ trên bản đồ không?","バン コー テー チー チェン バーン ドー コン"],
+["Bạn đang làm gì?","バン ダン ラム ズィー"],["Tôi đã có thời gian rất vui","トイ ダー コー トイ ザン ラット ヴイ"],["Đi cùng nhau nhé","ディー クン ニャウ ニェー"],["Tôi cần nghỉ ngơi một chút","トイ カン ギー ゴーイ モット チュット"],["Nghe hay đấy","ゲー ハイ ダイ"],["Hẹn gặp ngày mai","ヘン ガップ ガイ マイ"],
+["Tôi khỏe, cảm ơn","トイ クエー カム オン"],["Hôm nay bạn có thời gian không?","ホム ナイ バン コー トイ ザン コン"],["Có, tôi có thời gian","コー トイ コー トイ ザン"],["Tuyệt vời!","トゥイエット ヴォイ"],["Tạm biệt","タム ビエット"],["Bạn tên là gì?","バン テン ラー ズィー"],
+["Bạn đến từ đâu?","バン デン トゥ ダウ"],["Bạn thích gì?","バン ティック ズィー"],["Xin chào, tôi có thể giúp bạn không?","シン チャオ トイ コー テー ズップ バン コン"],["Bạn muốn uống gì không?","バン ムオン ウオン ズィー コン"],["Của bạn đây","クア バン ダイ"],["Không có gì","コン コー ズィー"],
+["Bạn đi đâu?","バン ディー ダウ"],["Không, nó gần khách sạn","コン ノー ガン カック サーン"],["Tối nay bạn làm gì?","トイ ナイ バン ラム ズィー"],["Tôi cần nghỉ ngơi một chút, nhưng tôi khỏe","トイ カン ギー ゴーイ モット チュット ヌン トイ クエー"],["Chúc ngủ ngon","チュック グー ゴン"]
+],[["Hôm","nay","tôi","rất","vui"],["Tôi","rất","thích","cà","phê"],["Súp","này","rất","ngon"],["Ga","gần","khách","sạn"],["Tối","nay","xem","phim","nhé"]],"Vietnamese betonamugo"],
+["id","インドネシア語","Bahasa Indonesia","ID","id-ID","#b03a2e","Hana",[
+["Halo","ハロ"],["Selamat pagi","スラマット パギ"],["Terima kasih","テリマ カシ"],["Maaf","マアフ"],["Sampai jumpa","サンパイ ジュンパ"],["Apa kabar?","アパ カバル"],
+["Nama saya …","ナマ サヤ"],["Saya dari Jepang","サヤ ダリ ジュパン"],["Saya tinggal di Okinawa","サヤ ティンガル ディ オキナワ"],["Saya suka musik","サヤ スカ ムシック"],["Pekerjaan saya adalah desain","プクルジャアン サヤ アダラ デサイン"],["Senang bertemu Anda","スナン ブルトゥム アンダ"],
+["Berapa harga ini?","ブラパ ハルガ イニ"],["Saya mau ini","サヤ マウ イニ"],["Kopi satu, tolong","コピ サトゥ トロン"],["Minta bon, tolong","ミンタ ボン トロン"],["Enak sekali","エナック スカリ"],["Ada ukuran yang lebih kecil?","アダ ウクラン ヤン ルビ クチル"],
+["Di mana stasiun?","ディ マナ スタシウン"],["Belok kiri di sini","ブロック キリ ディ シニ"],["Jalan lurus","ジャラン ルルス"],["Apakah jauh dari sini?","アパカ ジャウ ダリ シニ"],["Saya ingin pergi ke pantai","サヤ インギン プルギ ク パンタイ"],["Bisakah Anda tunjukkan di peta?","ビサカ アンダ トゥンジュッカン ディ プタ"],
+["Anda sedang apa?","アンダ スダン アパ"],["Saya bersenang-senang","サヤ ブルスナン スナン"],["Ayo pergi bersama","アヨ プルギ ブルサマ"],["Saya perlu istirahat sebentar","サヤ プルル イスティラハット スブンタール"],["Kedengarannya bagus","クドゥンガランニャ バグス"],["Sampai besok","サンパイ ベソック"],
+["Saya baik, terima kasih","サヤ バイック テリマ カシ"],["Apakah Anda punya waktu hari ini?","アパカ アンダ プニャ ワクトゥ ハリ イニ"],["Ya, saya punya waktu","ヤ サヤ プニャ ワクトゥ"],["Bagus sekali!","バグス スカリ"],["Selamat tinggal","スラマット ティンガル"],["Siapa nama Anda?","シアパ ナマ アンダ"],
+["Anda dari mana?","アンダ ダリ マナ"],["Anda suka apa?","アンダ スカ アパ"],["Halo, bisa saya bantu?","ハロ ビサ サヤ バントゥ"],["Anda mau minum apa?","アンダ マウ ミヌム アパ"],["Ini untuk Anda","イニ ウントゥック アンダ"],["Sama-sama","サマ サマ"],
+["Anda mau ke mana?","アンダ マウ ク マナ"],["Tidak, dekat hotel","ティダック ドゥカット ホテル"],["Malam ini Anda mau apa?","マラム イニ アンダ マウ アパ"],["Saya perlu istirahat sebentar, tapi saya baik","サヤ プルル イスティラハット スブンタール タピ サヤ バイック"],["Selamat tidur","スラマット ティドゥール"]
+],[["Hari","ini","saya","sangat","senang"],["Saya","sangat","suka","kopi"],["Sup","ini","sangat","enak"],["Stasiun","dekat","hotel"],["Malam","ini","nonton","film","yuk"]],"Indonesian indoneshiago"],
+["tr","トルコ語","Türkçe","TR","tr-TR","#a93226","Hana",[
+["Merhaba","メルハバ"],["Günaydın","ギュナイドゥン"],["Teşekkür ederim","テシェッキュル エデリム"],["Affedersiniz","アッフェデルスィニズ"],["Görüşürüz","ギョリュシュリュズ"],["Nasılsınız?","ナスルスヌズ"],
+["Benim adım …","ベニム アドゥム"],["Japonya'dan geliyorum","ジャポンヤダン ゲリヨルム"],["Okinawa'da yaşıyorum","オキナワダ ヤシュヨルム"],["Müziği severim","ミュズィー セヴェリム"],["İşim tasarım","イシム タサールム"],["Tanıştığımıza memnun oldum","タヌシュトゥームザ メムヌン オルドゥム"],
+["Bu ne kadar?","ブ ネ カダル"],["Bunu istiyorum, lütfen","ブヌ イスティヨルム リュトフェン"],["Bir kahve, lütfen","ビル カフヴェ リュトフェン"],["Hesap, lütfen","ヘサップ リュトフェン"],["Çok lezzetli","チョック レッゼトリ"],["Daha küçük beden var mı?","ダハ キュチュック ベデン ヴァル ム"],
+["İstasyon nerede?","イスターション ネレデ"],["Buradan sola dönün","ブラダン ソラ ドニュン"],["Düz gidin","ドゥズ ギディン"],["Buradan uzak mı?","ブラダン ウザック ム"],["Plaja gitmek istiyorum","プラジャ ギトメック イスティヨルム"],["Haritada gösterebilir misiniz?","ハリタダ ギョステレビリル ミスィニズ"],
+["Ne yapıyorsunuz?","ネ ヤプヨルスヌズ"],["Çok eğlendim","チョック エーレンディム"],["Birlikte gidelim","ビルリクテ ギデリム"],["Biraz dinlenmem lazım","ビラズ ディンレンメム ラーズム"],["Kulağa harika geliyor","クラー ハリカ ゲリヨル"],["Yarın görüşürüz","ヤルン ギョリュシュリュズ"],
+["İyiyim, teşekkür ederim","イユイム テシェッキュル エデリム"],["Bugün zamanınız var mı?","ブギュン ザマヌヌズ ヴァル ム"],["Evet, zamanım var","エヴェット ザマヌム ヴァル"],["Harika!","ハリカ"],["Hoşça kalın","ホシュチャ カルン"],["Adınız ne?","アドゥヌズ ネ"],
+["Nerelisiniz?","ネレリスィニズ"],["Neyi seversiniz?","ネイ セヴェルスィニズ"],["Merhaba, yardımcı olabilir miyim?","メルハバ ヤルドゥムジュ オラビリル ミイム"],["Bir şey içmek ister misiniz?","ビル シェイ イチメック イステル ミスィニズ"],["Buyurun","ブユルン"],["Rica ederim","リジャ エデリム"],
+["Nereye gidiyorsunuz?","ネレエ ギディヨルスヌズ"],["Hayır, otelin yakınında","ハユル オテリン ヤクヌンダ"],["Bu akşam ne yapıyorsunuz?","ブ アクシャム ネ ヤプヨルスヌズ"],["Biraz dinlenmem lazım ama iyiyim","ビラズ ディンレンメム ラーズム アマ イユイム"],["İyi geceler","イイ ゲジェレル"]
+],[["Bugün","çok","mutluyum"],["Kahveyi","çok","severim"],["Bu","çorba","çok","lezzetli"],["İstasyon","otelin","yakınında"],["Bu","akşam","film","izleyelim"]],"Turkish torukogo"],
+["pl","ポーランド語","Polski","PL","pl-PL","#922b21","Hana",[
+["Cześć","チェシチ"],["Dzień dobry","ヂェン ドブリ"],["Dziękuję","ヂェンクイェ"],["Przepraszam","プシェプラシャム"],["Do zobaczenia","ド ゾバチェニャ"],["Jak się masz?","ヤク シェ マシュ"],
+["Nazywam się …","ナジヴァム シェ"],["Jestem z Japonii","イェステム ズ ヤポニイ"],["Mieszkam na Okinawie","ミェシュカム ナ オキナヴィエ"],["Lubię muzykę","ルビェ ムジケ"],["Moja praca to projektowanie","モヤ プラツァ ト プロイェクトヴァニェ"],["Miło mi cię poznać","ミウォ ミ チェ ポズナチ"],
+["Ile to kosztuje?","イレ ト コシュトゥイェ"],["Poproszę to","ポプロシェ ト"],["Poproszę kawę","ポプロシェ カヴェ"],["Poproszę rachunek","ポプロシェ ラフネック"],["To jest pyszne","ト イェスト ピシュネ"],["Czy jest mniejszy rozmiar?","チ イェスト ムニェイシ ロズミャル"],
+["Gdzie jest stacja?","グヂェ イェスト スタツィヤ"],["Skręć tutaj w lewo","スクレンチ トゥタイ ヴ レヴォ"],["Idź prosto","イツィ プロスト"],["Czy to daleko stąd?","チ ト ダレコ ストンド"],["Chcę iść na plażę","フツェ イシチ ナ プラジェ"],["Czy możesz pokazać na mapie?","チ モジェシュ ポカザチ ナ マピェ"],
+["Co robisz?","ツォ ロビシュ"],["Było bardzo fajnie","ブィウォ バルヅォ ファイニェ"],["Chodźmy razem","ホヂミ ラゼム"],["Muszę trochę odpocząć","ムシェ トロヘ オドポチャンチ"],["Brzmi świetnie","ブジミ シフィェトニェ"],["Do jutra","ド ユトラ"],
+["Dobrze, dziękuję","ドブジェ ヂェンクイェ"],["Czy masz dziś czas?","チ マシュ ヂシチ チャス"],["Tak, mam czas","タク マム チャス"],["Świetnie!","シフィェトニェ"],["Do widzenia","ド ヴィヂェニャ"],["Jak masz na imię?","ヤク マシュ ナ イミェ"],
+["Skąd jesteś?","スコント イェステシ"],["Co lubisz?","ツォ ルビシュ"],["Cześć, czy mogę pomóc?","チェシチ チ モゲ ポムツ"],["Czy chcesz coś do picia?","チ フツェシュ ツォシ ド ピチャ"],["Proszę bardzo","プロシェ バルヅォ"],["Nie ma za co","ニェ マ ザ ツォ"],
+["Dokąd idziesz?","ドコント イヂェシュ"],["Nie, jest blisko hotelu","ニェ イェスト ブリスコ ホテル"],["Co robisz dziś wieczorem?","ツォ ロビシュ ヂシチ ヴィェチョレム"],["Muszę trochę odpocząć, ale czuję się dobrze","ムシェ トロヘ オドポチャンチ アレ チュイェ シェ ドブジェ"],["Dobranoc","ドブラノツ"]
+],[["Dziś","mam","bardzo","dobry","humor"],["Bardzo","lubię","kawę"],["Ta","zupa","jest","bardzo","pyszna"],["Stacja","jest","blisko","hotelu"],["Dziś","wieczorem","obejrzyjmy","film"]],"Polish poorandogo"],
+["sv","スウェーデン語","Svenska","SV","sv-SE","#2a6fa1","Hana",[
+["Hej","ヘイ"],["God morgon","グー モロン"],["Tack","タック"],["Ursäkta","ウールセクタ"],["Vi ses senare","ヴィー セース セーナレ"],["Hur mår du?","ヒュール モール ドゥー"],
+["Jag heter …","ヤーグ ヘーテル"],["Jag kommer från Japan","ヤーグ コメル フローン ヤーパン"],["Jag bor i Okinawa","ヤーグ ブール イ オキナワ"],["Jag gillar musik","ヤーグ ギラル ムジーク"],["Mitt jobb är design","ミット ヨッブ エール デザイン"],["Trevligt att träffas","トレーヴリット アット トレッファス"],
+["Hur mycket kostar det här?","ヒュール ミッケ コスタル デー ヘール"],["Jag skulle vilja ha den här","ヤーグ スクレ ヴィリャ ハー デーン ヘール"],["En kaffe, tack","エーン カッフェ タック"],["Notan, tack","ノータン タック"],["Det är gott","デー エール ゴット"],["Har ni en mindre storlek?","ハール ニー エーン ミンドレ ストーレーク"],
+["Var ligger stationen?","ヴァール リッゲル スタショーネン"],["Sväng vänster här","スヴェング ヴェンステル ヘール"],["Gå rakt fram","ゴー ラクト フラム"],["Är det långt härifrån?","エール デー ロングト ヘーリフローン"],["Jag vill gå till stranden","ヤーグ ヴィル ゴー ティル ストランデン"],["Kan du visa på kartan?","カン ドゥー ヴィーサ ポー カルタン"],
+["Vad gör du?","ヴァード ヨール ドゥー"],["Jag hade trevligt","ヤーグ ハーデ トレーヴリット"],["Låt oss gå tillsammans","ロート オス ゴー ティルサマンス"],["Jag behöver vila lite","ヤーグ ベヘーヴェル ヴィーラ リーテ"],["Det låter bra","デー ローテル ブラ"],["Vi ses imorgon","ヴィー セース イモロン"],
+["Jag mår bra, tack","ヤーグ モール ブラ タック"],["Har du tid idag?","ハール ドゥー ティード イダーグ"],["Ja, jag har tid","ヤー ヤーグ ハール ティード"],["Bra!","ブラ"],["Hejdå","ヘイドー"],["Vad heter du?","ヴァード ヘーテル ドゥー"],
+["Var kommer du ifrån?","ヴァール コメル ドゥー イフローン"],["Vad gillar du?","ヴァード ギラル ドゥー"],["Hej, kan jag hjälpa dig?","ヘイ カン ヤーグ イェルパ デイ"],["Vill du ha något att dricka?","ヴィル ドゥー ハー ノーゴット アット ドリッカ"],["Varsågod","ヴァーショーグード"],["Ingen orsak","インゲン オーシャーク"],
+["Vart ska du?","ヴァート スカ ドゥー"],["Nej, den ligger nära hotellet","ネイ デーン リッゲル ネーラ ホテルレット"],["Vad gör du ikväll?","ヴァード ヨール ドゥー イクヴェル"],["Jag behöver vila lite, men jag mår bra","ヤーグ ベヘーヴェル ヴィーラ リーテ メン ヤーグ モール ブラ"],["God natt","グー ナット"]
+],[["Idag","är","jag","mycket","glad"],["Jag","gillar","kaffe","mycket"],["Den","här","soppan","är","mycket","god"],["Stationen","ligger","nära","hotellet"],["Ikväll","tittar","vi","på","en","film"]],"Swedish suueedengo"],
+["da","デンマーク語","Dansk","DA","da-DK","#c8102e","Hana",[
+["Hej","ハイ"],["Godmorgen","ゴモーン"],["Tak","タック"],["Undskyld","ウンスキュル"],["Vi ses senere","ヴィ セース セーネア"],["Hvordan har du det?","ヴォーダン ハー ドゥ デ"],
+["Jeg hedder …","ヤイ ヘザ"],["Jeg kommer fra Japan","ヤイ コンマ フラ ヤーパン"],["Jeg bor i Okinawa","ヤイ ボー イ オキナワ"],["Jeg kan lide musik","ヤイ カン リー ムジーク"],["Mit arbejde er design","ミット アーバイゼ エー デザイン"],["Hyggeligt at møde dig","ヒュゲリット アット ムーゼ ダイ"],
+["Hvor meget koster det her?","ヴォー マイエ コスタ デ ヘア"],["Jeg vil gerne have den her","ヤイ ヴィル ゲーネ ハー デン ヘア"],["En kaffe, tak","エーン カッフェ タック"],["Regningen, tak","ライニンゲン タック"],["Det er lækkert","デ エー レッカート"],["Har I en mindre størrelse?","ハー イー エーン ミンドラ ストーレルセ"],
+["Hvor er stationen?","ヴォー エー スタショーネン"],["Drej til venstre her","ドライ ティル ヴェンストラ ヘア"],["Gå ligeud","ゴー リーウーズ"],["Er det langt herfra?","エー デ ラングト ヘアフラ"],["Jeg vil gå til stranden","ヤイ ヴィル ゴー ティル ストラネン"],["Kan du vise det på kortet?","カン ドゥ ヴィーセ デ ポー コーテット"],
+["Hvad laver du?","ヴェ ラーヴァ ドゥ"],["Jeg havde det sjovt","ヤイ ハーゼ デ ショウト"],["Lad os gå sammen","ラズ オス ゴー サメン"],["Jeg har brug for at hvile lidt","ヤイ ハー ブルーフ フォ アット ヴィーレ リット"],["Det lyder godt","デ リュザ ゴット"],["Vi ses i morgen","ヴィ セース イ モーン"],
+["Jeg har det godt, tak","ヤイ ハー デ ゴット タック"],["Har du tid i dag?","ハー ドゥ ティーズ イ デー"],["Ja, jeg har tid","ヤー ヤイ ハー ティーズ"],["Godt!","ゴット"],["Farvel","ファヴェル"],["Hvad hedder du?","ヴェ ヘザ ドゥ"],
+["Hvor kommer du fra?","ヴォー コンマ ドゥ フラ"],["Hvad kan du lide?","ヴェ カン ドゥ リー"],["Hej, kan jeg hjælpe dig?","ハイ カン ヤイ イェルペ ダイ"],["Vil du have noget at drikke?","ヴィル ドゥ ハー ノーエ アット ドリッケ"],["Værsgo","ヴェアスゴー"],["Selv tak","セル タック"],
+["Hvor skal du hen?","ヴォー スカ ドゥ ヘン"],["Nej, den er tæt på hotellet","ナイ デン エー テット ポー ホテルレット"],["Hvad laver du i aften?","ヴェ ラーヴァ ドゥ イ アフテン"],["Jeg har brug for at hvile lidt, men jeg har det godt","ヤイ ハー ブルーフ フォ アット ヴィーレ リット メン ヤイ ハー デ ゴット"],["Godnat","ゴナット"]
+],[["I","dag","er","jeg","meget","glad"],["Jeg","kan","meget","godt","lide","kaffe"],["Denne","suppe","er","meget","lækker"],["Stationen","er","tæt","på","hotellet"],["I","aften","ser","vi","en","film"]],"Danish denmaakugo"],
+["nb","ノルウェー語","Norsk","NO","nb-NO","#0057a8","Hana",[
+["Hei","ハイ"],["God morgen","グー モールゲン"],["Takk","タック"],["Unnskyld","ウンスュル"],["Vi sees senere","ヴィ セース セーネレ"],["Hvordan har du det?","ヴォルダン ハール ドゥ デ"],
+["Jeg heter …","ヤイ ヘーテル"],["Jeg kommer fra Japan","ヤイ コメル フラ ヤーパン"],["Jeg bor i Okinawa","ヤイ ブール イ オキナワ"],["Jeg liker musikk","ヤイ リーケル ムシック"],["Jobben min er design","ヨッベン ミン エール デザイン"],["Hyggelig å møte deg","ヒュゲリー オ ムーテ ダイ"],
+["Hvor mye koster dette?","ヴォール ミーエ コステル デッテ"],["Jeg vil gjerne ha denne","ヤイ ヴィル イェーネ ハー デンネ"],["En kaffe, takk","エーン カッフェ タック"],["Regningen, takk","レグニンゲン タック"],["Det er deilig","デ エール ダイリー"],["Har dere en mindre størrelse?","ハール デーレ エーン ミンドレ ストーレルセ"],
+["Hvor er stasjonen?","ヴォール エール スタショーネン"],["Sving til venstre her","スヴィング ティル ヴェンストレ ヘール"],["Gå rett fram","ゴー レット フラム"],["Er det langt herfra?","エール デ ラングト ヘールフラ"],["Jeg vil gå til stranden","ヤイ ヴィル ゴー ティル ストラネン"],["Kan du vise det på kartet?","カン ドゥ ヴィーセ デ ポー カルテット"],
+["Hva gjør du?","ヴァ ヨール ドゥ"],["Jeg hadde det gøy","ヤイ ハッデ デ ゴイ"],["La oss gå sammen","ラ オス ゴー サメン"],["Jeg trenger å hvile litt","ヤイ トレンゲル オ ヴィーレ リット"],["Det høres bra ut","デ ホーレス ブラ ウート"],["Vi sees i morgen","ヴィ セース イ モールゲン"],
+["Jeg har det bra, takk","ヤイ ハール デ ブラ タック"],["Har du tid i dag?","ハール ドゥ ティード イ ダーグ"],["Ja, jeg har tid","ヤー ヤイ ハール ティード"],["Bra!","ブラ"],["Ha det","ハー デ"],["Hva heter du?","ヴァ ヘーテル ドゥ"],
+["Hvor kommer du fra?","ヴォール コメル ドゥ フラ"],["Hva liker du?","ヴァ リーケル ドゥ"],["Hei, kan jeg hjelpe deg?","ハイ カン ヤイ イェルペ ダイ"],["Vil du ha noe å drikke?","ヴィル ドゥ ハー ヌーエ オ ドリッケ"],["Vær så god","ヴェール ショー グー"],["Bare hyggelig","バーレ ヒュゲリー"],
+["Hvor skal du?","ヴォール スカル ドゥ"],["Nei, den er nær hotellet","ナイ デン エール ネール ホテルレット"],["Hva gjør du i kveld?","ヴァ ヨール ドゥ イ クヴェル"],["Jeg trenger å hvile litt, men jeg har det bra","ヤイ トレンゲル オ ヴィーレ リット メン ヤイ ハール デ ブラ"],["God natt","グー ナット"]
+],[["I","dag","er","jeg","veldig","glad"],["Jeg","liker","kaffe","veldig","godt"],["Denne","suppen","er","veldig","god"],["Stasjonen","er","nær","hotellet"],["I","kveld","ser","vi","en","film"]],"Norwegian noruueego"],
+["fi","フィンランド語","Suomi","FI","fi-FI","#002f6c","Hana",[
+["Hei","ヘイ"],["Hyvää huomenta","ヒュヴァー フオメンタ"],["Kiitos","キートス"],["Anteeksi","アンテークシ"],["Nähdään myöhemmin","ネフデーン ミョーヘンミン"],["Mitä kuuluu?","ミテ クールー"],
+["Nimeni on …","ニメニ オン"],["Olen Japanista","オレン ヤパニスタ"],["Asun Okinawassa","アスン オキナヴァッサ"],["Pidän musiikista","ピデン ムシーキスト"],["Työni on suunnittelua","テュオニ オン スーンニッテルア"],["Hauska tavata","ハウスカ タヴァタ"],
+["Paljonko tämä maksaa?","パリョンコ テメ マクサー"],["Haluaisin tämän","ハルアイシン テメン"],["Kahvi, kiitos","カフヴィ キートス"],["Lasku, kiitos","ラスク キートス"],["Se on herkullista","セ オン ヘルクッリスタ"],["Onko teillä pienempää kokoa?","オン コ テイッレ ピエネンペー ココア"],
+["Missä asema on?","ミッセ アセマ オン"],["Käänny tässä vasemmalle","ケーンニュ テッセ ヴァセンマッレ"],["Mene suoraan","メネ スオラーン"],["Onko se kaukana täältä?","オン コ セ カウカナ テールテ"],["Haluan mennä rannalle","ハルアン メンネ ランナッレ"],["Voitko näyttää kartalta?","ヴォイトコ ネウッテー カルタルタ"],
+["Mitä teet?","ミテ テーエト"],["Minulla oli hauskaa","ミヌッラ オリ ハウスカー"],["Mennään yhdessä","メンネーン ユフデッセ"],["Minun täytyy levätä vähän","ミヌン テウトュ レヴェテ ヴェヘン"],["Kuulostaa hyvältä","クーロスター ヒュヴェルテ"],["Nähdään huomenna","ネフデーン フオメンナ"],
+["Voin hyvin, kiitos","ヴォイン ヒュヴィン キートス"],["Onko sinulla aikaa tänään?","オン コ シヌッラ アイカー テネーン"],["Kyllä, minulla on aikaa","キュッレ ミヌッラ オン アイカー"],["Hienoa!","ヒエノア"],["Näkemiin","ネケミーン"],["Mikä sinun nimesi on?","ミケ シヌン ニメシ オン"],
+["Mistä olet kotoisin?","ミステ オレット コトイシン"],["Mistä pidät?","ミステ ピデト"],["Hei, voinko auttaa?","ヘイ ヴォインコ アウッター"],["Haluatko jotain juotavaa?","ハルアットコ ヨタイン ユオタヴァー"],["Ole hyvä","オレ ヒュヴェ"],["Ei kestä","エイ ケステ"],
+["Minne olet menossa?","ミンネ オレット メノッサ"],["Ei, se on lähellä hotellia","エイ セ オン レヘッレ ホテルリア"],["Mitä teet tänä iltana?","ミテ テーエト テネ イルタナ"],["Minun täytyy levätä vähän, mutta voin hyvin","ミヌン テウトュ レヴェテ ヴェヘン ムッタ ヴォイン ヒュヴィン"],["Hyvää yötä","ヒュヴェー ヨーテ"]
+],[["Tänään","olen","hyvin","iloinen"],["Pidän","kahvista","hyvin","paljon"],["Tämä","keitto","on","hyvin","herkullista"],["Asema","on","lähellä","hotellia"],["Tänä","iltana","katsomme","elokuvan"]],"Finnish finrandogo"],
+["el","ギリシャ語","Ελληνικά","EL","el-GR","#0d5eaf","Χάνα",[
+["Γεια σας","ヤー サス"],["Καλημέρα","カリメラ"],["Ευχαριστώ","エフハリスト"],["Συγγνώμη","シグノーミ"],["Τα λέμε αργότερα","タ レメ アルゴテラ"],["Πώς είστε;","ポース イーステ"],
+["Με λένε …","メ レネ"],["Είμαι από την Ιαπωνία","イーメ アポ ティン ヤポニア"],["Μένω στην Οκινάουα","メノ スティン オキナウア"],["Μου αρέσει η μουσική","ム アレシ イ ムシキ"],["Η δουλειά μου είναι ο σχεδιασμός","イ ドゥリャ ム イネ オ スヘヂアズモス"],["Χαίρω πολύ","ヘロ ポリ"],
+["Πόσο κοστίζει αυτό;","ポソ コスティジ アフト"],["Θα ήθελα αυτό, παρακαλώ","サ イセラ アフト パラカロ"],["Έναν καφέ, παρακαλώ","エナン カフェ パラカロ"],["Τον λογαριασμό, παρακαλώ","トン ロガリアズモ パラカロ"],["Είναι νόστιμο","イネ ノスティモ"],["Έχετε μικρότερο μέγεθος;","エヘテ ミクロテロ メゲソス"],
+["Πού είναι ο σταθμός;","プー イネ オ スタスモス"],["Στρίψτε αριστερά εδώ","ストリプステ アリステラ エド"],["Πηγαίνετε ευθεία","ピイェネテ エフシア"],["Είναι μακριά από εδώ;","イネ マクリア アポ エド"],["Θέλω να πάω στην παραλία","セロ ナ パオ スティン パラリア"],["Μπορείτε να μου δείξετε στον χάρτη;","ボリテ ナ ム ヂクセテ ストン ハルティ"],
+["Τι κάνετε;","ティ カネテ"],["Πέρασα πολύ ωραία","ペラサ ポリ オレア"],["Πάμε μαζί","パメ マジ"],["Πρέπει να ξεκουραστώ λίγο","プレピ ナ クセクーラスト リゴ"],["Ακούγεται υπέροχο","アクーイェテ イペロホ"],["Τα λέμε αύριο","タ レメ アヴリオ"],
+["Είμαι καλά, ευχαριστώ","イーメ カラ エフハリスト"],["Έχετε χρόνο σήμερα;","エヘテ フロノ シメラ"],["Ναι, έχω χρόνο","ネ エホ フロノ"],["Υπέροχα!","イペロハ"],["Αντίο","アンディオ"],["Πώς σας λένε;","ポース サス レネ"],
+["Από πού είστε;","アポ プー イーステ"],["Τι σας αρέσει;","ティ サス アレシ"],["Γεια σας, μπορώ να βοηθήσω;","ヤー サス ボロ ナ ヴォイシソ"],["Θέλετε κάτι να πιείτε;","セレテ カティ ナ ピイテ"],["Ορίστε","オリステ"],["Παρακαλώ","パラカロ"],
+["Πού πηγαίνετε;","プー ピイェネテ"],["Όχι, είναι κοντά στο ξενοδοχείο","オヒ イネ コンダ スト クセノドヒオ"],["Τι κάνετε απόψε;","ティ カネテ アポプセ"],["Πρέπει να ξεκουραστώ λίγο, αλλά είμαι καλά","プレピ ナ クセクーラスト リゴ アラ イーメ カラ"],["Καληνύχτα","カリニフタ"]
+],[["Σήμερα","έχω","πολύ","καλή","διάθεση"],["Μου","αρέσει","πολύ","ο","καφές"],["Αυτή","η","σούπα","είναι","πολύ","νόστιμη"],["Ο","σταθμός","είναι","κοντά","στο","ξενοδοχείο"],["Απόψε","θα","δούμε","μια","ταινία"]],"Greek girishago"],
+["cs","チェコ語","Čeština","CS","cs-CZ","#11457e","Hana",[
+["Ahoj","アホイ"],["Dobré ráno","ドブレ ラーノ"],["Děkuji","ヂェクイ"],["Promiňte","プロミンテ"],["Uvidíme se později","ウヴィヂーメ セ ポズヂェイ"],["Jak se máte?","ヤク セ マーテ"],
+["Jmenuji se …","イェメヌイ セ"],["Jsem z Japonska","イェセム ズ ヤポンスカ"],["Bydlím na Okinawě","ビドリーム ナ オキナヴェ"],["Líbí se mi hudba","リービー セ ミ フドバ"],["Moje práce je design","モイェ プラーツェ イェ デザイン"],["Těší mě","テシ ムニェ"],
+["Kolik to stojí?","コリク ト ストイー"],["Prosím toto","プロシーム トト"],["Kávu, prosím","カーヴ プロシーム"],["Účet, prosím","ウーチェト プロシーム"],["Je to výborné","イェ ト ヴィーボルネ"],["Máte menší velikost?","マーテ メンシ ヴェリコスト"],
+["Kde je nádraží?","クデ イェ ナードラジー"],["Zde odbočte doleva","ズデ オドボチュテ ドレヴァ"],["Jděte rovně","イヂェテ ロヴニェ"],["Je to daleko odsud?","イェ ト ダレコ オトスド"],["Chci jít na pláž","フツィ イート ナ プラージ"],["Můžete mi to ukázat na mapě?","ムージェテ ミ ト ウカーザト ナ マピェ"],
+["Co děláte?","ツォ ヂェラーテ"],["Bylo to moc fajn","ビロ ト モツ ファイン"],["Pojďme spolu","ポイヂメ スポル"],["Musím si trochu odpočinout","ムシーム シ トロフ オドポチノウト"],["To zní skvěle","ト ズニー スクヴェレ"],["Uvidíme se zítra","ウヴィヂーメ セ ズィートラ"],
+["Mám se dobře, děkuji","マーム セ ドブレ ヂェクイ"],["Máte dnes čas?","マーテ ドネス チャス"],["Ano, mám čas","アノ マーム チャス"],["Skvělé!","スクヴェレ"],["Nashledanou","ナスフレダノウ"],["Jak se jmenujete?","ヤク セ イェメヌイェテ"],
+["Odkud jste?","オトクト イェステ"],["Co se vám líbí?","ツォ セ ヴァーム リービー"],["Dobrý den, mohu pomoci?","ドブリー デン モフ ポモツィ"],["Dáte si něco k pití?","ダーテ シ ネツォ ク ピティー"],["Tady máte","タディ マーテ"],["Není zač","ネニー ザチ"],
+["Kam jdete?","カム イヂェテ"],["Ne, je to blízko hotelu","ネ イェ ト ブリーズコ ホテル"],["Co děláte dnes večer?","ツォ ヂェラーテ ドネス ヴェチェル"],["Musím si trochu odpočinout, ale mám se dobře","ムシーム シ トロフ オドポチノウト アレ マーム セ ドブレ"],["Dobrou noc","ドブロウ ノツ"]
+],[["Dnes","mám","velmi","dobrou","náladu"],["Káva","mi","velmi","chutná"],["Tato","polévka","je","velmi","výborná"],["Nádraží","je","blízko","hotelu"],["Dnes","večer","se","podíváme","na","film"]],"Czech chekogo"],
+["hu","ハンガリー語","Magyar","HU","hu-HU","#477050","Hana",[
+["Szia","スィア"],["Jó reggelt","ヨー レッゲルト"],["Köszönöm","クスヌム"],["Elnézést","エルネーズィーシュト"],["Viszlát később","ヴィスラート ケーシェーブ"],["Hogy van?","ホジ ヴァン"],
+["A nevem …","ア ネヴェム"],["Japánból jöttem","ヤパーンボール ユッテム"],["Okinaván élek","オキナヴァーン エーレク"],["Szeretem a zenét","セレテム ア ゼネート"],["A munkám a tervezés","ア ムンカーム ア テルヴェゼーシュ"],["Örülök, hogy megismerhetem","ウルルク ホジ メギシュメルヘテム"],
+["Mennyibe kerül ez?","メンニベ ケルル エズ"],["Ezt kérem","エスト ケーレム"],["Egy kávét kérek","エジ カーヴェート ケーレク"],["A számlát kérem","ア サームラート ケーレム"],["Ez finom","エズ フィノム"],["Van kisebb méret?","ヴァン キシェッブ メーレト"],
+["Hol van az állomás?","ホル ヴァン アズ アーッロマーシュ"],["Itt forduljon balra","イット フォルドゥリョン バルラ"],["Menjen egyenesen","メンイェン エジェネシェン"],["Messze van innen?","メッセ ヴァン インネン"],["A strandra szeretnék menni","ア シュトランドラ セレトネーク メンニ"],["Meg tudja mutatni a térképen?","メグ トゥジア ムタトニ ア テールケーペン"],
+["Mit csinál?","ミット チナール"],["Nagyon jól éreztem magam","ナジョン ヨール エーレステム マガム"],["Menjünk együtt","メンイェンク エジュット"],["Pihennem kell egy kicsit","ピヘンネム ケル エジ キチット"],["Ez jól hangzik","エズ ヨール ハングジク"],["Viszlát holnap","ヴィスラート ホルナップ"],
+["Jól vagyok, köszönöm","ヨール ヴァジョク クスヌム"],["Van ma ideje?","ヴァン マ イデイェ"],["Igen, van időm","イゲン ヴァン イドーム"],["Nagyszerű!","ナグセリュー"],["Viszontlátásra","ヴィソントラーターシュラ"],["Hogy hívják?","ホジ ヒーヴヤーク"],
+["Honnan jött?","ホンナン ユット"],["Mit szeret?","ミット セレット"],["Szia, segíthetek?","スィア シェギートヘテク"],["Szeretne valamit inni?","セレトネ ヴァラミット インニ"],["Tessék","テッシェーク"],["Szívesen","スィーヴェシェン"],
+["Hová megy?","ホヴァー メジ"],["Nem, a szálloda közelében van","ネム ア サーッロダ クゼレーベン ヴァン"],["Mit csinál ma este?","ミット チナール マ エシュテ"],["Pihennem kell egy kicsit, de jól vagyok","ピヘンネム ケル エジ キチット デ ヨール ヴァジョク"],["Jó éjszakát","ヨー エーイサカート"]
+],[["Ma","nagyon","boldog","vagyok"],["Nagyon","szeretem","a","kávét"],["Ez","a","leves","nagyon","finom"],["Az","állomás","a","szálloda","közelében","van"],["Ma","este","nézzünk","filmet"]],"Hungarian hangariigo"],
+["ro","ルーマニア語","Română","RO","ro-RO","#002b7f","Hana",[
+["Salut","サルート"],["Bună dimineața","ブナ ディミネアツァ"],["Mulțumesc","ムルツメスク"],["Scuzați-mă","スクザツィ マ"],["Pe mai târziu","ペ マイ トゥルズィウ"],["Ce mai faceți?","チェ マイ ファチェツィ"],
+["Mă numesc …","マ ヌメスク"],["Sunt din Japonia","スント ディン ジャポニア"],["Locuiesc în Okinawa","ロクイエスク イン オキナワ"],["Îmi place muzica","イミ プラチェ ムズィカ"],["Munca mea este designul","ムンカ メア エステ デザイヌル"],["Îmi pare bine să vă cunosc","イミ パレ ビネ サ ヴァ クノスク"],
+["Cât costă acesta?","クート コスタ アチェスタ"],["Îl vreau pe acesta, vă rog","ウル ヴレアウ ペ アチェスタ ヴァ ログ"],["O cafea, vă rog","オ カフェア ヴァ ログ"],["Nota de plată, vă rog","ノタ デ プラタ ヴァ ログ"],["Este delicios","エステ デリチオス"],["Aveți o mărime mai mică?","アヴェツィ オ マリメ マイ ミカ"],
+["Unde este gara?","ウンデ エステ ガラ"],["Virați la stânga aici","ヴィラツィ ラ ストゥンガ アイチ"],["Mergeți drept înainte","メルジェツィ ドレプト イナインテ"],["Este departe de aici?","エステ デパルテ デ アイチ"],["Vreau să merg la plajă","ヴレアウ サ メルグ ラ プラージャ"],["Puteți să-mi arătați pe hartă?","プテツィ サ ミ アラタツィ ペ ハルタ"],
+["Ce faceți?","チェ ファチェツィ"],["M-am distrat foarte bine","マム ディストラート フォアルテ ビネ"],["Să mergem împreună","サ メルジェム イムプレウナ"],["Trebuie să mă odihnesc puțin","トレブイエ サ マ オディフネスク プツィン"],["Sună minunat","スナ ミヌナート"],["Pe mâine","ペ ムイネ"],
+["Sunt bine, mulțumesc","スント ビネ ムルツメスク"],["Aveți timp astăzi?","アヴェツィ ティンプ アスタズィ"],["Da, am timp","ダ アム ティンプ"],["Minunat!","ミヌナート"],["La revedere","ラ レヴェデレ"],["Cum vă numiți?","クム ヴァ ヌミツィ"],
+["De unde sunteți?","デ ウンデ スンテツィ"],["Ce vă place?","チェ ヴァ プラチェ"],["Salut, vă pot ajuta?","サルート ヴァ ポト アジュタ"],["Doriți ceva de băut?","ドリツィ チェヴァ デ バウート"],["Poftiți","ポフティツィ"],["Cu plăcere","ク プラチェレ"],
+["Unde mergeți?","ウンデ メルジェツィ"],["Nu, este aproape de hotel","ヌ エステ アプロアペ デ ホテル"],["Ce faceți în seara aceasta?","チェ ファチェツィ イン セアラ アチャスタ"],["Trebuie să mă odihnesc puțin, dar sunt bine","トレブイエ サ マ オディフネスク プツィン ダル スント ビネ"],["Noapte bună","ノアプテ ブナ"]
+],[["Astăzi","am","o","dispoziție","foarte","bună"],["Îmi","place","foarte","mult","cafeaua"],["Această","supă","este","foarte","delicioasă"],["Gara","este","aproape","de","hotel"],["În","seara","aceasta","să","vedem","un","film"]],"Romanian ruumaniago"],
+["uk","ウクライナ語","Українська","UK","uk-UA","#005bbb","Хана",[
+["Привіт","プリヴィート"],["Доброго ранку","ドーブロホ ランク"],["Дякую","ヂャークユ"],["Вибачте","ヴィーバチュテ"],["До зустрічі","ド ズーストリチ"],["Як справи?","ヤーク スプラーヴィ"],
+["Мене звати …","メネ ズヴァーティ"],["Я з Японії","ヤー ズ ヤポーニイ"],["Я живу на Окінаві","ヤー ジヴー ナ オキナーヴィ"],["Я люблю музику","ヤー リュブリュー ムズィク"],["Моя робота — дизайн","モヤ ロボータ デザイン"],["Приємно познайомитися","プリイェームノ ポズナヨームィティシャ"],
+["Скільки це коштує?","スキーリクィ ツェ コーシュトゥイェ"],["Я хочу це, будь ласка","ヤー ホチュー ツェ ブーチ ラースカ"],["Каву, будь ласка","カーヴ ブーチ ラースカ"],["Рахунок, будь ласка","ラフーノク ブーチ ラースカ"],["Це дуже смачно","ツェ ドゥージェ スマーチュノ"],["У вас є менший розмір?","ウ ヴァース イェー メーンシィ ローズミル"],
+["Де вокзал?","デ ヴォグザール"],["Поверніть тут ліворуч","ポヴェルニーチュ トゥート リーヴォルチ"],["Ідіть прямо","イディーチュ プリャーモ"],["Це далеко звідси?","ツェ ダレコー ズヴィーツィ"],["Я хочу піти на пляж","ヤー ホチュー ピーティー ナ プリャージ"],["Можете показати на карті?","モージェテ ポカザーティ ナ カールチ"],
+["Що ви робите?","シチョ ヴィ ロービテ"],["Мені було дуже весело","メニー ブロ ドゥージェ ヴェーセロ"],["Ходімо разом","ホヂーモ ラーゾム"],["Мені треба трохи відпочити","メニー トレーバ トローヒ ヴィドポチーティ"],["Звучить чудово","ズヴチーチュ チュドーヴォ"],["До завтра","ド ザーフトラ"],
+["У мене все добре, дякую","ウ メーネ フセー ドーブレ ヂャークユ"],["У вас є час сьогодні?","ウ ヴァース イェー チャース スョーホドニ"],["Так, у мене є час","ターク ウ メーネ イェー チャース"],["Чудово!","チュドーヴォ"],["До побачення","ド ポバーチェニャ"],["Як вас звати?","ヤーク ヴァース ズヴァーティ"],
+["Звідки ви?","ズヴィートクィ ヴィ"],["Що ви любите?","シチョ ヴィ リュービテ"],["Привіт, можу я допомогти?","プリヴィート モージュ ヤー ドポモーフティ"],["Хочете щось випити?","ホーチェテ シチョース ヴィーピティ"],["Ось, будь ласка","オースィ ブーチ ラースカ"],["Будь ласка","ブーチ ラースカ"],
+["Куди ви йдете?","クディー ヴィ イーデーテ"],["Ні, це поруч з готелем","ニー ツェ ポールチ ズ ホテーレム"],["Що ви робите сьогодні ввечері?","シチョ ヴィ ロービテ スョーホドニ フヴェーチェリ"],["Мені треба трохи відпочити, але у мене все добре","メニー トレーバ トローヒ ヴィドポチーティ アレ ウ メーネ フセー ドーブレ"],["На добраніч","ナ ドブラーニチ"]
+],[["Сьогодні","у","мене","дуже","гарний","настрій"],["Я","дуже","люблю","каву"],["Цей","суп","дуже","смачний"],["Вокзал","поруч","з","готелем"],["Сьогодні","ввечері","подивимося","фільм"]],"Ukrainian ukurainago"],
+["he","ヘブライ語","עברית","HE","he-IL","#0038b8","חנה",[
+["שלום","シャローム"],["בוקר טוב","ボーケル トーヴ"],["תודה","トダー"],["סליחה","スリハー"],["להתראות","レヒトラオート"],["מה שלומך?","マー シュロムハ"],
+["קוראים לי …","コルイーム リー"],["אני מיפן","アニー ミヤパン"],["הבית שלי באוקינאווה","ハバイト シェリー ベオキナーワ"],["מוזיקה מוצאת חן בעיניי","ムズィーカ モツェート ヘン ベエーナイ"],["העבודה שלי היא עיצוב","ハアヴォダー シェリー ヒー イツーヴ"],["נעים להכיר","ナイーム レハキール"],
+["כמה זה עולה?","カマ ゼ オレ"],["אני רוצה את זה, בבקשה","アニー ロツェ エト ゼ ベヴァカーシャ"],["קפה, בבקשה","カフェ ベヴァカーシャ"],["החשבון, בבקשה","ハヘシュボーン ベヴァカーシャ"],["זה טעים","ゼ タイーム"],["יש לך מידה קטנה יותר?","イェシュ レハ ミダー クタナー ヨテール"],
+["איפה תחנת הרכבת?","エイフォ タハナト ハラケヴェト"],["פנה שמאלה כאן","プネー スモーラ カーン"],["לך ישר","レーフ ヤシャール"],["זה רחוק מכאן?","ゼ ラホーク ミカーン"],["אני רוצה ללכת לחוף","アニー ロツェ ラレヘト ラホーフ"],["אתה יכול להראות לי במפה?","アター ヤホール レハルオート リー バマパー"],
+["מה אתה עושה?","マー アター オセー"],["היה לי כיף מאוד","ハヤー リー ケイフ メオード"],["בוא נלך יחד","ボー ネレーフ ヤハド"],["אני צריך לנוח קצת","アニー ツァリーフ ラヌーア フツァート"],["זה נשמע נהדר","ゼ ニシュマー ネヘダール"],["להתראות מחר","レヒトラオート マハール"],
+["אני בסדר, תודה","アニー ベセーデル トダー"],["יש לך זמן היום?","イェシュ レハ ズマン ハヨーム"],["כן, יש לי זמן","ケン イェシュ リー ズマン"],["נהדר!","ネヘダール"],["ביי","バーイ"],["איך קוראים לך?","エーフ コルイーム レハ"],
+["מאיפה אתה?","メエイフォ アター"],["מה אתה אוהב?","マー アター オヘーヴ"],["שלום, אני יכול לעזור?","シャローム アニー ヤホール ラアゾール"],["אתה רוצה משהו לשתות?","アター ロツェ マシェフ リシュトート"],["בבקשה","ベヴァカーシャ"],["אין בעד מה","エイン ベアド マー"],
+["לאן אתה הולך?","レアン アター ホレーフ"],["לא, זה קרוב למלון","ロー ゼ カローヴ ラマローン"],["מה אתה עושה הערב?","マー アター オセー ハエーレヴ"],["אני צריך לנוח קצת, אבל אני בסדר","アニー ツァリーフ ラヌーア フツァート アヴァル アニー ベセーデル"],["לילה טוב","ライラ トーヴ"]
+],[["היום","יש","לי","מצב","רוח","טוב","מאוד"],["אני","אוהב","קפה","מאוד"],["המרק","הזה","טעים","מאוד"],["תחנת","הרכבת","קרובה","למלון"],["הערב","נראה","סרט"]],"Hebrew heburaigo"],
+["fa","ペルシャ語","فارسی","FA","fa-IR","#239f40","هانا",[
+["سلام","サラーム"],["صبح بخیر","ソブフ ベヘイル"],["ممنون","マムヌーン"],["ببخشید","ベバフシード"],["تا بعد","ター バード"],["حال شما چطور است؟","ハーレ ショマー チェトール アスト"],
+["اسم من … است","エスメ マン アスト"],["من از ژاپن هستم","マン アズ ジャーポン ハスタム"],["من در اوکیناوا زندگی می‌کنم","マン ダル オキナーワ ゼンデギー ミーコナム"],["من موسیقی را دوست دارم","マン ムースィーギー ラー ドゥースト ダーラム"],["کار من طراحی است","カーレ マン タッラーヒー アスト"],["از آشنایی با شما خوشحالم","アズ アーシュナーイー バー ショマー ホシュハーラム"],
+["این چقدر است؟","イーン チェガドル アスト"],["این را می‌خواهم، لطفا","イーン ラー ミーハーハム ロトファン"],["یک قهوه، لطفا","イェク ガフヴェ ロトファン"],["صورتحساب، لطفا","スーラトヘサーブ ロトファン"],["این خوشمزه است","イーン ホシュマゼ アスト"],["سایز کوچک‌تری دارید؟","サーイズ クーチェクタリー ダーリード"],
+["ایستگاه کجاست؟","イースターガー コジャースト"],["اینجا به چپ بپیچید","イーンジャー ベ チャプ ベピーチード"],["مستقیم بروید","モスタギーム ベラヴィード"],["از اینجا دور است؟","アズ イーンジャー ドゥール アスト"],["می‌خواهم به ساحل بروم","ミーハーハム ベ サーヘル ベラヴァム"],["می‌توانید روی نقشه نشانم دهید؟","ミータヴァーニード ルーイェ ナグシェ ネシャーナム デヒード"],
+["چه کار می‌کنید؟","チェ カール ミーコニード"],["خیلی خوش گذشت","ヘイリー ホシュ ゴザシュト"],["با هم برویم","バー ハム ベラヴィーム"],["باید کمی استراحت کنم","バーヤド カミー エステラーハト コナム"],["عالی به نظر می‌رسد","アーリー ベ ナザル ミーレサド"],["تا فردا","ター ファルダー"],
+["خوبم، ممنون","フーバム マムヌーン"],["امروز وقت دارید؟","エムルーズ ヴァグト ダーリード"],["بله، وقت دارم","バレ ヴァグト ダーラム"],["عالی!","アーリー"],["خداحافظ","ホダーハーフェズ"],["اسم شما چیست؟","エスメ ショマー チースト"],
+["شما اهل کجا هستید؟","ショマー アフレ コジャー ハスティード"],["چه چیزی را دوست دارید؟","チェ チーズィー ラー ドゥースト ダーリード"],["سلام، می‌توانم کمک کنم؟","サラーム ミータヴァーナム コマク コナム"],["چیزی برای نوشیدن می‌خواهید؟","チーズィー バラーイェ ヌーシーダン ミーハーヒード"],["بفرمایید","ベファルマイード"],["خواهش می‌کنم","ハーヘシュ ミーコナム"],
+["کجا می‌روید؟","コジャー ミーラヴィード"],["نه، نزدیک هتل است","ナー ナズディーケ ホテル アスト"],["امشب چه کار می‌کنید؟","エムシャブ チェ カール ミーコニード"],["باید کمی استراحت کنم، اما خوبم","バーヤド カミー エステラーハト コナム アンマー フーバム"],["شب بخیر","シャブ ベヘイル"]
+],[["امروز","خیلی","خوشحالم"],["قهوه","را","خیلی","دوست","دارم"],["این","سوپ","خیلی","خوشمزه","است"],["ایستگاه","نزدیک","هتل","است"],["امشب","فیلم","ببینیم"]],"Persian perushago Farsi"],
+["ur","ウルドゥー語","اردو","UR","ur-PK","#01411c","ہانا",[
+["السلام علیکم","アッサラーム アライクム"],["صبح بخیر","スバフ バハイル"],["شکریہ","シュクリア"],["معاف کیجیے","マアーフ キージエ"],["پھر ملیں گے","フィル ミレンゲ"],["آپ کیسے ہیں؟","アープ カイセ ハイン"],
+["میرا نام … ہے","メーラー ナーム ハイ"],["میں جاپان سے ہوں","マイ ジャーパーン セ フーン"],["میرا گھر اوکیناوا میں ہے","メーラー ガル オキナーワ メン ハイ"],["مجھے موسیقی پسند ہے","ムジェ ムースィーキー パサンド ハイ"],["میرا کام ڈیزائن ہے","メーラー カーム デザーイン ハイ"],["آپ سے مل کر خوشی ہوئی","アープ セ ミル カル クシー フイー"],
+["یہ کتنے کا ہے؟","ヤハ キトネ カー ハイ"],["مجھے یہ چاہیے","ムジェ ヤハ チャーヒエ"],["ایک کافی، مہربانی کر کے","エーク コーフィー メヘルバーニー カル ケ"],["بل، مہربانی کر کے","ビル メヘルバーニー カル ケ"],["یہ مزیدار ہے","ヤハ マゼダール ハイ"],["کیا آپ کے پاس چھوٹا سائز ہے؟","キャー アープ ケ パース チョーター サーイズ ハイ"],
+["اسٹیشن کہاں ہے؟","ステーション カハーン ハイ"],["یہاں بائیں مڑیے","ヤハーン バーエン ムリエ"],["سیدھے جائیے","スィーデ ジャーイエ"],["کیا یہ یہاں سے دور ہے؟","キャー ヤハ ヤハーン セ ドゥール ハイ"],["مجھے ساحل پر جانا ہے","ムジェ サーヒル パル ジャーナー ハイ"],["کیا آپ مجھے نقشے پر دکھا سکتے ہیں؟","キャー アープ ムジェ ナクシェ パル ディカー サクテ ハイン"],
+["آپ کیا کر رہے ہیں؟","アープ キャー カル ラヘ ハイン"],["مجھے بہت مزہ آیا","ムジェ バフト マザー アーヤー"],["ساتھ چلتے ہیں","サート チャルテ ハイン"],["مجھے تھوڑا آرام چاہیے","ムジェ トーラー アーラーム チャーヒエ"],["یہ بہت اچھا لگتا ہے","ヤハ バフト アッチャー ラグター ハイ"],["کل ملتے ہیں","カル ミルテ ハイン"],
+["میں ٹھیک ہوں، شکریہ","マイ ティーク フーン シュクリア"],["کیا آج آپ کے پاس وقت ہے؟","キャー アージ アープ ケ パース ワクト ハイ"],["ہاں، میرے پاس وقت ہے","ハーン メーレ パース ワクト ハイ"],["بہت خوب!","バフト フーブ"],["خدا حافظ","フダー ハーフィズ"],["آپ کا نام کیا ہے؟","アープ カー ナーム キャー ハイ"],
+["آپ کہاں سے ہیں؟","アープ カハーン セ ハイン"],["آپ کو کیا پسند ہے؟","アープ コ キャー パサンド ハイ"],["السلام علیکم، کیا میں آپ کی مدد کروں؟","アッサラーム アライクム キャー マイ アープ キー マダド カルーン"],["کیا آپ کچھ پینا چاہیں گے؟","キャー アープ クチ ピーナー チャーヘンゲ"],["یہ لیجیے","ヤハ リージエ"],["کوئی بات نہیں","コーイー バート ナヒーン"],
+["آپ کہاں جا رہے ہیں؟","アープ カハーン ジャー ラヘ ハイン"],["نہیں، یہ ہوٹل کے پاس ہے","ナヒーン ヤハ ホテル ケ パース ハイ"],["آج رات آپ کیا کر رہے ہیں؟","アージ ラート アープ キャー カル ラヘ ハイン"],["مجھے تھوڑا آرام چاہیے، لیکن میں ٹھیک ہوں","ムジェ トーラー アーラーム チャーヒエ レーキン マイ ティーク フーン"],["شب بخیر","シャブ バハイル"]
+],[["میں","آج","بہت","خوش","ہوں"],["مجھے","کافی","بہت","پسند","ہے"],["یہ","سوپ","بہت","مزیدار","ہے"],["اسٹیشن","ہوٹل","کے","پاس","ہے"],["آج","رات","فلم","دیکھتے","ہیں"]],"Urdu uruduugo"],
+["bn","ベンガル語","বাংলা","BN","bn-BD","#006a4e","হানা",[
+["হ্যালো","ハロー"],["শুভ সকাল","シュボ ショカル"],["ধন্যবাদ","ドンノバド"],["মাফ করবেন","マフ コルベン"],["পরে দেখা হবে","ポレ デカ ホベ"],["আপনি কেমন আছেন?","アプニ ケモン アチェン"],
+["আমার নাম …","アマル ナム"],["আমি জাপান থেকে এসেছি","アミ ジャパン テケ エシェチ"],["আমি ওকিনাওয়ায় থাকি","アミ オキナワイ タキ"],["আমি গান পছন্দ করি","アミ ガン ポチョンド コリ"],["আমার কাজ ডিজাইন","アマル カジ デザイン"],["আপনার সাথে পরিচিত হয়ে খুশি হলাম","アプナル シャテ ポリチト ホエ クシ ホラム"],
+["এটার দাম কত?","エタル ダム コト"],["আমি এটা চাই","アミ エタ チャイ"],["এক কাপ কফি, দয়া করে","エク カプ コフィ ドヤ コレ"],["বিল, দয়া করে","ビル ドヤ コレ"],["এটা খুব সুস্বাদু","エタ クブ シュシャドゥ"],["ছোট সাইজ আছে কি?","チョト サイズ アチェ キ"],
+["স্টেশন কোথায়?","ステション コタイ"],["এখানে বামে ঘুরুন","エカネ バメ グルン"],["সোজা যান","ショジャ ジャン"],["এখান থেকে কি দূরে?","エカン テケ キ ドゥレ"],["আমি সৈকতে যেতে চাই","アミ ショイコテ ジェテ チャイ"],["মানচিত্রে দেখাতে পারবেন কি?","マンチトレ デカテ パルベン キ"],
+["আপনি কী করছেন?","アプニ キ コルチェン"],["খুব মজা হয়েছে","クブ モジャ ホエチェ"],["একসাথে যাই","エクシャテ ジャイ"],["আমার একটু বিশ্রাম দরকার","アマル エクトゥ ビシュラム ドルカル"],["শুনতে দারুণ লাগছে","シュンテ ダルン ラグチェ"],["আগামীকাল দেখা হবে","アガミカル デカ ホベ"],
+["আমি ভালো আছি, ধন্যবাদ","アミ バロ アチ ドンノバド"],["আজ আপনার সময় আছে কি?","アジ アプナル ショモイ アチェ キ"],["হ্যাঁ, আমার সময় আছে","ハン アマル ショモイ アチェ"],["দারুণ!","ダルン"],["বিদায়","ビダイ"],["আপনার নাম কী?","アプナル ナム キ"],
+["আপনি কোথা থেকে এসেছেন?","アプニ コタ テケ エシェチェン"],["আপনি কী পছন্দ করেন?","アプニ キ ポチョンド コレン"],["হ্যালো, আমি কি সাহায্য করতে পারি?","ハロー アミ キ シャハジョ コルテ パリ"],["কিছু পান করতে চান কি?","キチュ パン コルテ チャン キ"],["এই নিন","エイ ニン"],["স্বাগতম","シャゴトム"],
+["আপনি কোথায় যাচ্ছেন?","アプニ コタイ ジャッチェン"],["না, এটা হোটেলের কাছে","ナ エタ ホテレル カチェ"],["আজ রাতে আপনি কী করছেন?","アジ ラテ アプニ キ コルチェン"],["আমার একটু বিশ্রাম দরকার, কিন্তু আমি ভালো আছি","アマル エクトゥ ビシュラム ドルカル キントゥ アミ バロ アチ"],["শুভ রাত্রি","シュボ ラトリ"]
+],[["আমি","আজ","খুব","খুশি"],["আমি","কফি","খুব","পছন্দ","করি"],["এই","স্যুপ","খুব","সুস্বাদু"],["স্টেশন","হোটেলের","কাছে"],["আজ","রাতে","সিনেমা","দেখি"]],"Bengali bengaruugo"],
+["ta","タミル語","தமிழ்","TA","ta-IN","#8e44ad","ஹனா",[
+["வணக்கம்","ヴァナッカム"],["காலை வணக்கம்","カーライ ヴァナッカム"],["நன்றி","ナンドリ"],["மன்னிக்கவும்","マンニッカヴム"],["பிறகு பார்க்கலாம்","ピラグ パールッカラーム"],["நீங்கள் எப்படி இருக்கிறீர்கள்?","ニーンガル エッパディ イルッキリールガル"],
+["என் பெயர் …","エン ペヤル"],["நான் ஜப்பானில் இருந்து வந்தேன்","ナーン ジャッパーニル イルンドゥ ヴァンデーン"],["நான் ஒகினாவாவில் வசிக்கிறேன்","ナーン オキナーヴァーヴィル ヴァシッキレーン"],["எனக்கு இசை பிடிக்கும்","エナック イスァイ ピディックム"],["என் வேலை வடிவமைப்பு","エン ヴェーライ ヴァディヴァマイップ"],["உங்களைச் சந்தித்ததில் மகிழ்ச்சி","ウンガライ チャンディッタディル マギルチ"],
+["இது எவ்வளவு?","イドゥ エッヴァラヴ"],["எனக்கு இது வேண்டும்","エナック イドゥ ヴェーンドゥム"],["ஒரு காபி, தயவுசெய்து","オル カーピ ダヤヴセイドゥ"],["பில், தயவுசெய்து","ビル ダヤヴセイドゥ"],["இது சுவையாக இருக்கிறது","イドゥ スヴァイヤーガ イルッキラドゥ"],["சிறிய அளவு இருக்கிறதா?","シリヤ アラヴ イルッキラダー"],
+["நிலையம் எங்கே?","ニライヤム エンゲー"],["இங்கே இடதுபுறம் திரும்புங்கள்","インゲー イダドゥプラム ティルンブンガル"],["நேராகச் செல்லுங்கள்","ネーラガ チェッルンガル"],["இங்கிருந்து தூரமா?","インギルンドゥ ドゥーラマー"],["நான் கடற்கரைக்குச் செல்ல விரும்புகிறேன்","ナーン カダルカライック チェッラ ヴィルンブギレーン"],["வரைபடத்தில் காட்ட முடியுமா?","ヴァライパダッティル カーッタ ムディユマー"],
+["நீங்கள் என்ன செய்கிறீர்கள்?","ニーンガル エンナ セイギリールガル"],["மிகவும் மகிழ்ச்சியாக இருந்தது","ミガヴム マギルチヤーガ イルンダドゥ"],["ஒன்றாகப் போகலாம்","オンドラーガ ポーガラーム"],["எனக்கு சிறிது ஓய்வு தேவை","エナック シリドゥ オーユヴ テーヴァイ"],["கேட்க நன்றாக இருக்கிறது","ケートゥカ ナンドラーガ イルッキラドゥ"],["நாளை பார்க்கலாம்","ナーライ パールッカラーム"],
+["நான் நன்றாக இருக்கிறேன், நன்றி","ナーン ナンドラーガ イルッキレーン ナンドリ"],["இன்று உங்களுக்கு நேரம் இருக்கிறதா?","インドゥル ウンガルック ネーラム イルッキラダー"],["ஆம், எனக்கு நேரம் இருக்கிறது","アーム エナック ネーラム イルッキラドゥ"],["அருமை!","アルマイ"],["போய் வருகிறேன்","ポーイ ヴァルギレーン"],["உங்கள் பெயர் என்ன?","ウンガル ペヤル エンナ"],
+["நீங்கள் எங்கிருந்து வந்தீர்கள்?","ニーンガル エンギルンドゥ ヴァンディールガル"],["உங்களுக்கு என்ன பிடிக்கும்?","ウンガルック エンナ ピディックム"],["வணக்கம், நான் உதவ முடியுமா?","ヴァナッカム ナーン ウダヴァ ムディユマー"],["குடிக்க ஏதாவது வேண்டுமா?","クディッカ エーダーヴァドゥ ヴェーンドゥマー"],["இதோ","イドー"],["பரவாயில்லை","パラヴァーイッライ"],
+["நீங்கள் எங்கே போகிறீர்கள்?","ニーンガル エンゲー ポーギリールガル"],["இல்லை, இது ஹோட்டலுக்கு அருகில் இருக்கிறது","イッライ イドゥ ホーッタルック アルギル イルッキラドゥ"],["இன்று இரவு நீங்கள் என்ன செய்கிறீர்கள்?","インドゥル イラヴ ニーンガル エンナ セイギリールガル"],["எனக்கு சிறிது ஓய்வு தேவை, ஆனால் நான் நன்றாக இருக்கிறேன்","エナック シリドゥ オーユヴ テーヴァイ アーナール ナーン ナンドラーガ イルッキレーン"],["இனிய இரவு","イニヤ イラヴ"]
+],[["நான்","இன்று","மிகவும்","மகிழ்ச்சியாக","இருக்கிறேன்"],["எனக்கு","காபி","மிகவும்","பிடிக்கும்"],["இந்த","சூப்","மிகவும்","சுவையாக","இருக்கிறது"],["நிலையம்","ஹோட்டலுக்கு","அருகில்","இருக்கிறது"],["இன்று","இரவு","படம்","பார்க்கலாம்"]],"Tamil tamirugo"],
+["te","テルグ語","తెలుగు","TE","te-IN","#6c3483","హనా",[
+["నమస్కారం","ナマスカーラム"],["శుభోదయం","シュボーダヤム"],["ధన్యవాదాలు","ダニャヴァーダール"],["క్షమించండి","クシャミンチャンディ"],["తర్వాత కలుద్దాం","タルヴァータ カルッダーム"],["మీరు ఎలా ఉన్నారు?","ミール エラー ウンナール"],
+["నా పేరు …","ナー ペール"],["నేను జపాన్ నుండి వచ్చాను","ネーヌ ジャパーン ヌンディ ヴァッチャーヌ"],["నేను ఒకినావాలో నివసిస్తున్నాను","ネーヌ オキナーワロー ニヴァシストゥンナーヌ"],["నాకు సంగీతం ఇష్టం","ナーク サンギータム イシュタム"],["నా పని డిజైన్","ナー パニ デザイン"],["మిమ్మల్ని కలవడం సంతోషం","ミンマルニ カラヴァダム サントーシャム"],
+["ఇది ఎంత?","イディ エンタ"],["నాకు ఇది కావాలి","ナーク イディ カーヴァーリ"],["ఒక కాఫీ, దయచేసి","オカ カーフィー ダヤチェースィ"],["బిల్లు, దయచేసి","ビッル ダヤチェースィ"],["ఇది రుచిగా ఉంది","イディ ルチガー ウンディ"],["చిన్న సైజు ఉందా?","チンナ サイズ ウンダー"],
+["స్టేషన్ ఎక్కడ?","ステーション エッカダ"],["ఇక్కడ ఎడమవైపు తిరగండి","イッカダ エダマヴァイプ ティラガンディ"],["నేరుగా వెళ్లండి","ネールガー ヴェッランディ"],["ఇక్కడి నుండి దూరమా?","イッカディ ヌンディ ドゥーラマー"],["నేను సముద్ర తీరానికి వెళ్లాలనుకుంటున్నాను","ネーヌ サムドラ ティーラーニキ ヴェッラーラヌクントゥンナーヌ"],["మ్యాప్‌లో చూపించగలరా?","マップロー チューピンチャガララー"],
+["మీరు ఏమి చేస్తున్నారు?","ミール エーミ チェーストゥンナール"],["చాలా సంతోషంగా ఉంది","チャーラー サントーシャンガー ウンディ"],["కలిసి వెళ్దాం","カリスィ ヴェルダーム"],["నాకు కొంచెం విశ్రాంతి కావాలి","ナーク コンチェム ヴィシュラーンティ カーヴァーリ"],["వినడానికి బాగుంది","ヴィナダーニキ バーグンディ"],["రేపు కలుద్దాం","レープ カルッダーム"],
+["నేను బాగున్నాను, ధన్యవాదాలు","ネーヌ バーグンナーヌ ダニャヴァーダール"],["ఈరోజు మీకు సమయం ఉందా?","イーロージュ ミーク サマヤム ウンダー"],["అవును, నాకు సమయం ఉంది","アヴヌ ナーク サマヤム ウンディ"],["చాలా బాగుంది!","チャーラー バーグンディ"],["వీడ్కోలు","ヴィードコール"],["మీ పేరు ఏమిటి?","ミー ペール エーミティ"],
+["మీరు ఎక్కడి నుండి వచ్చారు?","ミール エッカディ ヌンディ ヴァッチャール"],["మీకు ఏమి ఇష్టం?","ミーク エーミ イシュタム"],["నమస్కారం, నేను సహాయం చేయగలనా?","ナマスカーラム ネーヌ サハーヤム チェーヤガラナー"],["తాగడానికి ఏదైనా కావాలా?","ターガダーニキ エーダイナー カーヴァーラー"],["ఇదిగో","イディゴー"],["పర్వాలేదు","パルヴァーレードゥ"],
+["మీరు ఎక్కడికి వెళ్తున్నారు?","ミール エッカディキ ヴェルトゥンナール"],["లేదు, ఇది హోటల్ దగ్గర ఉంది","レードゥ イディ ホテル ダッガラ ウンディ"],["ఈ రాత్రి మీరు ఏమి చేస్తున్నారు?","イー ラートリ ミール エーミ チェーストゥンナール"],["నాకు కొంచెం విశ్రాంతి కావాలి, కానీ నేను బాగున్నాను","ナーク コンチェム ヴィシュラーンティ カーヴァーリ カーニー ネーヌ バーグンナーヌ"],["శుభ రాత్రి","シュバ ラートリ"]
+],[["నేను","ఈరోజు","చాలా","సంతోషంగా","ఉన్నాను"],["నాకు","కాఫీ","చాలా","ఇష్టం"],["ఈ","సూప్","చాలా","రుచిగా","ఉంది"],["స్టేషన్","హోటల్","దగ్గర","ఉంది"],["ఈ","రాత్రి","సినిమా","చూద్దాం"]],"Telugu terugugo"],
+["ms","マレー語","Bahasa Melayu","MS","ms-MY","#1a5276","Hana",[
+["Hai","ハイ"],["Selamat pagi","スラマット パギ"],["Terima kasih","テリマ カシ"],["Maaf","マアフ"],["Jumpa lagi","ジュンパ ラギ"],["Apa khabar?","アパ カバル"],
+["Nama saya …","ナマ サヤ"],["Saya dari Jepun","サヤ ダリ ジュプン"],["Saya tinggal di Okinawa","サヤ ティンガル ディ オキナワ"],["Saya suka muzik","サヤ スカ ムズィック"],["Kerja saya ialah reka bentuk","クルジャ サヤ イアラ レカ ブントゥック"],["Gembira berjumpa anda","グンビラ ブルジュンパ アンダ"],
+["Berapa harga ini?","ブラパ ハルガ イニ"],["Saya mahu ini","サヤ マフ イニ"],["Kopi satu, tolong","コピ サトゥ トロン"],["Bil, tolong","ビル トロン"],["Ini sedap","イニ スダップ"],["Ada saiz yang lebih kecil?","アダ サイズ ヤン ルビ クチル"],
+["Di mana stesen?","ディ マナ ステセン"],["Belok kiri di sini","ブロック キリ ディ シニ"],["Jalan terus","ジャラン トゥルス"],["Adakah jauh dari sini?","アダカ ジャウ ダリ シニ"],["Saya ingin pergi ke pantai","サヤ インギン プルギ ク パンタイ"],["Bolehkah anda tunjukkan pada peta?","ボレカ アンダ トゥンジュッカン パダ プタ"],
+["Anda sedang buat apa?","アンダ スダン ブアット アパ"],["Saya berseronok","サヤ ブルスルノック"],["Jom pergi bersama","ジョム プルギ ブルサマ"],["Saya perlu berehat sebentar","サヤ プルル ブレハット スブンタール"],["Kedengarannya bagus","クドゥンガランニャ バグス"],["Jumpa esok","ジュンパ エソック"],
+["Saya baik, terima kasih","サヤ バイック テリマ カシ"],["Adakah anda ada masa hari ini?","アダカ アンダ アダ マサ ハリ イニ"],["Ya, saya ada masa","ヤ サヤ アダ マサ"],["Bagus sekali!","バグス スカリ"],["Selamat tinggal","スラマット ティンガル"],["Siapa nama anda?","シアパ ナマ アンダ"],
+["Anda dari mana?","アンダ ダリ マナ"],["Anda suka apa?","アンダ スカ アパ"],["Hai, boleh saya bantu?","ハイ ボレ サヤ バントゥ"],["Anda mahu minum apa?","アンダ マフ ミヌム アパ"],["Ini untuk anda","イニ ウントゥック アンダ"],["Sama-sama","サマ サマ"],
+["Anda mahu ke mana?","アンダ マフ ク マナ"],["Tidak, dekat hotel","ティダック ドゥカット ホテル"],["Malam ini anda buat apa?","マラム イニ アンダ ブアット アパ"],["Saya perlu berehat sebentar, tapi saya baik","サヤ プルル ブレハット スブンタール タピ サヤ バイック"],["Selamat tidur","スラマット ティドゥール"]
+],[["Hari","ini","saya","sangat","gembira"],["Saya","sangat","suka","kopi"],["Sup","ini","sangat","sedap"],["Stesen","dekat","hotel"],["Malam","ini","tonton","filem","jom"]],"Malay mareego"],
+["fil","フィリピノ語","Filipino","FIL","fil-PH","#154360","Hana",[
+["Kumusta","クムスタ"],["Magandang umaga","マガンダン ウマガ"],["Salamat","サラーマット"],["Paumanhin","パウマンヒン"],["Kita tayo mamaya","キタ タヨ ママヤ"],["Kumusta ka?","クムスタ カ"],
+["Ang pangalan ko ay …","アン パンガーラン コ アイ"],["Taga-Japan ako","タガ ジャパン アコ"],["Nakatira ako sa Okinawa","ナカティラ アコ サ オキナワ"],["Gusto ko ang musika","グスト コ アン ムースィカ"],["Ang trabaho ko ay disenyo","アン トラバーホ コ アイ ディセーニョ"],["Natutuwa akong makilala ka","ナトゥトゥワ アコン マキララ カ"],
+["Magkano ito?","マグカーノ イト"],["Gusto ko ito","グスト コ イト"],["Isang kape, please","イサン カペ プリーズ"],["Ang bill, please","アン ビル プリーズ"],["Masarap ito","マサラップ イト"],["May mas maliit na sukat ba?","マイ マス マリイット ナ スカット バ"],
+["Nasaan ang istasyon?","ナサアン アン イスタション"],["Kumaliwa dito","クマリワ ディート"],["Dumiretso ka","ドゥミレツォ カ"],["Malayo ba mula dito?","マラヨ バ ムラ ディート"],["Gusto kong pumunta sa beach","グスト コン プムンタ サ ビーチ"],["Maaari mo bang ipakita sa mapa?","マアアリ モ バン イパキータ サ マーパ"],
+["Ano ang ginagawa mo?","アノ アン ギナガワ モ"],["Nag-enjoy ako nang husto","ナグエンジョイ アコ ナン フスト"],["Tara, sabay tayo","タラ サバイ タヨ"],["Kailangan kong magpahinga nang kaunti","カイランガン コン マグパヒンガ ナン カウンティ"],["Maganda iyon","マガンダ イヨン"],["Kita tayo bukas","キタ タヨ ブーカス"],
+["Mabuti ako, salamat","マブーティ アコ サラーマット"],["May oras ka ba ngayon?","マイ オーラス カ バ ガヨン"],["Oo, may oras ako","オオ マイ オーラス アコ"],["Magaling!","マガリーン"],["Paalam","パアーラム"],["Ano ang pangalan mo?","アノ アン パンガーラン モ"],
+["Taga-saan ka?","タガ サアン カ"],["Ano ang gusto mo?","アノ アン グスト モ"],["Kumusta, matutulungan ba kita?","クムスタ マトゥトゥルンガン バ キタ"],["Gusto mo ba ng inumin?","グスト モ バ ナン イヌーミン"],["Heto","ヘート"],["Walang anuman","ワラン アヌマン"],
+["Saan ka pupunta?","サアン カ ププンタ"],["Hindi, malapit ito sa hotel","ヒンディ マラピット イト サ ホテル"],["Ano ang gagawin mo ngayong gabi?","アノ アン ガガウィン モ ガヨン ガビ"],["Kailangan kong magpahinga nang kaunti, pero mabuti ako","カイランガン コン マグパヒンガ ナン カウンティ ペロ マブーティ アコ"],["Magandang gabi","マガンダン ガビ"]
+],[["Masayang-masaya","ako","ngayon"],["Gustong-gusto","ko","ang","kape"],["Napakasarap","ng","sopas","na","ito"],["Malapit","ang","istasyon","sa","hotel"],["Manood","tayo","ng","pelikula","ngayong","gabi"]],"Filipino firipinogo Tagalog"],
+["sw","スワヒリ語","Kiswahili","SW","sw-KE","#117864","Hana",[
+["Jambo","ジャンボ"],["Habari za asubuhi","ハバリ ザ アスブヒ"],["Asante","アサンテ"],["Samahani","サマハニ"],["Tutaonana baadaye","トゥタオナナ バーダイェ"],["Habari yako?","ハバリ ヤコ"],
+["Jina langu ni …","ジーナ ラング ニ"],["Ninatoka Japani","ニナトカ ジャパニ"],["Ninaishi Okinawa","ニナイシ オキナワ"],["Ninapenda muziki","ニナペンダ ムズィキ"],["Kazi yangu ni usanifu","カズィ ヤング ニ ウサニフ"],["Nimefurahi kukutana nawe","ニメフラヒ ククタナ ナウェ"],
+["Hii ni bei gani?","ヒー ニ ベイ ガニ"],["Nataka hii, tafadhali","ナタカ ヒー タファダリ"],["Kahawa moja, tafadhali","カハワ モジャ タファダリ"],["Bili, tafadhali","ビリ タファダリ"],["Ni tamu","ニ タム"],["Una ukubwa mdogo zaidi?","ウナ ウクブワ ムドゴ ザイーディ"],
+["Kituo kiko wapi?","キトゥオ キコ ワピ"],["Geuka kushoto hapa","ゲウカ クショト ハパ"],["Nenda moja kwa moja","ネンダ モジャ クワ モジャ"],["Je, ni mbali kutoka hapa?","ジェ ニ ムバリ クトカ ハパ"],["Nataka kwenda ufukweni","ナタカ クウェンダ ウフクウェニ"],["Unaweza kunionyesha kwenye ramani?","ウナウェザ クニオニェシャ クウェニェ ラマニ"],
+["Unafanya nini?","ウナファニャ ニニ"],["Nilifurahi sana","ニリフラヒ サナ"],["Twende pamoja","トゥウェンデ パモジャ"],["Ninahitaji kupumzika kidogo","ニナヒタジ クプムズィカ キドゴ"],["Inasikika vizuri","イナスィキカ ヴィズーリ"],["Tutaonana kesho","トゥタオナナ ケショ"],
+["Mimi ni mzima, asante","ミミ ニ ムズィマ アサンテ"],["Una muda leo?","ウナ ムダ レオ"],["Ndiyo, nina muda","ンディヨ ニナ ムダ"],["Vizuri sana!","ヴィズーリ サナ"],["Kwaheri","クワヘリ"],["Jina lako ni nani?","ジーナ ラコ ニ ナニ"],
+["Unatoka wapi?","ウナトカ ワピ"],["Unapenda nini?","ウナペンダ ニニ"],["Jambo, naweza kukusaidia?","ジャンボ ナウェザ ククサイディア"],["Unataka kinywaji?","ウナタカ キニワジ"],["Hiki ni chako","ヒキ ニ チャコ"],["Karibu","カリブ"],
+["Unaenda wapi?","ウナエンダ ワピ"],["Hapana, ni karibu na hoteli","ハパナ ニ カリブ ナ ホテリ"],["Unafanya nini usiku huu?","ウナファニャ ニニ ウスィク フウ"],["Ninahitaji kupumzika kidogo, lakini mimi ni mzima","ニナヒタジ クプムズィカ キドゴ ラキニ ミミ ニ ムズィマ"],["Usiku mwema","ウスィク ムウェマ"]
+],[["Leo","nina","furaha","sana"],["Ninapenda","kahawa","sana"],["Supu","hii","ni","tamu","sana"],["Kituo","ni","karibu","na","hoteli"],["Usiku","huu","tutazame","filamu"]],"Swahili suwahirigo"]
+];
+
+/* その他30言語: 共通の場面構成（あいさつ／自己紹介／買い物・食事／道案内／日常会話）で
+   単語カード・クイズ・会話台本を生成する。フレーズ配列の並びは
+   0-29: ステージ1-5の単語カード（各6枚）、30-46: 会話台本用の追加フレーズ。 */
+var OTHER_LANG_KEYS = [];
+(function(){
+  var PHRASE_JA = [
+    "こんにちは","おはようございます","ありがとう","すみません","またあとでね","元気ですか？",
+    "私の名前は〜です","日本から来ました","沖縄に住んでいます","音楽が好きです","デザイナーです","はじめまして",
+    "これはいくらですか？","これをください","コーヒーをお願いします","お会計をお願いします","おいしいです","小さいサイズはありますか？",
+    "駅はどこですか？","ここを左に曲がってください","まっすぐ行ってください","ここから遠いですか？","海辺へ行きたいです","地図で見せてもらえますか？",
+    "何をしているの？","楽しかったです","一緒に行こう","少し休みたいです","それはいいね","また明日ね"
+  ];
+  var SENTENCE_JA = [
+    "私は今日とてもうれしいです","私はコーヒーがとても好きです","このスープはとてもおいしいです",
+    "駅はホテルの近くです","今夜、映画を見よう"
+  ];
+  function joinParts(parts, def, isReading){
+    var out = "";
+    parts.forEach(function(i){
+      var s = def[7][i][isReading ? 1 : 0];
+      s = s.replace("…", isReading ? "ハナ" : def[6]);
+      if (!out) { out = s; return; }
+      out += /[.!?。！？؟]$/.test(out) ? " " + s : ". " + s;
+    });
+    return out;
+  }
+  function line(who, parts, ja, def){
+    return [who, joinParts(parts, def, false), joinParts(parts, def, true), ja];
+  }
+  EXTRA_DEFS.forEach(function(def){
+    var key = def[0];
+    OTHER_LANG_KEYS.push(key);
+    var stages = [];
+    for (var s = 0; s < 5; s++){
+      var items = [];
+      for (var i = 0; i < 6; i++){
+        var idx = s * 6 + i;
+        items.push([def[7][idx][0], def[7][idx][1], PHRASE_JA[idx]]);
+      }
+      stages.push({ items: items, sentence: { ja: SENTENCE_JA[s], tokens: def[8][s] } });
+    }
+    LANGS[key] = {
+      name: def[1], native: def[2], code: def[3], speech: def[4], color: def[5],
+      search: def[9] || "", stages: stages
+    };
+    DIALOGUES[key] = [
+      [ line("p",[0,5],"こんにちは！元気ですか？",def),
+        line("u",[0,30],"こんにちは、元気です。ありがとう。",def),
+        line("p",[31],"今日は時間がありますか？",def),
+        line("u",[32],"はい、時間があります。",def),
+        line("p",[33,4],"よかった。またあとでね！",def),
+        line("u",[4,2],"またあとでね。ありがとう。",def),
+        line("p",[34],"さようなら！",def) ],
+      [ line("p",[0,35],"こんにちは、お名前は？",def),
+        line("u",[6],"私の名前はハナです。",def),
+        line("p",[36],"どちらから来ましたか？",def),
+        line("u",[7,8],"日本から来ました。沖縄に住んでいます。",def),
+        line("p",[37],"何が好きですか？",def),
+        line("u",[9],"音楽が好きです。",def),
+        line("p",[11],"はじめまして。",def) ],
+      [ line("p",[38],"いらっしゃいませ。何かお探しですか？",def),
+        line("u",[13],"これをください。",def),
+        line("p",[39],"お飲み物はいかがですか？",def),
+        line("u",[14],"コーヒーをお願いします。",def),
+        line("p",[40],"どうぞ。",def),
+        line("u",[2,16],"ありがとう。おいしいです。",def),
+        line("p",[41],"どういたしまして。",def) ],
+      [ line("p",[42],"どこへ行きますか？",def),
+        line("u",[3,18],"すみません。駅はどこですか？",def),
+        line("p",[20,19],"まっすぐ行って、ここを左に曲がってください。",def),
+        line("u",[21],"ここから遠いですか？",def),
+        line("p",[43],"いいえ、ホテルの近くです。",def),
+        line("u",[2],"ありがとうございます。",def),
+        line("p",[41],"どういたしまして。",def) ],
+      [ line("p",[44],"今夜は何をしますか？",def),
+        line("u",[26],"一緒に行こう。",def),
+        line("p",[28],"それはいいね！",def),
+        line("u",[45],"少し休みたいですが、大丈夫です。",def),
+        line("p",[29],"また明日ね。",def),
+        line("u",[29,2],"また明日ね。ありがとう。",def),
+        line("p",[46],"おやすみなさい！",def) ]
+    ];
+  });
+  LANG_KEYS = MAIN_LANG_KEYS.concat(OTHER_LANG_KEYS);
+})();
+
 var TALK_PASS = 70;
 
 
@@ -981,6 +1426,11 @@ var VOICE_SAMPLES = {
   es:"¡Hola! ¿Cómo estás? Vamos a practicar.",
   nl:"Hallo! Hoe gaat het? Laten we samen oefenen."
 };
+function voiceSampleText(langKey){
+  if (VOICE_SAMPLES[langKey]) return VOICE_SAMPLES[langKey];
+  var items = LANGS[langKey].stages[0].items;
+  return items[0][0] + " " + items[5][0];
+}
 var cachedVoices = [], voicesSettled = false;
 function allVoices(){
   if (!("speechSynthesis" in window)) return [];
@@ -995,7 +1445,11 @@ var NOVELTY_VOICES = ["albert","bad news","bahh","bells","boing","bubbles","cell
 function voiceScore(v, langKey){
   var target = LANGS[langKey].speech.toLowerCase();
   var vl = String(v.lang || "").toLowerCase().replace(/_/g,"-");
-  if (vl.indexOf(target.slice(0,2)) !== 0) return null;
+  var tp = target.split("-")[0], vp = vl.split("-")[0];
+  var sameLang = (tp === vp)
+    || (tp === "fil" && vp === "tl") || (tp === "tl" && vp === "fil")
+    || (tp === "nb" && vp === "no") || (tp === "no" && vp === "nb");
+  if (!sameLang) return null;
   var name = String(v.name || "").toLowerCase();
   var score = (vl === target) ? 40 : 10;
   if (name.indexOf("google") >= 0) score += 1000;
@@ -1100,7 +1554,7 @@ function renderVoiceSettings(){
     + '<select class="voice-select" id="voice-select">' + options + "</select></div>"
     + '<button type="button" class="btn mustard" id="voice-preview">' + ICONS.speaker + "試聴する</button>"
     + "</div>"
-    + '<p class="voice-sample"><span>試聴文</span>' + esc(VOICE_SAMPLES[state.lang]) + "</p>"
+    + '<p class="voice-sample"><span>試聴文</span>' + esc(voiceSampleText(state.lang)) + "</p>"
     + '<p class="voice-note">声の種類はブラウザと端末で変わります。「自動」ではGoogleのオンライン音声、MicrosoftのNatural音声の順に質の良い声を優先します。選んだ声は言語ごとにこのブラウザへ保存され、単語カード・クイズ・会話練習のお手本すべてに使われます。</p>';
   $("voice-select").addEventListener("change", function(){
     if (this.value === "auto"){
@@ -1110,10 +1564,10 @@ function renderVoiceSettings(){
       if (v) voicePrefs[state.lang] = v.voiceURI || v.name;
     }
     saveVoicePrefs();
-    speak(VOICE_SAMPLES[state.lang], state.lang);
+    speak(voiceSampleText(state.lang), state.lang);
   });
   $("voice-preview").addEventListener("click", function(){
-    speak(VOICE_SAMPLES[state.lang], state.lang);
+    speak(voiceSampleText(state.lang), state.lang);
   });
 }
 if ("speechSynthesis" in window){
@@ -1173,11 +1627,52 @@ function renderHUD(){
 }
 
 /* ================= ホーム ================= */
+var otherOpen = false, otherQuery = "";
+function normalizeSearch(s){
+  return String(s || "").toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+    .replace(/[\s・ー\-]/g, "");
+}
+function langProgText(k){
+  var c = clearedCount(k);
+  return c === 5 ? "全ステージ制覇！" : (c > 0 ? c + " / 5 クリア" : "未挑戦");
+}
+function renderOtherPanel(){
+  var panel = $("other-panel");
+  if (!panel) return;
+  panel.hidden = !otherOpen;
+  if (!otherOpen) return;
+  var q = normalizeSearch(otherQuery);
+  var keys = OTHER_LANG_KEYS.filter(function(k){
+    var L = LANGS[k];
+    var hay = normalizeSearch(L.name + L.native + L.code + L.speech + (L.search || ""));
+    return !q || hay.indexOf(q) >= 0;
+  });
+  $("other-count").textContent = keys.length + " / " + OTHER_LANG_KEYS.length + " 言語";
+  $("other-list").innerHTML = keys.length ? keys.map(function(k){
+    var L = LANGS[k];
+    return '<button type="button" class="other-item" data-lang="'+k+'" aria-pressed="'+(k===state.lang)+'">'
+      + '<span class="medal" style="background:'+L.color+'">'+esc(L.code)+'</span>'
+      + '<span class="o-main"><span class="o-name">'+esc(L.name)+'</span>'
+      + '<span class="o-native">'+esc(L.native)+' ・ '+esc(L.speech)+'</span></span>'
+      + '<span class="o-prog">'+langProgText(k)+'</span></button>';
+  }).join("")
+  : '<div class="other-empty">「'+esc(otherQuery)+'」に合う言語が見つかりませんでした。別の言葉で検索してみてください。</div>';
+  Array.prototype.forEach.call($("other-list").querySelectorAll(".other-item"), function(btn){
+    btn.addEventListener("click", function(){
+      state.lang = btn.getAttribute("data-lang");
+      otherOpen = false;
+      save(); renderHUD(); renderHome();
+      $("map-title").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+}
 function renderHome(){
   var lang = LANGS[state.lang];
   document.documentElement.style.setProperty("--accent", lang.color);
 
-  $("lang-grid").innerHTML = LANG_KEYS.map(function(k){
+  var isOther = OTHER_LANG_KEYS.indexOf(state.lang) >= 0;
+  $("lang-grid").innerHTML = MAIN_LANG_KEYS.map(function(k){
     var L = LANGS[k], c = clearedCount(k);
     var prog = c === 5 ? "全ステージ制覇！" : (c > 0 ? c + " / 5 ステージクリア" : "未挑戦");
     return '<button type="button" class="lang-btn" data-lang="'+k+'" aria-pressed="'+(k===state.lang)+'">'
@@ -1185,13 +1680,25 @@ function renderHome(){
       + '<span class="lname">'+esc(L.name)+'</span>'
       + '<span class="lnative">'+esc(L.native)+'</span>'
       + '<span class="lprog">'+prog+'</span></button>';
-  }).join("");
-  Array.prototype.forEach.call($("lang-grid").querySelectorAll(".lang-btn"), function(btn){
+  }).join("")
+  + '<button type="button" class="lang-btn" id="other-btn" aria-pressed="'+isOther+'" aria-expanded="'+otherOpen+'" aria-controls="other-panel">'
+  + '<span class="medal" style="background:var(--mustard);color:#1c2b25">他</span>'
+  + '<span class="lname">その他</span>'
+  + '<span class="lnative">'+(isOther ? esc(lang.name) + "を選択中" : OTHER_LANG_KEYS.length + "言語から選ぶ")+'</span>'
+  + '<span class="lprog">'+(isOther ? langProgText(state.lang) : "検索して選択")+'</span></button>';
+  Array.prototype.forEach.call($("lang-grid").querySelectorAll(".lang-btn[data-lang]"), function(btn){
     btn.addEventListener("click", function(){
       state.lang = btn.getAttribute("data-lang");
+      otherOpen = false;
       save(); renderHUD(); renderHome();
     });
   });
+  $("other-btn").addEventListener("click", function(){
+    otherOpen = !otherOpen;
+    renderHome();
+    if (otherOpen) $("other-search").focus();
+  });
+  renderOtherPanel();
 
   $("today-box").innerHTML = studiedToday()
     ? '<span class="t-ico" aria-hidden="true">🎉</span><span>今日の学習は完了！連続 <b>'+state.streak+'日</b>。もう1ステージ進めば星とXPがさらに増えます。</span>'
@@ -1508,6 +2015,18 @@ function finishQuiz(){
 var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 var talk = null;
 
+/* 言語ごとの文字体系。お手本の言語の文字だけを単語として数え、
+   別言語の文字は foreignUnitCount 側で「余分な発話」として減点する */
+var SCRIPT_RANGES = {
+  ru:"\\u0400-\\u04ff", uk:"\\u0400-\\u04ff",
+  el:"\\u0370-\\u03ff",
+  ar:"\\u0600-\\u06ff", fa:"\\u0600-\\u06ff", ur:"\\u0600-\\u06ff",
+  he:"\\u0590-\\u05ff",
+  hi:"\\u0900-\\u097f", bn:"\\u0980-\\u09ff", ta:"\\u0b80-\\u0bff", te:"\\u0c00-\\u0c7f"
+};
+var LATIN_RANGE = "a-z0-9\\u00e0-\\u00ff\\u0100-\\u024f\\u1e00-\\u1eff";
+/* アクセント記号を外して比べる言語（ベトナム語は声調が意味を分けるため外さない） */
+var STRIP_ACCENT_LANGS = ["en","es","nl","fr","de","it","pt","id","tr","pl","sv","da","nb","fi","el","cs","hu","ro","ms","fil","sw","ru","uk"];
 function normalizeSeq(text, lang){
   var t = String(text || "");
   if (lang === "zh"){
@@ -1516,20 +2035,38 @@ function normalizeSeq(text, lang){
   if (lang === "ko"){
     return t.split("").filter(function(c){ return /[\uac00-\ud7a3]/.test(c); });
   }
-  t = t.toLowerCase().replace(/['’‘]/g, "");
-  try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch(e) {}
-  t = t.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (lang === "th"){
+    /* タイ語は単語間に空白が入らないため、文字単位で比べる */
+    return t.split("").filter(function(c){ return /[\u0e00-\u0e7f]/.test(c); });
+  }
+  t = t.toLowerCase().replace(/['’‘`]/g, "");
+  /* アラビア文字系: 母音記号・長音記号を外し、字形のゆれを統一する */
+  t = t.replace(/[\u064b-\u0652\u0670\u0640]/g, "").replace(/[،؛؟۔]/g, " ")
+       .replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+       .replace(/ي/g, "ی").replace(/ك/g, "ک");
+  /* ヘブライ語: 母音記号（ニクード）を外す */
+  t = t.replace(/[\u0591-\u05c7]/g, "");
+  /* ルーマニア語: 旧字形 ş/ţ を現行の ș/ț に統一する */
+  t = t.replace(/ş/g, "ș").replace(/ţ/g, "ț");
+  if (STRIP_ACCENT_LANGS.indexOf(lang) >= 0){
+    try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch(e) {}
+  } else {
+    try { t = t.normalize("NFC"); } catch(e) {}
+  }
+  var range = SCRIPT_RANGES[lang] || LATIN_RANGE;
+  t = t.replace(new RegExp("[^" + range + "\\s]", "g"), " ")
+       .replace(/\s+/g, " ").trim();
   if (!t) return [];
-  var contractions = { im:"i am", youre:"you are", hes:"he is", shes:"she is", its:"it is",
-    dont:"do not", cant:"cannot", wont:"will not", lets:"let us", thats:"that is",
-    whats:"what is", heres:"here is", ive:"i have", id:"i would" };
   var out = [];
   t.split(" ").forEach(function(w){
-    if (contractions[w]) out = out.concat(contractions[w].split(" "));
+    if (lang === "en" && CONTRACTIONS[w]) out = out.concat(CONTRACTIONS[w].split(" "));
     else out.push(w);
   });
   return out;
 }
+var CONTRACTIONS = { im:"i am", youre:"you are", hes:"he is", shes:"she is", its:"it is",
+  dont:"do not", cant:"cannot", wont:"will not", lets:"let us", thats:"that is",
+  whats:"what is", heres:"here is", ive:"i have", id:"i would" };
 /* 発音判定は厳格に：お手本と完全一致した単語（中国語は漢字、韓国語は音節）だけを数え、
    語順どおりに並んだ分（LCS）だけを加点する。似た単語・部分一致には点を与えず、
    余分な単語（適合率）と不足した単語（再現率）の両方を減点する。
@@ -1568,10 +2105,22 @@ function foreignUnitCount(transcript, lang){
   var kana = (t.match(/[\u3040-\u30ff]/g) || []).length;
   var han = (t.match(/[\u4e00-\u9fff]/g) || []).length;
   var hangul = (t.match(/[\uac00-\ud7a3]/g) || []).length;
-  var latinWords = (t.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || []).length;
+  var latinWords = (t.match(/[A-Za-zÀ-ÖØ-öø-ÿĀ-ſḀ-ỿ]+/g) || []).length;
   if (lang === "zh") return kana + hangul + latinWords;
   if (lang === "ko") return kana + han + latinWords;
-  return kana + han + hangul;
+  var extra = kana + han + hangul;
+  var range = SCRIPT_RANGES[lang];
+  if (range || lang === "th") extra += latinWords;
+  if (lang !== "ru" && lang !== "uk") extra += (t.match(/[\u0400-\u04ff]+/g) || []).length;
+  if (lang !== "el") extra += (t.match(/[\u0370-\u03ff]+/g) || []).length;
+  if (lang !== "ar" && lang !== "fa" && lang !== "ur") extra += (t.match(/[\u0600-\u06ff]+/g) || []).length;
+  if (lang !== "he") extra += (t.match(/[\u0590-\u05ff]+/g) || []).length;
+  if (lang !== "th") extra += (t.match(/[\u0e00-\u0e7f]+/g) || []).length;
+  if (lang !== "hi") extra += (t.match(/[\u0900-\u097f]+/g) || []).length;
+  if (lang !== "bn") extra += (t.match(/[\u0980-\u09ff]+/g) || []).length;
+  if (lang !== "ta") extra += (t.match(/[\u0b80-\u0bff]+/g) || []).length;
+  if (lang !== "te") extra += (t.match(/[\u0c00-\u0c7f]+/g) || []).length;
+  return extra;
 }
 function segmentTarget(text, lang){
   if (lang === "zh") return normalizeSeq(text, lang);
@@ -1605,9 +2154,10 @@ function scoreTranscript(target, transcript, lang, confidence){
 /* 聞き取れた文を、お手本と一致した部分／違った部分（赤）に分けて表示する */
 function heardHtml(transcript, lang, analysis){
   var idx = 0;
-  if (lang === "zh"){
+  if (lang === "zh" || lang === "th"){
+    var unitRe = (lang === "zh") ? /[\u4e00-\u9fff]/ : /[\u0e00-\u0e7f]/;
     return String(transcript).split("").map(function(c){
-      if (!/[\u4e00-\u9fff]/.test(c)) return esc(c);
+      if (!unitRe.test(c)) return esc(c);
       var ok = !!analysis.matchedB[idx++];
       return '<span class="'+(ok ? "heard-ok" : "heard-ng")+'">'+esc(c)+'</span>';
     }).join("");
@@ -2419,6 +2969,20 @@ $("reset-btn").addEventListener("click", function(){
   this.textContent = "進捗をリセットする"; this.classList.remove("armed"); resetArmed = false;
 });
 
+$("other-search").addEventListener("input", function(){
+  otherQuery = this.value;
+  renderOtherPanel();
+});
+$("other-search").addEventListener("keydown", function(e){
+  if (e.key === "Escape"){
+    otherOpen = false;
+    renderHome();
+    $("other-btn").focus();
+  } else if (e.key === "ArrowDown"){
+    var first = $("other-list").querySelector(".other-item");
+    if (first){ e.preventDefault(); first.focus(); }
+  }
+});
 /* ================= 初期化 ================= */
 renderHUD();
 renderHome();
