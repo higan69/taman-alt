@@ -653,7 +653,13 @@ footer a:hover {
 .brand-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px;flex-wrap:wrap}
 .brand-logo{width:min(260px,60vw)!important;margin:0!important}
 .brand-area{margin:0!important}
-.dial{display:none!important}
+
+.dial{max-width:960px;margin:18px auto 0;padding:0 14px}
+.dial-inner{position:relative;height:30px;border-bottom:2px solid #0e5a6d;background:repeating-linear-gradient(90deg,#0e5a6d 0 1px,transparent 1px 28px);background-size:100% 10px;background-repeat:no-repeat;background-position:bottom}
+.dial .needle{position:absolute;bottom:0;left:23%;width:3px;height:24px;background:#d93a1c;border-radius:2px}
+.dial .needle::after{content:"76.3";position:absolute;top:-6px;left:7px;font-size:13px;font-weight:900;color:#d93a1c}
+.dial .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#5d7a84;margin-top:4px}
+
 .sub-row{display:flex!important;align-items:center!important;gap:14px;flex-wrap:wrap;margin-top:22px}
 .sns-links{margin-left:auto!important}
 @media(max-width:640px){.brand-inner{justify-content:center!important;text-align:center}.sns-links{margin-left:0!important}}
