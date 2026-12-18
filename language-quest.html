@@ -157,6 +157,22 @@
   .how h3{margin:6px 0 4px;font-size:15.5px}
   .how p{margin:0;font-size:13px;color:var(--muted);font-weight:700;line-height:1.65}
 
+  .settings-card{
+    border:2px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);
+    padding:18px;margin-top:14px;
+  }
+  .voice-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .voice-field{flex:1;min-width:min(320px,100%)}
+  .voice-field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:7px;color:var(--muted)}
+  .voice-select{
+    width:100%;font:inherit;font-weight:700;font-size:15.5px;color:var(--ink);
+    background:var(--surface2);border:2px solid var(--line);border-radius:14px;
+    padding:12px 14px;min-height:52px;
+  }
+  .voice-sample{margin:14px 0 0;font-weight:800;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+  .voice-sample span{display:block;color:var(--muted);font-size:12.5px;font-weight:800;margin-bottom:2px}
+  .voice-note{margin:10px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.7}
+
   .foot{margin-top:44px;text-align:center;color:var(--muted);font-size:13px;font-weight:700;line-height:1.8}
   .reset-btn{
     margin-top:10px;background:none;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);
@@ -470,6 +486,12 @@
       <div><div class="n">2</div><h3>クイズに挑戦</h3><p>意味あて・聞き取り・並べ替えの全6問。4問以上正解でクイズクリアです。</p></div>
       <div><div class="n">3</div><h3>マイクで会話練習</h3><p>相手役のセリフに声で答えると、音声認識が聞き取って発音スコアを出します。平均70点以上で会話クリア。クイズと両方クリアで次のステージが開きます。</p></div>
     </div>
+
+    <div class="sec-head">
+      <h2>読み上げの声</h2>
+      <span id="voice-set-sub"></span>
+    </div>
+    <div class="settings-card" id="voice-settings"></div>
 
     <div class="foot">
       進捗はこのブラウザに保存されます。共有リンクで開いた人は、それぞれ自分の進捗で遊べます。<br>
@@ -914,22 +936,180 @@ function unlockedBadges(){
   return BADGES.filter(function(b){ return b.test(); }).map(function(b){ return b.id; });
 }
 
-/* ================= 音声 ================= */
+/* ================= 音声（読み上げ） =================
+   声の質はブラウザ/OSで大きく違うため、言語ごとに利用可能な声を
+   質の良い順に並べ替えて選ぶ:
+   Googleのオンライン音声 > Microsoft Natural系 > Premium/Enhanced系
+   > Microsoft系 > その言語の既定声。ユーザーの選択は言語ごとに保存。 */
+var VOICE_STORE_KEY = "lang-quest-voices-v1";
+var voicePrefs = {};
+try {
+  var savedVoices = JSON.parse(localStorage.getItem(VOICE_STORE_KEY) || "null");
+  if (savedVoices && typeof savedVoices === "object") voicePrefs = savedVoices;
+} catch(e) {}
+function saveVoicePrefs(){
+  try { localStorage.setItem(VOICE_STORE_KEY, JSON.stringify(voicePrefs)); } catch(e) {}
+}
+var VOICE_SAMPLES = {
+  en:"Hello! How are you? Let's practice together.",
+  zh:"你好！你好吗？我们一起练习吧。",
+  ko:"안녕하세요! 잘 지내요? 같이 연습해요.",
+  es:"¡Hola! ¿Cómo estás? Vamos a practicar.",
+  nl:"Hallo! Hoe gaat het? Laten we samen oefenen."
+};
+var cachedVoices = [], voicesSettled = false;
+function allVoices(){
+  if (!("speechSynthesis" in window)) return [];
+  var vs = [];
+  try { vs = speechSynthesis.getVoices() || []; } catch(e) {}
+  if (vs.length) cachedVoices = vs;
+  return cachedVoices;
+}
+var NOVELTY_VOICES = ["albert","bad news","bahh","bells","boing","bubbles","cellos",
+  "deranged","good news","hysterical","pipe organ","trinoids","whisper","zarvox",
+  "fred","junior","kathy","princess","ralph","bruce","agnes"];
+function voiceScore(v, langKey){
+  var target = LANGS[langKey].speech.toLowerCase();
+  var vl = String(v.lang || "").toLowerCase().replace(/_/g,"-");
+  if (vl.indexOf(target.slice(0,2)) !== 0) return null;
+  var name = String(v.name || "").toLowerCase();
+  var score = (vl === target) ? 40 : 10;
+  if (name.indexOf("google") >= 0) score += 1000;
+  else if (name.indexOf("microsoft") >= 0 &&
+           (name.indexOf("natural") >= 0 || name.indexOf("online") >= 0)) score += 900;
+  else if (name.indexOf("natural") >= 0 || name.indexOf("neural") >= 0) score += 850;
+  else if (name.indexOf("premium") >= 0 || name.indexOf("enhanced") >= 0 ||
+           name.indexOf("siri") >= 0) score += 700;
+  else if (name.indexOf("microsoft") >= 0) score += 600;
+  if (v.localService === false) score += 50;
+  if (v.default) score += 30;
+  for (var i=0;i<NOVELTY_VOICES.length;i++){
+    if (name.indexOf(NOVELTY_VOICES[i]) >= 0){ score -= 600; break; }
+  }
+  if (name.indexOf("compact") >= 0) score -= 250;
+  if (name.indexOf("espeak") >= 0) score -= 500;
+  return score;
+}
+function voicesForLang(langKey){
+  return allVoices()
+    .map(function(v){ return { voice:v, score:voiceScore(v, langKey) }; })
+    .filter(function(x){ return x.score !== null; })
+    .sort(function(a,b){
+      return b.score - a.score || String(a.voice.name).localeCompare(String(b.voice.name));
+    })
+    .map(function(x){ return x.voice; });
+}
+function pickVoice(langKey){
+  var list = voicesForLang(langKey);
+  if (!list.length) return null;
+  var pref = voicePrefs[langKey];
+  if (pref){
+    for (var i=0;i<list.length;i++){
+      if (list[i].voiceURI === pref || list[i].name === pref) return list[i];
+    }
+  }
+  return list[0];
+}
+function speakWith(text, langKey, voice, isFallback){
+  var u = new SpeechSynthesisUtterance(text.replace(/[…？?¿]/g,""));
+  u.lang = voice ? voice.lang : LANGS[langKey].speech;
+  if (voice) u.voice = voice;
+  u.rate = 0.92;
+  u.pitch = 1;
+  u.volume = 1;
+  u.onerror = function(e){
+    var err = e && e.error;
+    if (isFallback || err === "interrupted" || err === "canceled" || err === "cancelled") return;
+    /* オンライン音声が失敗したら（オフライン等）、端末内の声で読み直す */
+    var list = voicesForLang(langKey);
+    for (var i=0;i<list.length;i++){
+      if (list[i].localService && list[i] !== voice){
+        speakWith(text, langKey, list[i], true);
+        return;
+      }
+    }
+  };
+  speechSynthesis.speak(u);
+  try { speechSynthesis.resume(); } catch(e) {}
+}
 function speak(text, langKey){
   if (!("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text.replace(/[…？?¿]/g,""));
-    u.lang = LANGS[langKey].speech;
-    u.rate = 0.82;
-    var voices = speechSynthesis.getVoices() || [];
-    var prefix = u.lang.slice(0,2);
-    var v = voices.filter(function(x){ return x.lang && x.lang.toLowerCase().indexOf(prefix) === 0; })[0];
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    speakWith(text, langKey, pickVoice(langKey), false);
   } catch(e) {}
 }
-if ("speechSynthesis" in window) speechSynthesis.getVoices();
+function renderVoiceSettings(){
+  var box = $("voice-settings");
+  if (!box) return;
+  var L = LANGS[state.lang];
+  $("voice-set-sub").textContent = L.name + "のお手本の声";
+  if (!("speechSynthesis" in window)){
+    box.innerHTML = '<p class="voice-note" style="margin:0">このブラウザは読み上げ（音声合成）に対応していないため、声を選べません。ChromeやEdge、Safariで開くと使えます。</p>';
+    return;
+  }
+  var list = voicesForLang(state.lang);
+  if (!list.length){
+    var loading = !voicesSettled && cachedVoices.length === 0;
+    box.innerHTML = '<p class="voice-note" style="margin:0">' + (loading
+      ? "読み上げ音声を読み込み中です…"
+      : esc(L.name) + "の読み上げ音声がこのブラウザ・端末に見つかりませんでした。お手本は再生できない場合があります。Chrome（Googleの音声が使えます）やEdgeで開くと、質の良い声が使えることが多いです。")
+      + "</p>";
+    return;
+  }
+  var pref = voicePrefs[state.lang] || "", selIndex = -1;
+  list.forEach(function(v, i){
+    if (pref && (v.voiceURI === pref || v.name === pref)) selIndex = i;
+  });
+  var options = '<option value="auto"' + (selIndex < 0 ? " selected" : "") + ">自動（おすすめ："
+    + esc(list[0].name) + "）</option>"
+    + list.map(function(v, i){
+        return '<option value="' + i + '"' + (i === selIndex ? " selected" : "") + ">"
+          + esc(v.name) + "（" + esc(v.lang) + "）"
+          + (i === 0 ? "・おすすめ" : "")
+          + (v.localService === false ? "・オンライン" : "")
+          + "</option>";
+      }).join("");
+  box.innerHTML =
+    '<div class="voice-row">'
+    + '<div class="voice-field"><label for="voice-select">' + esc(L.name) + "の声（全" + list.length + "種）</label>"
+    + '<select class="voice-select" id="voice-select">' + options + "</select></div>"
+    + '<button type="button" class="btn mustard" id="voice-preview">' + ICONS.speaker + "試聴する</button>"
+    + "</div>"
+    + '<p class="voice-sample"><span>試聴文</span>' + esc(VOICE_SAMPLES[state.lang]) + "</p>"
+    + '<p class="voice-note">声の種類はブラウザと端末で変わります。「自動」ではGoogleのオンライン音声、MicrosoftのNatural音声の順に質の良い声を優先します。選んだ声は言語ごとにこのブラウザへ保存され、単語カード・クイズ・会話練習のお手本すべてに使われます。</p>';
+  $("voice-select").addEventListener("change", function(){
+    if (this.value === "auto"){
+      delete voicePrefs[state.lang];
+    } else {
+      var v = list[parseInt(this.value, 10)];
+      if (v) voicePrefs[state.lang] = v.voiceURI || v.name;
+    }
+    saveVoicePrefs();
+    speak(VOICE_SAMPLES[state.lang], state.lang);
+  });
+  $("voice-preview").addEventListener("click", function(){
+    speak(VOICE_SAMPLES[state.lang], state.lang);
+  });
+}
+if ("speechSynthesis" in window){
+  allVoices();
+  var onVoicesChanged = function(){
+    allVoices();
+    if (cachedVoices.length) voicesSettled = true;
+    renderVoiceSettings();
+  };
+  if (typeof speechSynthesis.addEventListener === "function"){
+    speechSynthesis.addEventListener("voiceschanged", onVoicesChanged);
+  } else {
+    speechSynthesis.onvoiceschanged = onVoicesChanged;
+  }
+  setTimeout(function(){
+    allVoices();
+    voicesSettled = true;
+    renderVoiceSettings();
+  }, 2500);
+}
 
 /* ================= 共通 ================= */
 function $(id){ return document.getElementById(id); }
@@ -1020,6 +1200,8 @@ function renderHome(){
     return '<div class="badge'+(has?"":" locked")+'"><div class="b-ico">'+ICONS[b.icon]+'</div>'
       + '<h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p></div>';
   }).join("");
+
+  renderVoiceSettings();
 }
 
 /* ================= ステージ詳細 ================= */
