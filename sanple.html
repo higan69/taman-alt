@@ -94,6 +94,12 @@ footer a{color:#fff;font-weight:700}
 .prog-link{margin-top:9px;padding:5px 14px;font-size:13px}
 @media (max-width:560px){.prog-card{flex-direction:column}.prog-photo{width:100%;height:180px}}
 </style>
+<style>
+.live-block{max-width:960px;margin:26px auto 0}
+.live-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.live-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live-note{margin:12px 2px 0;font-size:14px;line-height:1.6}
+</style>
 </head>
 <body>
 <header>
@@ -115,9 +121,14 @@ footer a{color:#fff;font-weight:700}
   </div>
 </div>
 <nav class="anchors" aria-label="ページ内メニュー">
-  <a href="#block-1">お知らせ</a><a href="#block-2">番組表</a><a href="#block-3">FMたまんについて</a>
+  <a href="#live">ライブ配信</a><a href="#block-1">お知らせ</a><a href="#block-2">番組表</a><a href="#block-3">FMたまんについて</a>
 </nav>
 <div class="wave-strip" style="max-width:960px;margin:24px auto 0" aria-hidden="true"></div>
+<section class="block live-block" id="live">
+  <h2>ライブ配信</h2>
+  <div class="live-frame"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCxsijZ-IubrgLiaY4le_KaA" title="FMたまん LIVE配信" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <p class="live-note">生放送の様子をYouTubeで配信しています。配信していない時間帯は、直近の配信アーカイブが表示される場合があります。</p>
+</section>
 <main id="blocks"></main>
 <footer>
   <div class="f-brand">FM<span class="taman">たまん</span> 76.3MHz</div>

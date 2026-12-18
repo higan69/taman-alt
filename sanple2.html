@@ -696,6 +696,12 @@ footer a:hover {
 @media(max-width:700px){.brand-inner{flex-direction:column!important;justify-content:center!important;text-align:center!important}.brand-right{align-items:center}.nav-row{justify-content:center}.nav-row .sns-links{margin-left:0!important}}
 </style>
 <style>.dial .needle{border:none!important;left:1.6%!important;background:#d93a1c!important}</style>
+<style>
+.live-block{max-width:960px;margin:26px auto 0}
+.live-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.live-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live-note{margin:12px 2px 0;font-size:14px;line-height:1.6}
+</style>
 </head>
 <body>
 <header>
@@ -713,7 +719,7 @@ footer a:hover {
 </div>
 <div class="dial" aria-hidden="true"><div class="dial-inner"><div class="needle">76.3 MHz</div></div><div class="ends"><span>FM 76</span><span>80</span><span>84</span><span>88</span><span>92</span><span>95 MHz</span></div></div>
 <div class="nav-row"><nav class="anchors" aria-label="ページ内メニュー">
-  <a href="#block-1">お知らせ</a><a href="#block-2">番組表</a><a href="#block-3">FMたまんについて</a>
+  <a href="#live">ライブ配信</a><a href="#block-1">お知らせ</a><a href="#block-2">番組表</a><a href="#block-3">FMたまんについて</a>
 </nav>  <div class="sns-links">
     <a href="https://x.com/fmtaman763" target="_blank" rel="noopener" class="sns-btn sns-x" aria-label="公式X"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     <a href="https://www.instagram.com/fm_taman/" target="_blank" rel="noopener" class="sns-btn sns-insta" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff" stroke="none"/></svg></a>
@@ -721,6 +727,11 @@ footer a:hover {
   </div>
 </div>
 <div class="wave-strip" aria-hidden="true"></div>
+<section class="block live-block" id="live">
+  <h2>ライブ配信</h2>
+  <div class="live-frame"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCxsijZ-IubrgLiaY4le_KaA" title="FMたまん LIVE配信" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <p class="live-note">生放送の様子をYouTubeで配信しています。配信していない時間帯は、直近の配信アーカイブが表示される場合があります。</p>
+</section>
 <main id="blocks"></main>
 <footer>
   <div class="f-brand">FM<span class="taman">たまん</span> 76.3MHz</div>
