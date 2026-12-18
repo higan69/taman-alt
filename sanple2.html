@@ -1119,32 +1119,25 @@ if (CONFIG.headerDocUrl) {
 if (CONFIG.fishImageUrl) document.getElementById('fishImg').src = CONFIG.fishImageUrl;
 loadBlocks();
 </script>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function(){
   var live=document.getElementById('live');
   var nav=document.querySelector('a[href="#live"]');
   var frame=live?live.querySelector('iframe'):null;
-  if(frame){frame.id='live-player';frame.src='https://www.youtube.com/embed/live_stream?channel=UCxsijZ-IubrgLiaY4le_KaA&enablejsapi=1';}
-  function setLive(on){ if(live){live.style.display='';live.style.visibility=on?'visible':'hidden';live.style.height=on?'':'0';live.style.overflow=on?'':'hidden';live.style.marginTop=on?'':'0';live.style.marginBottom=on?'':'0';live.style.paddingTop=on?'':'0';live.style.paddingBottom=on?'':'0';} if(nav) nav.style.display=on?'':'none'; }
+  var currentId=null;
+  function setLive(on){ if(live) live.style.display=on?'':'none'; if(nav) nav.style.display=on?'':'none'; }
   setLive(false);
-  window.onYouTubeIframeAPIReady=function(){
-    if(!frame||!window.YT) return;
-    var player=new YT.Player('live-player',{events:{
-      onReady:function(e){
-        var tries=0;
-        var t=setInterval(function(){
-          tries++;
-          try{
-            var d=e.target.getVideoData();
-            if(d&&d.video_id){ setLive(true); clearInterval(t); return; }
-          }catch(err){}
-          if(tries>20) clearInterval(t);
-        },1000);
-      },
-      onError:function(){ setLive(false); }
-    }});
-  };
+  function check(){
+    fetch('live.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(data){
+        if(data&&data.live&&data.videoId){
+          if(currentId!==data.videoId){currentId=data.videoId; if(frame) frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(data.videoId);}
+          setLive(true);
+        }else{currentId=null; setLive(false);}
+      }).catch(function(){});
+  }
+  check(); setInterval(check,60000);
 })();
 </script>
 </body>
