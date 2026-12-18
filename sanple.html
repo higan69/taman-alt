@@ -1162,13 +1162,30 @@ loadBlocks();
   var currentId=null;
   function setLive(on){ if(live) live.style.display=on?'':'none'; if(nav) nav.style.display=on?'':'none'; }
   setLive(false);
+  var player=null,apiReady=false,pendingId=null;
+  window.onYouTubeIframeAPIReady=function(){apiReady=true; if(pendingId) verify(pendingId);};
+  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  function verify(id){
+    if(!apiReady){pendingId=id; return;}
+    pendingId=null;
+    if(player&&player.loadVideoById){player.loadVideoById(id); setTimeout(function(){judge(id);},2500); return;}
+    if(frame){frame.id='livePlayer';}
+    player=new YT.Player('livePlayer',{videoId:id,events:{onReady:function(){setTimeout(function(){judge(id);},1500);}}});
+  }
+  function judge(id){
+    try{
+      var d=player.getVideoData();
+      if(d&&d.video_id===id&&d.isLive){setLive(true);}
+      else if(d&&d.video_id===id&&d.isLive===false){setLive(false);}
+      else{setLive(true);}
+    }catch(e){setLive(true);}
+  }
   function check(){
     fetch('live.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
         if(data&&data.live&&data.videoId){
-          if(currentId!==data.videoId){currentId=data.videoId; if(frame) frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(data.videoId);}
-          setLive(true);
+          if(currentId!==data.videoId){currentId=data.videoId; verify(data.videoId);}
         }else{currentId=null; setLive(false);}
       }).catch(function(){});
   }
