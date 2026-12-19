@@ -1162,41 +1162,16 @@ loadBlocks();
   var currentId=null;
   function setLive(on){ if(live) live.style.display=on?'':'none'; if(nav) nav.style.display=on?'':'none'; }
   setLive(false);
-  var player=null,apiReady=false,pendingId=null,judged=false;
-  window.onYouTubeIframeAPIReady=function(){apiReady=true; if(pendingId) verify(pendingId);};
-  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-  function verify(id){
-    judged=false;
-    // APIが応答しない場合はlive.jsonを信じて表示する（8秒後）
-    setTimeout(function(){ if(!judged&&currentId===id) setLive(true); },8000);
-    if(!apiReady){pendingId=id; return;}
-    pendingId=null;
-    if(player&&player.loadVideoById){player.loadVideoById(id); retryJudge(id,0); return;}
-    if(frame){
-      frame.id='livePlayer';
-      frame.removeAttribute('loading');
-      frame.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1';
-    }
-    player=new YT.Player('livePlayer',{events:{onReady:function(){retryJudge(id,0);},onError:function(){judged=true;setLive(true);}}});
-  }
-  function retryJudge(id,n){
-    setTimeout(function(){
-      if(judged||currentId!==id) return;
-      try{
-        var d=player.getVideoData();
-        if(d&&d.video_id===id&&(d.isLive===true||d.isLive===false)){
-          judged=true; setLive(d.isLive===true); return;
-        }
-      }catch(e){}
-      if(n<6) retryJudge(id,n+1);
-    },1500);
-  }
   function check(){
     fetch('live.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
       .then(function(r){return r.ok?r.json():null;})
       .then(function(data){
         if(data&&data.live&&data.videoId){
-          if(currentId!==data.videoId||!judged&&live&&live.style.display==='none'&&!pendingId){currentId=data.videoId; verify(data.videoId);}
+          if(currentId!==data.videoId){
+            currentId=data.videoId;
+            if(frame){frame.removeAttribute('loading');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(data.videoId)+'?playsinline=1';}
+          }
+          setLive(true);
         }else{currentId=null; setLive(false);}
       }).catch(function(){});
   }
