@@ -40,9 +40,6 @@ nav.main a:hover{color:var(--primary)}
 .sns{display:flex;gap:10px}
 .sns a{width:40px;height:40px;border-radius:50%;background:#ddf1ff;display:flex;align-items:center;justify-content:center;
   font-size:12px;font-weight:900;color:var(--deep);text-decoration:none}
-.hero-box{margin:22px 0 0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#0e5a6d,#04acd0)}
-#heroImg{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;opacity:0;transition:opacity .4s}
-#heroImg.loaded{opacity:1}
 main{padding:8px 0 10px}
 section.block{margin:44px 0}
 .eyebrow{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--deep);text-transform:uppercase}
@@ -75,6 +72,11 @@ h2.block-title{font-size:34px;font-weight:900;margin:2px 0 18px;line-height:1.3}
 .programs .item.now{background:#ddf1ff;box-shadow:inset 4px 0 0 var(--primary)}
 .now-badge{display:inline-block;background:var(--accent);color:#fff;font-size:13px;font-weight:900;
   padding:2px 12px;border-radius:999px;margin-left:12px;vertical-align:2px}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.about-photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#0e5a6d,#04acd0);min-height:260px}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.about-photo img.loaded{opacity:1}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
 .listen-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
 .listen-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:26px 30px}
 .listen-card h3{margin:0 0 8px;font-size:21px;font-weight:900}
@@ -93,7 +95,12 @@ footer.site p{margin:6px 0;color:var(--sub);font-size:15px}
   .card{padding:20px}
   .programs .item{flex-direction:column;gap:2px;padding:13px 18px}
   .programs .time{flex:none}
-  .listen-grid{grid-template-columns:1fr}
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.about-photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#0e5a6d,#04acd0);min-height:260px}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.about-photo img.loaded{opacity:1}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.listen-grid{grid-template-columns:1fr}
   .request-tel a{font-size:30px}
   .brand-name{font-size:21px}
 }
@@ -122,7 +129,6 @@ footer.site p{margin:6px 0;color:var(--sub);font-size:15px}
 </header>
 
 <div class="wrap">
-  <div class="hero-box"><img id="heroImg" alt="FMたまん ヘッダー画像"></div>
   <main id="blocks"></main>
 </div>
 
@@ -149,7 +155,7 @@ const CONFIG = {
     { type: 'doc', id: 'news', eyebrow: 'News & Topics', title: 'お知らせ', url: 'https://docs.google.com/document/d/e/2PACX-1vQCWZHEcrExT_p2xLi7WCa1Vct3872AGiS0QK0T7YNusCkprhXtVlDG5uRG6Qra_2Awadu3EgZzNitF/pub?embedded=true' },
     { type: 'request', title: 'リクエスト受付' },
     { type: 'timetable', id: 'timetable', eyebrow: 'Program Schedule', title: '番組表', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT_F4wafmKFLfNKp-_46zgBzCFiS56l3vXVu0f1JmZWj_HGX6JB2juzJGO03QJSav3EKhI7kBLPPLXK/pub?output=csv' },
-    { type: 'doc', id: 'about', eyebrow: 'About FM Taman', title: 'FMたまんについて', url: 'https://docs.google.com/document/d/e/2PACX-1vQmV9bRj6ksVkq5it0SrdPVy-KE4kL0Q7D_AopyAjJPNF4zY1fad3lSlzzT1O8KI-L-WIO0K-7bH0U1/pub?embedded=true' },
+    { type: 'about', id: 'about', eyebrow: 'About FM Taman', title: 'FMたまんについて', url: 'https://docs.google.com/document/d/e/2PACX-1vQmV9bRj6ksVkq5it0SrdPVy-KE4kL0Q7D_AopyAjJPNF4zY1fad3lSlzzT1O8KI-L-WIO0K-7bH0U1/pub?embedded=true' },
     { type: 'listen', title: 'FMたまんの聴き方' },
   ]
 };
@@ -293,6 +299,36 @@ async function renderAlert(block, section, index) {
   section.appendChild(await fetchDoc(block, index));
 }
 
+async function renderAbout(block, section, index) {
+  const div = await fetchDoc(block, index);
+  const grid = document.createElement('div');
+  grid.className = 'about-grid';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.appendChild(div);
+  const photo = document.createElement('div');
+  photo.className = 'about-photo';
+  // スタッフ編集用ドキュメント（headerDocUrl）の先頭画像をこの写真に使う。
+  // ドキュメント内の画像を差し替えると、ここの写真が変わる。
+  photo.innerHTML = '<img id="aboutImg" alt="FMたまん スタジオ写真">';
+  grid.appendChild(card);
+  grid.appendChild(photo);
+  section.appendChild(grid);
+  const img = photo.querySelector('img');
+  img.addEventListener('load', function(){ this.classList.add('loaded'); });
+  if (CONFIG.headerDocUrl) {
+    fetch(CONFIG.headerDocUrl).then(r => r.text()).then(html => {
+      const m = html.match(/<img[^>]+src="([^"]+)"/);
+      if (m) {
+        const src = m[1].replace(/&amp;/g, '&');
+        fetch(src).then(r => r.blob()).then(b => {
+          img.src = URL.createObjectURL(b);
+        }).catch(() => { img.src = src; });
+      }
+    }).catch(() => {});
+  }
+}
+
 function renderRequest(block, section) {
   section.innerHTML =
     '<div class="request-band"><div><div class="lead">番組へのリクエスト・メッセージはこちら</div>' +
@@ -427,7 +463,7 @@ async function renderTimetable(block, section) {
 }
 
 const RENDERERS = { 'doc': renderDoc, 'alert': renderAlert, 'timetable': renderTimetable,
-  'live': renderLive, 'request': renderRequest, 'listen': renderListen };
+  'live': renderLive, 'about': renderAbout, 'request': renderRequest, 'listen': renderListen };
 
 async function loadBlocks() {
   const main = document.getElementById('blocks');
@@ -459,19 +495,6 @@ async function loadBlocks() {
   }
 }
 
-const heroImg = document.getElementById('heroImg');
-heroImg.addEventListener('load', function(){ this.classList.add('loaded'); });
-if (CONFIG.headerDocUrl) {
-  fetch(CONFIG.headerDocUrl).then(r => r.text()).then(html => {
-    const m = html.match(/<img[^>]+src="([^"]+)"/);
-    if (m) {
-      const src = m[1].replace(/&amp;/g, '&');
-      fetch(src).then(r => r.blob()).then(b => {
-        heroImg.src = URL.createObjectURL(b);
-      }).catch(() => { heroImg.src = src; });
-    }
-  }).catch(() => {});
-}
 loadBlocks();
 </script>
 </body>
