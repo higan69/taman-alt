@@ -22,7 +22,8 @@
   --shadow:0 6px 24px rgba(24,50,64,.06);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+section[id]{scroll-margin-top:100px}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans","Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
@@ -53,6 +54,8 @@ section.block{padding:40px 0}
 h2.block-title{font-size:32px;font-weight:700;margin:4px 0 0;line-height:42px;letter-spacing:-.01em}
 .head-note{font-size:14px;line-height:22px;color:var(--sub);margin:0}
 .card{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:24px}
+.news-card .gdoc>*:first-child{margin-top:0}
+.news-card .gdoc>*:last-child{margin-bottom:0}
 .alert-block{background:var(--alert-bg);color:var(--alert-ink)}
 .alert-in{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .alert-badge{display:inline-flex;align-items:center;gap:6px;background:var(--alert-badge);color:#fff;
@@ -123,6 +126,8 @@ footer.site p{margin:8px 0 0;color:var(--sub);font-size:14px;line-height:22px}
   .listen-grid{grid-template-columns:1fr}
 }
 @media(max-width:700px){
+  html{scroll-padding-top:170px}
+  section[id]{scroll-margin-top:170px}
   .wrap{padding:0 16px}
   .header-in{padding:12px 16px}
   h2.block-title{font-size:28px;line-height:36px}
@@ -323,12 +328,16 @@ async function fetchDoc(block, index) {
 
 async function renderDoc(block, section, index) {
   const div = await fetchDoc(block, index);
+  // ドキュメント先頭に見出し（お知らせ等）が重複していたら取り除く
+  const first = div.querySelector('h1,h2,h3,p');
+  if (first && /^(お知らせ|お知らせ一覧|News)/.test(first.textContent.trim()) &&
+      first.textContent.trim().length <= 12) first.remove();
+  // 見出しは loadBlocks 側の block-head が出すので、ここでは本文だけを
+  // 他ブロックと同じ .wrap コンテナ幅のカードに入れる
   const card = document.createElement('div');
-  card.className = 'about-text';
-  card.innerHTML = '<div class="eyebrow">' + escapeHtml(block.eyebrow || '') + '</div>' +
-    '<h2 class="block-title" style="margin-bottom:20px">' + (block.title || '') + '</h2>';
+  card.className = 'card news-card';
   card.appendChild(div);
-  section.appendChild(card);
+  (section.querySelector('.wrap') || section).appendChild(card);
 }
 
 async function renderAlert(block, section, index) {
