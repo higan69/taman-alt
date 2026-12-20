@@ -38,8 +38,14 @@ nav.main{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
 nav.main a:hover{color:var(--primary)}
 .sns{display:flex;gap:10px}
-.sns a{width:40px;height:40px;border-radius:50%;background:#ddf1ff;display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:900;color:var(--deep);text-decoration:none}
+.sns a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:transform .2s ease,filter .2s ease}
+.sns a:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.sns a svg{display:block}
+.sns-x{background:#111111}
+.sns-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sns-youtube{background:#cc0000}
+.sns-mail{background:#0e5a6d}
 main{padding:8px 0 10px}
 section.block{margin:44px 0}
 .eyebrow{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--deep);text-transform:uppercase}
@@ -119,10 +125,10 @@ footer.site p{margin:6px 0;color:var(--sub);font-size:15px}
       <a href="#timetable">番組表</a>
       <a href="#about">FMたまんについて</a>
       <span class="sns">
-        <a href="https://x.com/fmtaman763" target="_blank" rel="noopener" aria-label="X">X</a>
-        <a href="https://www.instagram.com/fm_taman/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-        <a href="https://www.youtube.com/@FM-lf8gp" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
-        <a href="mailto:dokidoki@fm-taman.com" aria-label="メール">✉</a>
+        <a class="sns-x" href="https://x.com/fmtaman763" target="_blank" rel="noopener" aria-label="公式X" title="公式X"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="sns-insta" href="https://www.instagram.com/fm_taman/" target="_blank" rel="noopener" aria-label="公式Instagram" title="公式Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff" stroke="none"/></svg></a>
+        <a class="sns-youtube" href="https://www.youtube.com/@FM-lf8gp" target="_blank" rel="noopener" aria-label="公式YouTube" title="公式YouTube"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg></a>
+        <a class="sns-mail" href="mailto:dokidoki@fm-taman.com" aria-label="メール" title="dokidoki@fm-taman.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
       </span>
     </nav>
   </div>
