@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FMたまん 76.3MHz | 糸満コミュニティFM</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f5faff",
+            "secondary-fixed": "#ffdad3",
+            "primary-fixed": "#b4ebff",
+            "on-secondary-fixed": "#3e0500",
+            "inverse-primary": "#55d5fb",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#0f1e21",
+            "on-secondary-fixed-variant": "#881f08",
+            "primary-container": "#04acd0",
+            "surface-container-highest": "#cbe6f9",
+            "tertiary": "#526165",
+            "on-primary-container": "#003b49",
+            "surface-bright": "#f5faff",
+            "secondary-fixed-dim": "#ffb4a4",
+            "on-surface": "#021e2c",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#3d494d",
+            "on-tertiary-fixed-variant": "#3b494d",
+            "outline": "#6d797e",
+            "primary-fixed-dim": "#55d5fb",
+            "inverse-surface": "#193341",
+            "primary": "#00677e",
+            "secondary": "#a9371e",
+            "on-background": "#021e2c",
+            "surface-container-high": "#d1ecfe",
+            "on-tertiary-container": "#29383c",
+            "background": "#f5faff",
+            "surface-variant": "#cbe6f9",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#001f28",
+            "surface-tint": "#00677e",
+            "tertiary-container": "#91a1a6",
+            "surface-container-low": "#e9f5ff",
+            "on-secondary-container": "#6c1000",
+            "tertiary-fixed-dim": "#b9c9ce",
+            "surface-dim": "#c3def0",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline-variant": "#bcc8ce",
+            "surface-container": "#ddf1ff",
+            "on-error-container": "#93000a",
+            "secondary-container": "#fe7456",
+            "inverse-on-surface": "#e3f3ff",
+            "tertiary-fixed": "#d5e5ea",
+            "on-primary-fixed-variant": "#004e5f",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "label-lg": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "label-md": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "label-sm": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "display-lg": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans", "Noto Sans JP", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans JP", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "34px", "letterSpacing": "-0.005em", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg": ["44px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .ambient-shadow {
+      box-shadow: 0 6px 24px rgba(24, 50, 64, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md antialiased">
+<!-- 1. ヘッダー (TopNavBar) -->
+<header class="sticky top-0 w-full z-50 bg-surface/95 dark:bg-inverse-surface/95 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-[1200px] mx-auto px-6 py-4">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="radio">radio</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">FMたまん 76.3MHz</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">糸満コミュニティFM</span>
+</div>
+</a>
+<nav aria-label="メインナビゲーション" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#news">お知らせ</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#schedule">番組表</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-label-lg text-label-lg hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">FMたまんについて</a>
+</nav>
+<div class="flex items-center gap-3">
+<a aria-label="ポッドキャスト・放送情報" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#about">
+<span class="material-symbols-outlined" data-icon="podcasts">podcasts</span>
+</a>
+<button aria-label="共有" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform duration-150" onclick="navigator.share ? navigator.share({title: 'FMたまん 76.3MHz', url: window.location.href}) : alert('URLをコピーしました')" type="button">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<a aria-label="メッセージ・お問い合わせ" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container-high transition-colors duration-200 active:scale-95 transition-transform duration-150" href="#request">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full">
+<!-- 2. 緊急のお知らせ帯 -->
+<section aria-label="緊急・防災情報" class="w-full bg-secondary-fixed text-on-secondary-fixed">
+<div class="max-w-[1200px] mx-auto px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+            防災・緊急情報
+          </span>
+<p class="font-label-lg text-label-lg">
+            現在、糸満市内に発表されている警報・避難情報はありません。台風や大雨の際はFM 76.3MHzで最新情報をお伝えします。
+          </p>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:underline shrink-0 flex items-center gap-1" href="#news">
+          詳細を見る
+          <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- 3. お知らせ一覧 -->
+<section class="max-w-[1200px] mx-auto px-6 py-space-xl" id="news">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-space-lg">
+<div>
+<span class="font-label-md text-label-md text-primary tracking-wider">NEWS &amp; TOPICS</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-1">お知らせ一覧</h1>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-on-primary-fixed-variant transition-colors" href="#news">
+          すべてのお知らせを見る
+          <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow overflow-hidden divide-y divide-outline-variant/40">
+<!-- News Item 1 -->
+<a class="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-6 py-5 hover:bg-surface-container-low/60 transition-colors" href="#news">
+<div class="flex items-center gap-4 shrink-0">
+<time class="font-label-md text-label-md text-on-surface-variant w-24" datetime="2025-05-12">2025.05.12</time>
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm w-24">お知らせ</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold flex-1">
+            糸満ハーレー開催に伴う特別番組放送と交通規制情報のお知らせ
+          </p>
+<span class="material-symbols-outlined text-outline hidden md:inline-block" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- News Item 2 -->
+<a class="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-6 py-5 hover:bg-surface-container-low/60 transition-colors" href="#news">
+<div class="flex items-center gap-4 shrink-0">
+<time class="font-label-md text-label-md text-on-surface-variant w-24" datetime="2025-05-08">2025.05.08</time>
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm w-24">地域情報</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold flex-1">
+            糸満市観光協会×FMたまん「いとまん旬のうまいもの巡り」スタンプラリー開催中！
+          </p>
+<span class="material-symbols-outlined text-outline hidden md:inline-block" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- News Item 3 -->
+<a class="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-6 py-5 hover:bg-surface-container-low/60 transition-colors" href="#news">
+<div class="flex items-center gap-4 shrink-0">
+<time class="font-label-md text-label-md text-on-surface-variant w-24" datetime="2025-05-01">2025.05.01</time>
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm w-24">番組情報</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold flex-1">
+            5月からの新番組「ゆんたく糸満サンセット」毎週水曜17:00スタート
+          </p>
+<span class="material-symbols-outlined text-outline hidden md:inline-block" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- News Item 4 -->
+<a class="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-6 py-5 hover:bg-surface-container-low/60 transition-colors" href="#news">
+<div class="flex items-center gap-4 shrink-0">
+<time class="font-label-md text-label-md text-on-surface-variant w-24" datetime="2025-04-24">2025.04.24</time>
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm w-24">防災</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold flex-1">
+            糸満市防災行政無線と連動した緊急割り込み放送の試験実施について
+          </p>
+<span class="material-symbols-outlined text-outline hidden md:inline-block" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- 4. リクエスト受付青帯 -->
+<section class="w-full bg-primary-container text-on-primary" id="request">
+<div class="max-w-[1200px] mx-auto px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-5 text-center lg:text-left flex-col sm:flex-row">
+<div class="w-16 h-16 rounded-2xl bg-on-primary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[36px]" data-icon="call">call</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-primary/90 mb-1">糸満の皆さまからの声をお待ちしています</p>
+<h2 class="font-headline-lg text-headline-lg text-on-primary">番組へのリクエスト・メッセージはこちら</h2>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 bg-on-primary/10 px-8 py-5 rounded-2xl">
+<div class="text-center sm:text-left">
+<span class="block font-label-md text-label-md text-on-primary/90">リクエスト専用ダイヤル</span>
+<a class="font-display-lg text-display-lg text-on-primary tracking-tight hover:underline" href="tel:0989927632">
+              098-992-7632
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. 番組表 -->
+<section class="max-w-[1200px] mx-auto px-6 py-space-xl" id="schedule">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-space-lg">
+<div>
+<span class="font-label-md text-label-md text-primary tracking-wider">PROGRAM SCHEDULE</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">番組表（06:00〜24:00）</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          曜日を切り替えて、1日の放送スケジュールをご確認いただけます。
+        </p>
+</div>
+<!-- 曜日タブ（月曜日〜日曜日） -->
+<div aria-label="曜日別番組表" class="flex flex-wrap gap-2 mb-6" role="tablist">
+<button aria-selected="true" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-all" data-day="mon" role="tab" type="button">月曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="tue" role="tab" type="button">火曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="wed" role="tab" type="button">水曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="thu" role="tab" type="button">木曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="fri" role="tab" type="button">金曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="sat" role="tab" type="button">土曜日</button>
+<button aria-selected="false" class="day-tab px-5 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-day="sun" role="tab" type="button">日曜日</button>
+</div>
+<!-- 番組一覧コンテナ -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow overflow-hidden divide-y divide-outline-variant/40" id="schedule-list">
+<!-- JavaScriptで選択中の曜日の06:00〜24:00の番組を描画 -->
+</div>
+</section>
+<!-- 6. FMたまんについて -->
+<section class="w-full bg-surface-container-low py-space-xl" id="about">
+<div class="max-w-[1200px] mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+<div class="lg:col-span-6 space-y-5">
+<span class="font-label-md text-label-md text-primary tracking-wider">ABOUT FM TAMAN</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+              糸満市の暮らしに寄り添う、<br/>みんなのコミュニティFM
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              「FMたまん 76.3MHz」は、沖縄本島最南端・糸満市の魅力と暮らしの情報をお届けするコミュニティFMラジオ局です。地域のイベント、商店街の元気な声、学校の話題、そしていざという時の防災情報まで、糸満で暮らす皆さまの毎日を温かくつなぎます。
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              スタジオは糸満市字兼城にあり、地元のパーソナリティやゲストの笑顔が絶えないアットホームな放送局です。
+            </p>
+</div>
+<div class="lg:col-span-6">
+<div class="rounded-2xl overflow-hidden ambient-shadow bg-surface-container-lowest">
+<img class="w-full h-[340px] object-cover" data-alt="A warm, sunlit community FM radio studio in Itoman, Okinawa, featuring two friendly local radio hosts smiling behind microphones at a clean wooden broadcast desk. Bright airy lighting with soft sky blue and crisp white interior accents, coastal plants visible near a window, modern minimalism with tactile warmth, realistic editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9jBW-ju_VYuzu-iGSTvoRbg5fzKzh7Q9GM9Hb8pVPNnrOPOrqd6whemKSo_5ScTxqEaeUZ9Hy7yc9EXNpm9wghRTZVF7igHdHwVRH18NEztJvPTP98mWeAnlBjlguweIWiMVBDOK3rSnkOY1LPPldBQ0geFLzb-lZNVOt0yrwpnNc_tSUPV7X3HGxNTR1TqnY3MwgYTpfk8e7MKyFx_HmpEx8xxeupeF7WVVeKftDq7JOz6EdyGDuURqBvzQs0w"/>
+</div>
+</div>
+</div>
+<!-- 聴取方法（2つのみ） -->
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">FMたまんの聴き方</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- カード1: ラジオで聴く（FM 76.3MHz） -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 ambient-shadow flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]" data-icon="radio">radio</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">ラジオで聴く（FM 76.3MHz）</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  お手持ちのFMラジオやカーラジオの周波数を「76.3MHz」に合わせてお聴きください。糸満市内および周辺地域でクリアに受信できます。
+                </p>
+</div>
+</div>
+<!-- カード2: YouTubeライブ配信で聴く -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 ambient-shadow flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]" data-icon="smart_display">smart_display</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">YouTubeライブ配信で聴く</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                  FMたまん公式YouTubeチャンネルでは、スタジオの様子とあわせて生放送番組のライブ配信を行っています。
+                </p>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors" href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
+                  公式YouTubeチャンネルへ
+                  <span class="material-symbols-outlined text-[18px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. フッター (Footer) -->
+<footer class="w-full mt-auto bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant/30">
+<div class="w-full max-w-[1200px] mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="space-y-2">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">
+          FMたまん 76.3MHz 糸満コミュニティFM
+        </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-on-surface">
+          〒901-0303 沖縄県糸満市字兼城589-1 ｜ TEL: 098-992-7630
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-inverse-on-surface">
+          © FMたまん 76.3MHz 糸満コミュニティFM
+        </p>
+</div>
+<nav aria-label="フッターナビゲーション" class="flex flex-wrap gap-6">
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#news">お知らせ</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#schedule">番組表</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">FMたまんについて</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#request">お問い合わせ</a>
+</nav>
+</div>
+</footer>
+<script>
+    const scheduleData = {
+      mon: [
+        { time: "06:00 - 07:00", title: "おはよう糸満！朝いちミュージック", host: "島袋 健太", category: "音楽", live: false },
+        { time: "07:00 - 09:00", title: "たまんモーニング763", host: "上原 美咲", category: "地域情報", live: false },
+        { time: "09:00 - 11:00", title: "糸満くらしのガイド＆音楽散歩", host: "自動放送", category: "暮らし", live: false },
+        { time: "11:00 - 13:00", title: "昼ドキ！ゆんたくランチタイム", host: "大城 翔太", category: "生放送", live: true },
+        { time: "13:00 - 15:00", title: "沖縄民謡・島唄アワー", host: "玉城 節子", category: "音楽", live: false },
+        { time: "15:00 - 17:00", title: "アフタヌーン・ブリーズ糸満", host: "金城 舞", category: "地域情報", live: false },
+        { time: "17:00 - 19:00", title: "イブニング・たまん763", host: "比嘉 拓也", category: "防災・交通", live: false },
+        { time: "19:00 - 21:00", title: "ナイト・アイランド・セレクション", host: "自動放送", category: "音楽", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      tue: [
+        { time: "06:00 - 07:00", title: "おはよう糸満！朝いちミュージック", host: "島袋 健太", category: "音楽", live: false },
+        { time: "07:00 - 09:00", title: "たまんモーニング763", host: "上原 美咲", category: "地域情報", live: false },
+        { time: "09:00 - 12:00", title: "糸満商店街おでかけラジオ", host: "新垣 優子", category: "地域情報", live: false },
+        { time: "12:00 - 14:00", title: "昼ドキ！ゆんたくランチタイム", host: "大城 翔太", category: "生放送", live: true },
+        { time: "14:00 - 17:00", title: "うちなー歌謡ベストセレクション", host: "自動放送", category: "音楽", live: false },
+        { time: "17:00 - 19:00", title: "イブニング・たまん763", host: "比嘉 拓也", category: "防災・交通", live: false },
+        { time: "19:00 - 21:00", title: "糸満スポーツ応援団", host: "宮城 亮", category: "スポーツ", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      wed: [
+        { time: "06:00 - 07:00", title: "おはよう糸満！朝いちミュージック", host: "島袋 健太", category: "音楽", live: false },
+        { time: "07:00 - 09:00", title: "たまんモーニング763", host: "上原 美咲", category: "地域情報", live: false },
+        { time: "09:00 - 11:00", title: "シニアのための健康・防災ラジオ", host: "糸満市防災課", category: "防災", live: false },
+        { time: "11:00 - 13:00", title: "昼ドキ！ゆんたくランチタイム", host: "大城 翔太", category: "生放送", live: true },
+        { time: "13:00 - 17:00", title: "午後のおしゃべりミュージック", host: "金城 舞", category: "音楽", live: false },
+        { time: "17:00 - 19:00", title: "ゆんたく糸満サンセット", host: "知念 彩", category: "地域情報", live: false },
+        { time: "19:00 - 21:00", title: "沖縄インディーズ・ナイト", host: "DJ KENTA", category: "音楽", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      thu: [
+        { time: "06:00 - 07:00", title: "おはよう糸満！朝いちミュージック", host: "島袋 健太", category: "音楽", live: false },
+        { time: "07:00 - 09:00", title: "たまんモーニング763", host: "上原 美咲", category: "地域情報", live: false },
+        { time: "09:00 - 12:00", title: "糸満の学校・子育て応援タイム", host: "照屋 美香", category: "暮らし", live: false },
+        { time: "12:00 - 14:00", title: "昼ドキ！ゆんたくランチタイム", host: "大城 翔太", category: "生放送", live: true },
+        { time: "14:00 - 17:00", title: "沖縄民謡・島唄アワー", host: "玉城 節子", category: "音楽", live: false },
+        { time: "17:00 - 19:00", title: "イブニング・たまん763", host: "比嘉 拓也", category: "防災・交通", live: false },
+        { time: "19:00 - 21:00", title: "ナイト・アイランド・セレクション", host: "自動放送", category: "音楽", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      fri: [
+        { time: "06:00 - 07:00", title: "おはよう糸満！朝いちミュージック", host: "島袋 健太", category: "音楽", live: false },
+        { time: "07:00 - 09:00", title: "たまんモーニング763", host: "上原 美咲", category: "地域情報", live: false },
+        { time: "09:00 - 11:00", title: "週末おでかけ＆イベント情報", host: "糸満市観光協会", category: "地域情報", live: false },
+        { time: "11:00 - 13:00", title: "昼ドキ！ゆんたくランチタイム", host: "大城 翔太", category: "生放送", live: true },
+        { time: "13:00 - 17:00", title: "フライデー・リクエスト763", host: "金城 舞", category: "音楽", live: false },
+        { time: "17:00 - 19:00", title: "イブニング・たまん763", host: "比嘉 拓也", category: "防災・交通", live: false },
+        { time: "19:00 - 21:00", title: "週末うちなーナイト", host: "DJ TAMAN", category: "音楽", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      sat: [
+        { time: "06:00 - 08:00", title: "サタデー・モーニング・ブリーズ", host: "自動放送", category: "音楽", live: false },
+        { time: "08:00 - 11:00", title: "糸満週末マーケット情報", host: "新垣 優子", category: "地域情報", live: false },
+        { time: "11:00 - 14:00", title: "サタデー・サンシャイン763", host: "大城 翔太", category: "生放送", live: true },
+        { time: "14:00 - 18:00", title: "沖縄ポップス＆懐メロ特集", host: "自動放送", category: "音楽", live: false },
+        { time: "18:00 - 21:00", title: "サタデー・ナイト・フィーバー糸満", host: "DJ KENTA", category: "音楽", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ],
+      sun: [
+        { time: "06:00 - 09:00", title: "サンデー・クラシック＆島唄", host: "自動放送", category: "音楽", live: false },
+        { time: "09:00 - 12:00", title: "日曜ゆんたく糸満", host: "知念 彩", category: "地域情報", live: false },
+        { time: "12:00 - 15:00", title: "サンデー・リクエスト・スペシャル", host: "上原 美咲", category: "生放送", live: true },
+        { time: "15:00 - 18:00", title: "夕暮れの海風ミュージック", host: "自動放送", category: "音楽", live: false },
+        { time: "18:00 - 21:00", title: "糸満の歴史と文化を語る", host: "糸満市文化協会", category: "教養", live: false },
+        { time: "21:00 - 24:00", title: "ミッドナイト・ウェーブ糸満", host: "自動放送", category: "音楽", live: false }
+      ]
+    };
+
+    const scheduleListEl = document.getElementById("schedule-list");
+    const dayTabs = document.querySelectorAll(".day-tab");
+
+    function renderSchedule(dayKey) {
+      const items = scheduleData[dayKey] || [];
+      scheduleListEl.innerHTML = items.map(item => {
+        const rowBg = item.live ? "bg-primary-fixed/35" : "bg-surface-container-lowest hover:bg-surface-container-low/50";
+        const liveBadge = item.live
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary font-label-sm text-label-sm shrink-0">
+               <span class="w-2 h-2 rounded-full bg-on-secondary animate-pulse"></span>
+               放送中
+             </span>`
+          : "";
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-5 transition-colors ${rowBg}">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+              <span class="font-label-lg text-label-lg text-primary w-36 shrink-0">${item.time}</span>
+              <div>
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface">${item.title}</h3>
+                  ${liveBadge}
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  パーソナリティ：${item.host}
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">
+              ${item.category}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    dayTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        dayTabs.forEach(t => {
+          t.setAttribute("aria-selected", "false");
+          t.classList.remove("bg-primary-container", "text-on-primary", "shadow-sm");
+          t.classList.add("bg-surface-container-low", "text-on-surface-variant");
+        });
+        tab.setAttribute("aria-selected", "true");
+        tab.classList.remove("bg-surface-container-low", "text-on-surface-variant");
+        tab.classList.add("bg-primary-container", "text-on-primary", "shadow-sm");
+        renderSchedule(tab.dataset.day);
+      });
+    });
+
+    // 初期表示（月曜日）
+    renderSchedule("mon");
+  </script>
+</body></html>
