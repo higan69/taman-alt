@@ -193,7 +193,7 @@ const CONFIG = {
     { type: 'live', title: 'ライブ配信' },
     { type: 'doc', id: 'news', eyebrow: 'News & Topics', title: 'お知らせ一覧', url: 'https://docs.google.com/document/d/e/2PACX-1vQCWZHEcrExT_p2xLi7WCa1Vct3872AGiS0QK0T7YNusCkprhXtVlDG5uRG6Qra_2Awadu3EgZzNitF/pub?embedded=true' },
     { type: 'request', title: 'リクエスト受付' },
-    { type: 'timetable', id: 'timetable', eyebrow: 'Program Schedule', title: '番組表（06:00〜24:00）', headNote: '曜日を切り替えて、1日の放送スケジュールをご確認いただけます。', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT_F4wafmKFLfNKp-_46zgBzCFiS56l3vXVu0f1JmZWj_HGX6JB2juzJGO03QJSav3EKhI7kBLPPLXK/pub?output=csv' },
+    { type: 'timetable', id: 'timetable', eyebrow: 'Program Schedule', title: '番組表（06:00〜24:00）', headNote: '曜日を切り替えて、1日の放送スケジュールをご確認いただけます。\n都合により番組名・担当者は変更になる場合があります。', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT_F4wafmKFLfNKp-_46zgBzCFiS56l3vXVu0f1JmZWj_HGX6JB2juzJGO03QJSav3EKhI7kBLPPLXK/pub?output=csv' },
     { type: 'about', id: 'about', eyebrow: 'About FM Taman', title: '糸満市の暮らしに寄り添う、<br>みんなのコミュニティFM', url: 'https://docs.google.com/document/d/e/2PACX-1vQmV9bRj6ksVkq5it0SrdPVy-KE4kL0Q7D_AopyAjJPNF4zY1fad3lSlzzT1O8KI-L-WIO0K-7bH0U1/pub?embedded=true' },
     { type: 'listen', title: 'FMたまんの聴き方' },
   ]
@@ -514,10 +514,6 @@ async function renderTimetable(block, section) {
   const host = section.querySelector('.wrap') || section;
   host.appendChild(nav);
   host.appendChild(panel);
-  const note = document.createElement('p');
-  note.className = 'timetable-note';
-  note.textContent = '都合により番組名・担当者は変更になる場合があります。';
-  host.appendChild(note);
   show(currentDay);
   setInterval(() => { if (currentDay === todayKey) show(currentDay); }, 60000);
 }
@@ -547,7 +543,7 @@ async function loadBlocks() {
           ? '<div class="block-head"><div>' +
             (block.eyebrow ? '<div class="eyebrow">' + escapeHtml(block.eyebrow) + '</div>' : '') +
             '<h2 class="block-title">' + escapeHtml(block.title || '') + '</h2></div>' +
-            (block.headNote ? '<p class="head-note">' + escapeHtml(block.headNote) + '</p>' : '') +
+            (block.headNote ? '<p class="head-note">' + escapeHtml(block.headNote).replace(/\n/g, '<br>') + '</p>' : '') +
             '</div>' +
             (block.url ? '<div class="loading">読み込み中...</div>' : '')
           : '') +
