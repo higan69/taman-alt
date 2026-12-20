@@ -464,6 +464,10 @@ async function renderTimetable(block, section) {
   });
   section.appendChild(nav);
   section.appendChild(panel);
+  const note = document.createElement('p');
+  note.style.cssText = 'margin:12px 2px 0;color:var(--sub);font-size:14px';
+  note.textContent = '都合により番組名・担当者は変更になる場合があります。';
+  section.appendChild(note);
   show(currentDay);
   setInterval(() => { if (currentDay === todayKey) show(currentDay); }, 60000);
 }
